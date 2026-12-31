@@ -1,0 +1,103 @@
+@font-face {
+  font-family: 'Lofi Header';
+  src: url('/assets/header/BarlowCondensed-BoldItalic.ttf') format('truetype');
+  font-style: italic; font-weight: 700; font-display: swap;
+}
+/* Viewport UI only: no changes to the lobby's shared world/video composition. */
+.lobby-header {
+  position: absolute; top: max(2px, calc(2.1vh - 12px), env(safe-area-inset-top));
+  left: max(var(--base-edge, 12px), env(safe-area-inset-left));
+  right: max(var(--base-edge, 12px), env(safe-area-inset-right));
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; pointer-events: none;
+  --header-white: #f5f8ff; --header-blue: #30bfff;
+}
+.lobby-header-logo { display: block; width: 29%; max-width: 638px; height: auto; user-select: none; }
+.player-hud {
+  position: relative; width: 64%; max-width: 1311px; aspect-ratio: 1311 / 125;
+  container-type: inline-size; color: var(--header-white);
+  font-family: 'Lofi Header', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 700; font-style: italic; line-height: 1; pointer-events: none;
+  text-shadow: 0 1px 2px #000;
+}
+.hud-art { display: block; width: 100%; height: 100%; user-select: none; }
+.hud-nickname, .hud-level, .hud-xp, .hud-gold { position: absolute; margin: 0; white-space: nowrap; }
+.hud-nickname, .hud-xp, .hud-gold { pointer-events: auto; cursor: default; }
+.hud-nickname {
+  left: 11%; top: 27%; width: 20.8%; height: 42%; padding-top: .12em;
+  font-size: 3.15cqw; overflow: hidden; text-overflow: ellipsis;
+}
+.hud-nickname[data-long='true'] { font-size: 2.8cqw; padding-top: .22em; }
+.hud-level { left: 36.6%; top: 9.4%; font-size: 3.2cqw; }
+.hud-xp-bar {
+  position: absolute; left: 35.8%; top: 49%; width: 20%; height: 17%;
+  border: max(1px, .12cqw) solid #ebf5ff; border-radius: 20px;
+  background: linear-gradient(#020812, #0c1627); overflow: hidden;
+}
+.hud-xp-fill {
+  display: block; height: 100%; width: var(--xp-fill, 0%);
+  background: linear-gradient(#25d7ff, #0864ff 70%, #1d40d5);
+  box-shadow: inset 0 1px 2px #beffff;
+}
+.hud-xp {
+  left: 35.8%; top: 72%; width: 20%; text-align: center;
+  font-size: 1.95cqw; overflow: hidden; text-overflow: ellipsis;
+}
+.hud-lg-coin { position: absolute; left: 60.5%; top: 8%; width: 8%; height: 84%; object-fit: contain; user-select: none; }
+/* Fixed gold region: ends at 79.5%, clear of the trophy icon at 79.8%;
+   nowrap text scales down per data-size tier instead of overflowing. */
+.hud-gold { left: 68.6%; top: 28%; width: 10.9%; font-size: 3.25cqw; overflow: hidden; }
+.hud-gold[data-size='md'] { font-size: 2.85cqw; }
+.hud-gold[data-size='sm'] { font-size: 2.45cqw; }
+.hud-action {
+  position: absolute; top: 7%; width: 9%; height: 87%; min-width: 44px; min-height: 44px;
+  border: 1px solid transparent; padding: 0; background: transparent;
+  border-radius: 3px; cursor: pointer; pointer-events: auto;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background 120ms, border-color 120ms, box-shadow 120ms;
+}
+.hud-trophies { left: 79.8%; }
+.hud-settings { left: 90%; }
+.hud-action:focus-visible { outline: 2px solid #c6f7ff; outline-offset: 2px; border-radius: 50%; }
+/* The original HUD supplies the exact icon silhouette, not the touch rectangle. */
+.player-hud::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: #c6f7ff; mask: url('/assets/header/player-hud.png') center / 100% 100% no-repeat;
+  mask-mode: luminance;
+}
+.lobby-header[data-feedback='settings'] .player-hud::after,
+.player-hud:has(.hud-settings:active)::after,
+.player-hud:has(.hud-settings:focus-visible)::after {
+  clip-path: inset(22% 3.5% 22% 91.5%); opacity: .38;
+}
+.lobby-header[data-feedback='trophies'] .player-hud::after,
+.player-hud:has(.hud-trophies:active)::after,
+.player-hud:has(.hud-trophies:focus-visible)::after {
+  clip-path: inset(20% 13% 20% 81.5%); opacity: .38;
+}
+.lobby-header[data-feedback] .player-hud::after { animation: hud-icon-glow 650ms ease-out both; }
+@media (hover: hover) {
+  .player-hud:has(.hud-settings:hover)::after { clip-path: inset(22% 3.5% 22% 91.5%); opacity: .25; }
+  .player-hud:has(.hud-trophies:hover)::after { clip-path: inset(20% 13% 20% 81.5%); opacity: .25; }
+}
+@keyframes hud-icon-glow { 0%,100% { opacity: 0; } 22% { opacity: .65; } 65% { opacity: .3; } }
+@media (prefers-reduced-motion: reduce) {
+  .lobby-header[data-feedback] .player-hud::after { animation: none; opacity: .35; }
+}
+.lobby-header-status {
+  position: absolute; right: 0; top: calc(100% + 5px); margin: 0;
+  padding: 5px 10px; border-left: 2px solid #30bfff; color: #e5f6ff;
+  background: rgba(3,17,32,.84); font: 600 12px/1.2 Arial, sans-serif;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) { .hud-action { transition: none; } }
+@media (max-width: 900px) {
+  .lobby-header-logo { width: 25%; }
+  .player-hud { width: 72%; }
+}
+@media (max-width: 600px) {
+  .lobby-header { gap: 8px; }
+  .lobby-header-logo { width: 21%; }
+  .player-hud { width: 77%; }
+  .hud-action { min-width: 36px; min-height: 36px; }
+}

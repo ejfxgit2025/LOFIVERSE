@@ -1,0 +1,45 @@
+/* The supplied transparent artwork is the complete skin, including text/icons.
+   Percentage hit regions share its native 1402 × 1122 coordinate system. */
+.welcome-dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .2); pointer-events: none; }
+.welcome-panel {
+  position: absolute; left: 50%; top: var(--welcome-top, 260px);
+  transform: translateX(-50%);
+  width: min(88.235%, 520px, calc(var(--welcome-max-height, 360px) * 1.249554));
+  aspect-ratio: 1402 / 1122;
+  background: url('/assets/welcome-reference.png') center / 100% 100% no-repeat;
+  pointer-events: auto; animation: welcome-fade-in 200ms ease-out;
+}
+.welcome-panel.is-compact { width: min(94%, calc(var(--welcome-max-height, 360px) * 1.249554)); }
+.welcome-options { display: contents; }
+.welcome-close, .welcome-option {
+  position: absolute; margin: 0; padding: 0; border: 0;
+  background: transparent; appearance: none; cursor: pointer;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease-out;
+}
+.welcome-close {
+  left: 84.74%; top: 5.88%; width: 7.85%; height: 9.1%;
+  clip-path: polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%);
+}
+.welcome-primary {
+  left: 13.2%; top: 37.08%; width: 73.47%; height: 14.62%;
+  clip-path: polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%);
+}
+.welcome-create, .welcome-login {
+  left: 14.69%; width: 70.62%; height: 12.3%;
+  clip-path: polygon(5% 0,95% 0,100% 35%,100% 65%,95% 100%,5% 100%,0 65%,0 35%);
+}
+.welcome-create { top: 53.48%; }
+.welcome-login { top: 67.65%; }
+@media (hover: hover) {
+  .welcome-option:hover, .welcome-close:hover { background-color: rgba(171, 239, 255, .12); }
+}
+.welcome-option:focus-visible, .welcome-close:focus-visible { outline: none; background-color: rgba(126, 231, 255, .2); }
+.welcome-option:active, .welcome-close:active { background-color: rgba(0, 0, 0, .24); transition-duration: 50ms; }
+.welcome-sr-only { position: absolute; top: 0; left: 0; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (max-width: 720px) and (orientation: landscape) {
+  .welcome-panel.is-compact { width: min(100%, calc(var(--welcome-max-height, 360px) * 1.249554)); }
+}
+@media (orientation: portrait) { .welcome-panel { width: min(100%, calc(var(--welcome-max-height, 360px) * 1.249554)); } }
+@keyframes welcome-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .welcome-panel { animation: none; } .welcome-close, .welcome-option { transition: none; } }

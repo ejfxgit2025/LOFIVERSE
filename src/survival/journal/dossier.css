@@ -1,0 +1,137 @@
+/* Deliberately scoped: Settings retains the original shared Journal primitives. */
+.survivor-journal{--dossier-deep:#050e1b;--dossier-panel:#0b1c2e;--dossier-line:#375368;--dossier-ice:#ddf4ff;--dossier-cyan:#7edbfa;--dossier-muted:#9baebb;--dossier-gold:#eac17a;color:var(--dossier-ice)}
+.survivor-journal .journal-overlay{inset:0;padding:0;display:block;background:var(--dossier-deep);z-index:180}
+.survivor-journal .journal-panel{position:relative;width:100%;height:100%;max-height:none;border:0;border-radius:0;padding:clamp(16px,2.4vw,46px);padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(12px,env(safe-area-inset-bottom));padding-left:max(clamp(16px,2.4vw,46px),env(safe-area-inset-left));padding-right:max(clamp(16px,2.4vw,46px),env(safe-area-inset-right));overflow:hidden;background:radial-gradient(ellipse at 95% 0,#244d6644,transparent 55%),repeating-radial-gradient(ellipse at 110% 120%,transparent 0 32px,#85c9df08 33px 34px,transparent 35px 60px),linear-gradient(125deg,#10263a,#06101f 70%);box-shadow:inset 0 2px #b8dcec66;isolation:isolate}
+.survivor-journal .journal-panel:before{content:'';position:absolute;inset:10px;z-index:-1;pointer-events:none;border:1px solid #a6d6ee27;clip-path:polygon(0 0,96% 0,100% 7%,100% 100%,2% 100%,0 96%)}
+.survivor-journal .journal-panel>header{flex:none;padding:6px 0 18px;border-bottom:1px solid var(--dossier-line);align-items:center}
+.survivor-journal .journal-panel header small{color:var(--dossier-cyan);font:700 11px/1.4 Arial,sans-serif;letter-spacing:.2em}
+.survivor-journal .journal-panel h2{font:700 clamp(28px,3vw,56px)/1 'Lofi Header',Impact,'Arial Narrow',sans-serif;letter-spacing:.065em;font-style:normal;margin:7px 0 0;color:var(--dossier-ice)}
+.survivor-journal .journal-panel button{border-radius:0;min-height:44px;border:1px solid var(--dossier-line);background:#0c1d2c;color:var(--dossier-muted);font:700 12px/1.2 Arial,sans-serif;letter-spacing:.05em;transition:background .15s,color .15s}
+.survivor-journal .journal-panel button:hover{background:#204158;color:var(--dossier-ice)}
+.survivor-journal .journal-panel button:active{background:#31576c}
+.survivor-journal .journal-panel button:focus-visible,.survivor-journal .journal-content:focus-visible{outline:2px solid var(--dossier-gold);outline-offset:-3px}
+.survivor-journal .journal-panel [data-close]{width:48px;height:48px;flex:none;font-size:23px;border-color:#779aaf;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.survivor-journal .journal-panel .dossier-tabs{display:flex;align-items:stretch;gap:0;margin:0 0 14px;min-height:58px;flex:none;border-bottom:1px solid var(--dossier-line)}
+.survivor-journal .dossier-tabs button{position:relative;flex:0 1 260px;border:0;border-right:1px solid #37536888;background:transparent;text-align:left;padding:12px 22px;font-family:'Lofi Header',Impact,sans-serif;font-size:19px;letter-spacing:.06em}
+.survivor-journal .dossier-tabs button span{font:11px monospace;color:var(--dossier-muted);margin-right:12px}
+.survivor-journal .dossier-tabs button[aria-pressed=true]{background:linear-gradient(90deg,#39708a55,#1b3a4b33);color:var(--dossier-cyan);box-shadow:inset 0 -3px var(--dossier-cyan)}
+.survivor-journal .dossier-classification{margin-left:auto;align-self:center;color:#7c96a8;font:10px monospace;letter-spacing:.13em;padding:0 8px}
+.survivor-journal .dossier-filters{display:flex;gap:6px;flex:none;overflow-x:auto;padding:0 0 12px;scrollbar-width:thin;scrollbar-color:var(--dossier-line) transparent}
+.survivor-journal .dossier-filters[hidden]{display:none}
+.survivor-journal .dossier-filters button{flex:none;min-height:44px;padding:8px 16px;font-size:11px;text-transform:uppercase}
+.survivor-journal .dossier-filters button[aria-pressed=true]{background:#183c50;color:var(--dossier-cyan);border-color:var(--dossier-cyan)}
+.survivor-journal .journal-content{min-width:0;padding:0 10px 8px 0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:var(--dossier-line) var(--dossier-deep);-webkit-overflow-scrolling:touch}
+.survivor-journal .journal-status{color:var(--dossier-muted);font-size:11px;margin-top:6px;min-height:0}
+.survivor-journal .journal-status:empty{display:none}
+.survivor-journal .dossier-icon{width:26px;height:26px;flex:none}
+.survivor-journal .field-records{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px}
+.survivor-journal .field-records>section{min-width:0;background:linear-gradient(115deg,#162d40aa,#0b1a2a99);border:1px solid var(--dossier-line);border-top:2px solid #7a9aac;padding:20px;position:relative}
+.survivor-journal .field-records>section:after{content:'';position:absolute;top:-2px;right:-1px;width:26px;height:12px;background:var(--dossier-deep);border-bottom:1px solid var(--dossier-line);transform:skewX(40deg);transform-origin:top}
+.survivor-journal .field-records .record-activity{border-top-color:var(--dossier-gold)}
+.survivor-journal .field-records .record-exploration{grid-column:1/-1;border-top-color:var(--dossier-cyan)}
+.survivor-journal .record-heading{justify-content:flex-start;gap:14px;margin-bottom:18px;align-items:center}
+.survivor-journal .record-heading>span{color:var(--dossier-cyan);border-right:1px solid var(--dossier-line);padding-right:14px;font:30px/1 'Lofi Header',Impact,sans-serif}
+.survivor-journal .record-activity .record-heading>span{color:var(--dossier-gold)}
+.survivor-journal .journal-content .record-heading h3{font:22px/1.1 'Lofi Header',Impact,sans-serif;letter-spacing:.07em;margin:0 0 5px}
+.survivor-journal .record-heading p{margin:0;color:var(--dossier-muted);font:11px/1.4 Arial,sans-serif}
+.survivor-journal .record-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0}
+.survivor-journal .record-activity .record-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.survivor-journal .record-stats>div{min-width:0;border-left:1px solid #3b596b;padding:8px 10px;background:#06142466}
+.survivor-journal .record-stats svg{width:22px;height:22px;color:var(--dossier-cyan);margin-bottom:8px}
+.survivor-journal .record-activity .record-stats svg{color:var(--dossier-gold)}
+.survivor-journal .record-stats dt{font:700 10px/1.4 Arial,sans-serif;color:var(--dossier-muted);letter-spacing:.03em;min-height:28px;overflow-wrap:anywhere}
+.survivor-journal .record-stats dd{margin:6px 0 0;font:clamp(23px,2.1vw,38px)/1.15 'Lofi Header',Impact,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.survivor-journal .record-footnote{margin:16px 0 0;padding-top:12px;border-top:1px solid #37536888;color:var(--dossier-muted);font:11px/1.7 Arial,sans-serif}
+.survivor-journal .record-footnote>b{color:#c6dce7;font-size:10px;letter-spacing:.06em}
+.survivor-journal .journal-enemies{gap:8px 16px;font-size:10px;margin-top:6px;line-height:1.6}
+.survivor-journal .journal-enemies strong{color:var(--dossier-ice)}
+.survivor-journal .exploration-key{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;color:var(--dossier-muted);font:10px/1.5 Arial,sans-serif;margin-bottom:12px}
+.survivor-journal .exploration-key span{display:flex;align-items:center;gap:5px}
+.survivor-journal .exploration-key small{margin-left:auto;font-size:10px}
+.survivor-journal .exploration-key i,.survivor-journal .location-reading i{display:inline-block;width:7px;height:7px;background:var(--threat);margin-right:4px;transform:rotate(45deg)}
+.survivor-journal .dossier-locations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.survivor-journal .dossier-location{display:grid;grid-template-columns:24px minmax(0,1fr) 108px 48px;gap:10px;align-items:center;padding:12px 10px;background:#050f1b88;border:1px solid #31495c;border-left:2px solid #425461;color:var(--dossier-muted)}
+.survivor-journal .dossier-location.is-visited{border-left-color:var(--threat)}
+.survivor-journal .dossier-location.is-permanent{background:linear-gradient(90deg,#194d3a33,#050f1b88)}
+.survivor-journal .location-index{color:#7d99ab;font:12px monospace}
+.survivor-journal .location-name{min-width:0}
+.survivor-journal .location-name h4{font:17px/1.2 'Lofi Header',Impact,sans-serif;margin:0 0 5px;overflow-wrap:anywhere}
+.survivor-journal .is-visited .location-name h4{color:var(--dossier-ice)}
+.survivor-journal .location-name span,.survivor-journal .location-reading>span,.survivor-journal .location-clears span{display:block;font:9px/1.5 Arial,sans-serif;letter-spacing:.025em}
+.survivor-journal .is-permanent .location-name span{color:#91d7b0}
+.survivor-journal .location-reading{text-align:right;color:var(--threat)}
+.survivor-journal .location-reading strong,.survivor-journal .location-clears strong{font:21px/1.2 'Lofi Header',Impact,sans-serif}
+.survivor-journal .location-clears{text-align:right;border-left:1px solid var(--dossier-line);padding-left:8px}
+.survivor-journal .record-disclaimer{color:var(--dossier-muted);font:10px/1.6 Arial,sans-serif;margin:12px 0 0;letter-spacing:.04em}
+.survivor-journal .commendation-summary{display:flex;gap:18px;align-items:center;padding:18px 22px;margin-bottom:18px;border:1px solid #6d634c;background:linear-gradient(110deg,#76603b22,#10223788)}
+.survivor-journal .summary-seal{color:var(--dossier-gold);padding:12px;border:1px solid #a58c58;transform:rotate(-5deg)}
+.survivor-journal .summary-seal svg{width:32px;height:32px;transform:rotate(5deg)}
+.survivor-journal .commendation-summary small{color:var(--dossier-gold);font:700 10px/1.4 Arial,sans-serif;letter-spacing:.1em}
+.survivor-journal .commendation-summary h3{font:28px/1.2 'Lofi Header',Impact,sans-serif;margin:5px 0}
+.survivor-journal .commendation-summary p{font:11px/1.5 Arial,sans-serif;color:var(--dossier-muted);margin:0}
+.survivor-journal .summary-progress{margin-left:auto;min-width:160px;text-align:right}
+.survivor-journal .summary-progress strong{font:36px/1 'Lofi Header',Impact,sans-serif;color:var(--dossier-gold)}
+.survivor-journal .summary-progress strong small{font-size:14px;margin-left:3px}
+.survivor-journal .achievement-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.survivor-journal .achievement-list .commendation{--medal:#8093a1;display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #34495b;border-top:2px solid var(--medal);background:linear-gradient(120deg,#1a2c3b88,#081523cc);min-width:0}
+.survivor-journal .achievement-list .is-progress{--medal:var(--dossier-cyan);border-color:#3b6f86}
+.survivor-journal .achievement-list .is-earned{--medal:var(--dossier-gold);border-color:#8f7548;background:linear-gradient(120deg,#75613b22,#0c1b2acc)}
+.survivor-journal .achievement-list .commendation-medal{position:relative;flex:0 0 66px;width:66px;height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--medal);background:linear-gradient(135deg,#9fbad01c,#020b16aa);border:1px solid var(--medal);clip-path:polygon(10% 0,100% 0,100% 70%,50% 100%,0 70%,0 10%)}
+.survivor-journal .commendation-medal svg{width:32px;height:32px}
+.survivor-journal .commendation-medal span{font:10px monospace;color:var(--medal)}
+.survivor-journal .achievement-list .commendation-detail{flex:1;min-width:0}
+.survivor-journal .commendation-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.survivor-journal .commendation-meta small{font:700 9px/1.4 Arial,sans-serif;color:var(--dossier-muted);text-transform:uppercase;letter-spacing:.08em}
+.survivor-journal .commendation-meta>span{color:var(--medal);font:700 9px/1.4 Arial,sans-serif}
+.survivor-journal .achievement-list h3{font:20px/1.15 'Lofi Header',Impact,sans-serif;letter-spacing:.02em;color:#c6d5df;margin:9px 0 12px;overflow-wrap:anywhere}
+.survivor-journal .achievement-list .is-earned h3{color:var(--dossier-gold)}
+.survivor-journal .achievement-list .is-progress h3{color:var(--dossier-ice)}
+.survivor-journal .commendation-counter{display:flex;justify-content:space-between;gap:8px;font:10px/1.4 Arial,sans-serif;color:var(--dossier-muted)}
+.survivor-journal .commendation-counter span{font-size:10px;color:var(--dossier-muted)}
+.survivor-journal .commendation-counter b{color:var(--medal)}
+.survivor-journal progress{display:block;width:100%;height:5px;margin:7px 0 0;border:0;background:#020c17;accent-color:var(--medal,var(--dossier-gold));appearance:none;border-radius:0}
+.survivor-journal progress::-webkit-progress-bar{background:#020c17}
+.survivor-journal progress::-webkit-progress-value{background:var(--medal,var(--dossier-gold))}
+.survivor-journal progress::-moz-progress-bar{background:var(--medal,var(--dossier-gold))}
+.survivor-journal .commendation-rewards{display:flex;align-items:center;gap:14px;margin-top:12px}
+.survivor-journal .commendation-rewards span{font:700 12px/1.4 Arial,sans-serif;color:var(--dossier-gold)}
+.survivor-journal .commendation-rewards b{font-size:9px;font-weight:400}
+.survivor-journal .commendation-rewards small{font:8px/1.4 Arial,sans-serif;color:var(--dossier-muted);margin-left:auto}
+@media(min-width:1500px){.survivor-journal .achievement-list{grid-template-columns:repeat(4,minmax(0,1fr))}.survivor-journal .commendation{min-height:158px}.survivor-journal .dossier-location{padding-block:17px}.survivor-journal .record-stats>div{padding-block:15px}}
+@media(max-width:1150px){.survivor-journal .field-records{grid-template-columns:1fr;gap:14px}.survivor-journal .record-activity .record-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.survivor-journal .achievement-list{grid-template-columns:repeat(2,minmax(0,1fr))}.survivor-journal .dossier-classification{display:none}.survivor-journal .dossier-tabs button{flex:1}.survivor-journal .dossier-location{grid-template-columns:20px minmax(0,1fr) 85px 38px;gap:6px}.survivor-journal .location-name h4{font-size:16px}}
+@media(max-height:500px){.survivor-journal .journal-panel{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.survivor-journal .journal-panel>header{padding:0 0 8px}.survivor-journal .journal-panel header small{font-size:9px}.survivor-journal .journal-panel h2{font-size:28px;margin-top:4px}.survivor-journal .journal-panel .dossier-tabs{min-height:44px;margin-bottom:8px}.survivor-journal .dossier-tabs button{font-size:16px;padding:8px 16px}.survivor-journal .dossier-filters{padding-bottom:8px}.survivor-journal .dossier-filters button{padding-inline:12px}.survivor-journal .field-records>section{padding:14px}.survivor-journal .record-heading{margin-bottom:12px}.survivor-journal .journal-content .record-heading h3{font-size:20px}.survivor-journal .record-stats svg{margin-bottom:4px}.survivor-journal .record-stats dd{font-size:26px}.survivor-journal .record-footnote{margin-top:10px;padding-top:8px}.survivor-journal .commendation-summary{padding:12px 16px;margin-bottom:10px}.survivor-journal .commendation-summary h3{font-size:24px}.survivor-journal .achievement-list{gap:10px}.survivor-journal .achievement-list .commendation{padding:14px;gap:12px}.survivor-journal .achievement-list h3{font-size:18px}}
+@media(max-width:650px){.survivor-journal .dossier-locations{grid-template-columns:1fr}.survivor-journal .record-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.survivor-journal .record-activity .record-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.survivor-journal .achievement-list{grid-template-columns:1fr}.survivor-journal .summary-progress{min-width:70px}.survivor-journal .summary-seal{display:none}.survivor-journal .dossier-tabs button{font-size:15px;padding-inline:8px}.survivor-journal .dossier-tabs button span{margin-right:5px}.survivor-journal .exploration-key small{margin-left:0}}
+/* Touch-only compact landscape: desktop rules above remain unchanged. */
+@media (pointer:coarse) and (orientation:landscape) and (max-width:1000px) and (max-height:500px){
+ .survivor-journal .journal-overlay{overflow:hidden;overscroll-behavior:none}
+ .survivor-journal .journal-panel{padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom));min-width:0;overscroll-behavior:none}
+ .survivor-journal .journal-panel>header{padding:0 0 2px;min-height:44px;gap:10px}
+ .survivor-journal .journal-panel header small{font-size:9px;letter-spacing:.16em}
+ .survivor-journal .journal-panel h2{font-size:22px;margin-top:2px}
+ .survivor-journal .journal-panel [data-close]{width:44px;height:44px;min-height:44px;font-size:22px}
+ .survivor-journal .journal-panel .dossier-tabs{min-height:36px;margin-bottom:5px}
+ .survivor-journal .dossier-tabs button{min-height:36px;padding:5px 14px;font-size:16px}
+ .survivor-journal .dossier-filters{gap:5px;padding-bottom:5px;overflow:visible;flex-wrap:wrap}
+ .survivor-journal .dossier-filters button{min-height:36px;padding:6px 10px;font-size:10px;letter-spacing:.035em}
+ .survivor-journal .journal-content{flex:1;min-height:0;min-width:0;padding-right:6px;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+ .survivor-journal .field-records{gap:10px}
+ .survivor-journal .field-records>section{padding:10px 12px}
+ .survivor-journal .record-heading{margin-bottom:8px;gap:10px}
+ .survivor-journal .record-stats>div{padding:5px 8px}
+ .survivor-journal .record-stats svg{width:20px;height:20px;margin-bottom:2px}
+ .survivor-journal .record-stats dt{min-height:28px}
+ .survivor-journal .record-stats dd{margin-top:3px;font-size:25px}
+ .survivor-journal .record-footnote{margin-top:8px;padding-top:6px}
+ .survivor-journal .commendation-summary{padding:7px 12px;gap:12px;margin-bottom:8px;min-width:0}
+ .survivor-journal .summary-seal{padding:6px}
+ .survivor-journal .summary-seal svg{width:24px;height:24px}
+ .survivor-journal .commendation-summary>div:nth-child(2){min-width:0}
+ .survivor-journal .commendation-summary h3{font-size:22px;line-height:1.1;margin:2px 0}
+ .survivor-journal .commendation-summary small{font-size:9px}
+ .survivor-journal .commendation-summary p{font-size:10px;line-height:1.3}
+ .survivor-journal .summary-progress{min-width:100px}
+ .survivor-journal .summary-progress strong{font-size:28px}
+ .survivor-journal .achievement-list .commendation{padding:10px 12px;gap:10px}
+ .survivor-journal .journal-status{margin-top:3px}
+}
+@media(prefers-reduced-motion:reduce){.survivor-journal .journal-panel button{transition:none}.survivor-journal .journal-content{scroll-behavior:auto}}

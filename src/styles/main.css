@@ -1,0 +1,115 @@
+:root {
+  color-scheme: dark;
+  --night: #041b37; --ice: #9deaff; --cyan: #35ceff; --orange: #ff8c08;
+  --fade-duration: 340ms;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--night);
+}
+* { box-sizing: border-box; }
+html, body, #app { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { overscroll-behavior: none; }
+#app { position: relative; isolation: isolate; }
+.screen { position: absolute; inset: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+.landing { background: #06254b; isolation: isolate; --look-x: 0; --look-y: 0; }
+.environment-plane { position: absolute; inset: -2%; transform: translate(calc(var(--look-x) * -3px), calc(var(--look-y) * -2px)); will-change: transform; }
+.environment-art { width: 100%; height: 100%; object-fit: cover; display: block; user-select: none; animation: camera-drift 22s ease-in-out infinite alternate; }
+.aurora { position: absolute; top: -6%; left: 32%; width: 78%; height: 43%; pointer-events: none; mix-blend-mode: screen; opacity: .21; mask-image: linear-gradient(#000 12%, transparent 95%); background: repeating-linear-gradient(99deg, transparent 0 4%, rgba(5, 245, 189, .16) 5%, rgba(8, 227, 219, .55) 6%, transparent 8% 14%); filter: blur(9px); transform-origin: top; animation: aurora-flow 13s ease-in-out infinite alternate; }
+.aurora-two { left: 46%; top: 2%; opacity: .12; animation-delay: -7s; animation-duration: 17s; }
+.cast-stage { position: absolute; width: var(--cast-width, 100%); height: var(--cast-height, 100%); bottom: var(--cast-bottom, -1%); left: var(--cast-left, 0px); pointer-events: none; animation: cast-enter 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.cast-motion { position: relative; width: 100%; height: 100%; transform: translate(calc(var(--look-x) * 4px - 4px), calc(var(--look-y) * 2.5px)); will-change: transform; }
+.landing-art { display: block; width: 100%; height: 100%; object-fit: contain; user-select: none; }
+/* Separate from cast-motion/cast-enter: only the source video animates.
+   Size and ground anchoring account for the clip's transparent square padding. */
+.landing-video-frame { position: absolute; left: var(--cast-video-left, 8px); bottom: var(--cast-video-bottom, 0px); width: var(--cast-video-size, 1px); height: var(--cast-video-size, 1px); pointer-events: none; animation: none; transform: none; transition: none; }
+.cast-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; aspect-ratio: 1; object-fit: contain; pointer-events: none; animation: none; transform: none; transition: none; }
+.cast-contact-shadow { position: absolute; display: none; border-radius: 50%; background: radial-gradient(ellipse, rgba(10,34,58,var(--contact-core,.22)), rgba(10,34,58,var(--contact-soft,.085)) 35%, transparent 74%); }
+.landing-video-frame:has(.cast-video:not([hidden])) .cast-contact-shadow { display: block; }
+/* Measured in the unmodified clip's 960px source space. Rear contacts sit
+   higher/smaller/lighter; foreground paws and skis have separate depth planes.
+   The small zombie's legs are occluded: do not invent a shadow for hidden feet. */
+.contact-zombie-rear { left: 85%; top: 65.7%; width: 8%; height: 1.8%; --contact-core: .14; --contact-soft: .05; }
+.contact-zombie-front { left: 80.6%; top: 66.6%; width: 9%; height: 2.2%; --contact-core: .18; --contact-soft: .065; }
+.contact-wolf { left: 10.9%; top: 79.8%; width: 33.3%; height: 5.4%; }
+.contact-track { left: 34.5%; top: 76.2%; width: 27%; height: 4%; --contact-core: .17; --contact-soft: .065; }
+.contact-snowmobile { left: 40%; top: 80.5%; width: 48%; height: 4.8%; --contact-core: .18; --contact-soft: .07; }
+.contact-far-ski { left: 74%; top: 81.1%; width: 16%; height: 2.2%; --contact-core: .19; --contact-soft: .075; }
+.contact-skis { left: 49%; top: 83.2%; width: 25%; height: 2.5%; }
+.cast-lighting { position: absolute; inset: 0; }
+.eye-glow { position: absolute; left: var(--x); top: var(--y); width: 2.3%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, var(--eye-color) 0, transparent 65%); mix-blend-mode: screen; opacity: .35; animation: eye-pulse 3.8s ease-in-out var(--delay) infinite alternate; }
+.ember { --eye-color: #ff4b00; }
+.violet { --eye-color: #fc29ff; }
+.toxic { --eye-color: #baff00; }
+.headlight { position: absolute; width: 7%; height: 9%; border-radius: 50%; background: radial-gradient(ellipse, rgba(231,255,255,.8), rgba(61,200,255,.28) 24%, transparent 67%); mix-blend-mode: screen; animation: headlight-idle 2.4s ease-in-out infinite alternate; }
+.headlight-left { left: 48.8%; top: 60.6%; }
+.headlight-right { left: 54.4%; top: 61.6%; width: 6%; animation-delay: -.8s; }
+.headlight-beam { position: absolute; left: 54%; top: 62%; width: 32%; height: 24%; background: conic-gradient(from 90deg at 0 0, transparent 0deg, rgba(155,230,255,.08) 15deg, rgba(155,230,255,.14) 27deg, transparent 42deg); mix-blend-mode: screen; mask-image: linear-gradient(90deg, #000, transparent); animation: headlight-idle 3s ease-in-out infinite alternate; }
+.exhaust { position: absolute; left: 26%; top: 62%; width: 10%; height: 12%; }
+.exhaust i { position: absolute; width: 50%; height: 38%; border-radius: 50%; background: radial-gradient(ellipse, rgba(178,224,246,.15), transparent 70%); animation: exhaust-puff 3.6s linear infinite; }
+.exhaust i:nth-child(2) { animation-delay: -1.2s; }
+.exhaust i:nth-child(3) { animation-delay: -2.4s; }
+.distant-mist { position: absolute; inset: 25% -5% 15%; pointer-events: none; background: radial-gradient(ellipse at 78% 60%, rgba(134,210,237,.13), transparent 50%); animation: mist-drift 20s ease-in-out infinite alternate; }
+.ground-fog { position: absolute; left: -10%; bottom: -5%; width: 120%; height: 28%; pointer-events: none; background: radial-gradient(ellipse at 15% 75%, rgba(160,217,242,.23), transparent 42%), radial-gradient(ellipse at 78% 80%, rgba(164,217,242,.18), transparent 42%); animation: mist-drift 17s ease-in-out infinite alternate-reverse; }
+.cinema-grade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(2,16,36,.28), transparent 26%), radial-gradient(ellipse at 55% 45%, transparent 40%, rgba(0,14,36,.19)); }
+#snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.landing-ui { position: absolute; right: max(3.2%, env(safe-area-inset-right)); top: max(5.5%, env(safe-area-inset-top)); bottom: max(17%, env(safe-area-inset-bottom)); width: 34%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 24px; pointer-events: none; }
+.logo-wrap { width: 100%; max-width: 650px; position: relative; animation: logo-enter 1.25s cubic-bezier(.2,.7,.2,1) both; }
+.game-logo { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 12px rgba(0,14,32,.35)) drop-shadow(0 0 9px rgba(56,192,255,.16)); user-select: none; animation: logo-light 6s ease-in-out infinite alternate; }
+.logo-star { position: absolute; left: 49.8%; top: 33%; width: 3px; height: 3px; border-radius: 50%; background: #fff; box-shadow: 0 0 12px 4px rgba(130,244,255,.55); animation: star-shimmer 4s ease-in-out infinite; }
+.play-wrap { position: relative; width: 94%; max-width: 570px; pointer-events: auto; filter: drop-shadow(0 6px 8px rgba(0,15,38,.65)); animation: button-enter 1s cubic-bezier(.2,.7,.2,1) both; }
+.play-wrap::before { content: ''; position: absolute; inset: -8px -12px; background: radial-gradient(ellipse, rgba(42,184,255,.28), transparent 68%); animation: button-aura 3.5s ease-in-out infinite alternate; pointer-events: none; }
+.play-button { --hex: polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%); position: relative; width: 100%; height: clamp(64px, 12vh, 124px); display: grid; place-items: center; padding: 0 8%; border: 0; background: linear-gradient(180deg,#f4ffff,#42eaff 15%,#1465aa 47%,#efffff 51%,#087fc8 78%,#8aeaff); clip-path: var(--hex); cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; transform: translateY(0); transition: transform 130ms, filter 180ms; isolation: isolate; }
+.play-button::before { content: ''; position: absolute; inset: 3px; clip-path: var(--hex); background: linear-gradient(#052b4c,#0d4773 45%,#031b39 47%,#032443); }
+.button-panel { position: absolute; inset: 7px; clip-path: var(--hex); background: linear-gradient(180deg,#fff99a 0,#ffd02b 5%,#ff9c0b 11%,#ff6404 48%,#ef3a00 50%,#ff7a00 90%,#ffd52e 96%,#fff6a8 100%); box-shadow: inset 0 0 16px rgba(255,229,67,.8); }
+.button-panel::after { content: ''; position: absolute; inset: 8px 4%; border-top: 1px solid rgba(255,255,220,.65); border-bottom: 1px solid rgba(255,239,79,.75); clip-path: var(--hex); }
+.button-label { position: relative; z-index: 2; color: #fffdf2; font-family: Impact, 'Arial Black', Arial, sans-serif; font-size: clamp(25px, 3.6vw, 62px); font-weight: 900; font-style: italic; letter-spacing: .025em; line-height: 1; white-space: nowrap; text-shadow: 1px 2px 0 #57200a, 2px 4px 0 #672200, 0 0 12px rgba(255,225,123,.25); transform: translate(-1px,-2px); }
+.button-shine { position: absolute; z-index: 1; inset: 6px; clip-path: var(--hex); overflow: hidden; }
+.button-shine::after { content: ''; position: absolute; inset: -50% auto -50% -70%; width: 35%; background: linear-gradient(90deg,transparent,rgba(255,255,235,.5),transparent); transform: skewX(-24deg); animation: button-shine 5.5s ease-in-out infinite; }
+@media (hover: hover) { .play-button:not(:disabled):hover { transform: translateY(-3px); filter: brightness(1.13); } }
+.play-button:not(:disabled):active { transform: translateY(3px) scale(.975); filter: brightness(.95); }
+.play-button:focus-visible { filter: brightness(1.22); outline: 0; }
+.play-wrap:has(.play-button:focus-visible) { filter: drop-shadow(0 0 10px #b9faff) drop-shadow(0 0 24px #1da8ff); }
+.play-button:disabled { cursor: default; }
+.landing:not(.is-ready) { opacity: 0; visibility: hidden; pointer-events: none; }
+.landing:not(.is-ready) *, .landing:not(.is-ready) *::before, .landing:not(.is-ready) *::after { animation-play-state: paused !important; }
+.landing.is-paused *, .landing.is-paused *::before, .landing.is-paused *::after { animation-play-state: paused !important; }
+@keyframes camera-drift { from { transform: scale(1.012) translate(0,0); } to { transform: scale(1.024) translate(-.3%,.2%); } }
+@keyframes aurora-flow { from { transform: skewX(-10deg) translateX(-3%); opacity: .1; } to { transform: skewX(9deg) translateX(3%); opacity: .24; } }
+@keyframes mist-drift { from { transform: translateX(-2%); opacity: .6; } to { transform: translateX(2%); opacity: 1; } }
+@keyframes eye-pulse { to { opacity: .65; } }
+@keyframes headlight-idle { from { opacity: .45; } to { opacity: .85; } }
+@keyframes exhaust-puff { from { opacity: 0; transform: translate(0,0) scale(.4); } 25% { opacity: .7; } to { opacity: 0; transform: translate(-95%,-30%) scale(2); } }
+@keyframes logo-light { to { filter: drop-shadow(0 6px 12px rgba(0,14,32,.35)) drop-shadow(0 0 15px rgba(56,210,255,.35)); } }
+@keyframes star-shimmer { 0%,75%,100% { opacity: .2; transform: scale(.7); } 83% { opacity: 1; transform: scale(1.6); } }
+@keyframes button-aura { to { opacity: .45; transform: scale(1.025); } }
+@keyframes button-shine { 0%,62% { left: -70%; } 88%,100% { left: 140%; } }
+@keyframes cast-enter { from { transform: translateY(16px); } to { transform: translateY(0); } }
+@keyframes logo-enter { from { transform: translateY(-12px); } to { transform: translateY(0); } }
+@keyframes button-enter { from { transform: translateY(12px); } to { transform: translateY(0); } }
+@media (max-height: 500px) and (orientation: landscape) {
+  .landing-ui { top: max(7%, env(safe-area-inset-top)); bottom: max(16%, env(safe-area-inset-bottom)); width: 33%; right: max(3%, env(safe-area-inset-right)); gap: 12px; }
+  .play-button { height: clamp(54px, 15vh, 76px); }
+  .button-label { font-size: clamp(23px,3.6vw,38px); }
+  .button-panel { inset: 5px; }
+}
+@media (max-aspect-ratio: 3/2) and (orientation: landscape) { .landing-ui { width: 35%; top: 7%; bottom: 21%; right: 2%; } }
+@media (orientation: portrait) {
+  .landing-ui { top: 7%; right: 7%; width: 86%; bottom: 39%; }
+  .logo-wrap { max-width: 550px; }
+  .play-wrap { width: 90%; }
+  .button-label { font-size: clamp(25px,7vw,48px); }
+}
+.trailer, .main-menu-slot { background: #000; }
+.main-menu-slot:focus { outline: none; }
+#trailer-video { display: block; width: 100%; height: 100%; object-fit: contain; }
+.skip-button { position: absolute; right: max(22px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); min-height: 44px; min-width: 76px; padding: 10px 18px; color: #fff; background: rgba(3,14,26,.8); border: 1px solid rgba(198,233,255,.65); border-radius: 4px; font: 700 12px/1.2 Arial,sans-serif; letter-spacing: .14em; cursor: pointer; touch-action: manipulation; transition: background 150ms,border-color 150ms; }
+.skip-button:hover, .skip-button:focus-visible { background: #12334c; border-color: var(--ice); outline: 2px solid var(--ice); outline-offset: 3px; }
+.skip-button:active { background: #245575; }
+.cinematic-fade { position: absolute; inset: 0; z-index: 10; background: #000; opacity: 0; pointer-events: none; transition: opacity var(--fade-duration) ease-in-out; }
+.cinematic-fade.is-dark { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --fade-duration: 1ms; }
+  .landing *, .landing *::before, .landing *::after { animation: none !important; }
+  .environment-plane, .cast-motion { transform: none; will-change: auto; }
+  *, *::after { transition-duration: 1ms !important; }
+}

@@ -1,0 +1,30 @@
+// Data-only catalogue. Add future activities through journal events, not UI counters.
+import {legacyLG} from '../../player/economy.js';
+const a=(id,name,category,metric,target,xp,gold)=>Object.freeze({id,name,category,metric,target,xp,gold:legacyLG(gold)});
+export const ACHIEVEMENTS=Object.freeze([
+ a('first-steps','First footprints','Exploration','regions',1,20,5),
+ a('wayfarer','Across the snow','Exploration','regions',4,40,10),
+ a('cartographer','Eight destinations','Exploration','regions',8,80,20),
+ a('military-scout','Beyond the perimeter','Exploration','military',1,35,8),
+ a('peak-scout','Into the peaks','Exploration','peaks',1,40,10),
+ a('first-clear','A little breathing room','Survival','clears',1,40,10),
+ a('clear-three','Holding the line','Survival','clears',3,70,15),
+ a('clear-ten','Persistent protector','Survival','clears',10,120,25),
+ a('first-defeat','Stand your ground','Survival','defeats',1,20,5),
+ a('defeat-25','Winter veteran','Survival','defeats',25,70,15),
+ a('defeat-100','Against the horde','Survival','defeats',100,150,30),
+ a('wolf-10','Pack breaker','Survival','wolf',10,60,12),
+ a('armored-5','Crack the armour','Survival','armored',5,60,12),
+ a('toxic-5','Clean sweep','Survival','toxic',5,60,12),
+ a('bear-encounter','Do not wake the forest','Bosses','bearSeen',1,25,5),
+ a('king-encounter','An audience with the King','Bosses','kingSeen',1,40,10),
+ a('bear-defeat','Forest guardian','Bosses','bear',1,100,25),
+ a('king-defeat','The crown falls','Bosses','king',1,180,40),
+ a('ten-minutes','Finding your feet','Survival','seconds',600,35,8),
+ a('one-hour','A long winter','Survival','seconds',3600,100,20),
+ a('level-three','Growing stronger','Progression','level',3,35,8),
+ a('level-six','Seasoned survivor','Progression','level',6,75,15),
+ a('first-upgrade','Built to last','Progression','upgrades',1,25,5),
+ a('hoops-ten','Nothing but frost','Activities','hoopsBaskets',10,50,10),
+ a('launch-five','Snowbound traveller','Activities','launches',5,50,10),
+]);

@@ -1,0 +1,100 @@
+/* Shared visual-viewport stage. Desktop rules and artwork remain untouched. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-device-family='mobile-tablet'], html[data-device-family='mobile-tablet'] body { background: var(--night); }
+html[data-device-family='mobile-tablet'] body { position: fixed; inset: 0; }
+html[data-device-family='mobile-tablet'] #app { width: 100%; height: 100%; overflow: hidden; background: var(--night); }
+html[data-device-family='mobile-tablet'] .landing { height: var(--scene-height, 100%); bottom: auto; }
+@supports (height: 100dvh) {
+  html[data-device-family='mobile-tablet'] #app { height: 100dvh; }
+}
+html[data-device-family='mobile-tablet'] .landing-ui {
+  left: calc(var(--fit-left) + var(--fit-width) * .64); right: auto;
+  top: calc(var(--fit-top) + var(--fit-height) * .055); bottom: auto;
+  width: calc(var(--fit-width) * .34); height: calc(var(--fit-height) * .79);
+  gap: calc(var(--ui-vh) * 2); overscroll-behavior: contain;
+}
+html[data-device-family='mobile-tablet'] .play-button { height: clamp(44px, calc(var(--ui-vh) * 15), 76px); }
+html[data-device-family='mobile-tablet'] .button-label { font-size: clamp(18px, calc(var(--ui-vw) * 3.6), 38px); }
+html[data-device-family='mobile-tablet'] .welcome-panel { max-width: 100%; }
+html[data-device-family='mobile-tablet'] .lobby {
+  background: var(--night) url('/assets/lobby-environment.png') center / cover no-repeat;
+}
+html[data-device-family='mobile-tablet'] .lobby-scene {
+  left: var(--fit-left); top: var(--fit-top); transform: none;
+}
+html[data-device-family='mobile-tablet'] .lobby-environment { visibility: hidden; }
+html[data-device-family='mobile-tablet'] .lobby-foreground {
+  --lobby-foreground-width: var(--mobile-foreground-width);
+  --lobby-foreground-left: var(--mobile-foreground-left);
+  --lobby-foreground-top: var(--mobile-foreground-top);
+}
+html[data-device-family='mobile-tablet'] .lobby-ui {
+  left: var(--fit-left); top: var(--fit-top); right: auto; bottom: auto;
+  width: var(--fit-width); height: var(--fit-height);
+  --base-edge: max(6px, calc(var(--ui-vw) * 2.5)); --base-bottom: max(6px, calc(var(--ui-vh) * 4));
+}
+html[data-device-family='mobile-tablet'] .lobby-header {
+  top: 2px; left: var(--base-edge); right: var(--base-edge);
+  gap: calc(var(--ui-vw) * 1);
+}
+html[data-device-family='mobile-tablet'] .lobby-header-logo { width: 18%; }
+html[data-device-family='mobile-tablet'] .player-hud { width: clamp(55%, 360px, 74%); }
+html[data-device-family='mobile-tablet'] .hud-action { min-width: 0; min-height: 28px; width: 10%; }
+html[data-device-family='mobile-tablet'] .hud-nickname { font-size: max(10px, calc(var(--hud-unit, 3px) * 3.15)); }
+html[data-device-family='mobile-tablet'] .hud-nickname[data-long='true'] { font-size: max(10px, calc(var(--hud-unit, 3px) * 2.8)); }
+html[data-device-family='mobile-tablet'] .hud-level { font-size: max(10px, calc(var(--hud-unit, 3px) * 3.2)); }
+html[data-device-family='mobile-tablet'] .hud-gold { font-size: max(10px, calc(var(--hud-unit, 3px) * 3.25)); }
+html[data-device-family='mobile-tablet'] .hud-xp { font-size: max(8px, calc(var(--hud-unit, 3px) * 1.95)); }
+html[data-device-family='mobile-tablet'] .lobby-side-actions {
+  left: var(--base-edge); top: calc(var(--ui-vh) * 24);
+  width: min(calc(var(--ui-vw) * 23), calc(var(--ui-vh) * 40));
+}
+html[data-device-family='mobile-tablet'] .lobby-side-actions .base-button { min-height: clamp(24px, calc(var(--ui-vh) * 15), 32px); }
+html[data-device-family='mobile-tablet'] .survivor-status { margin-top: max(4px, calc(var(--ui-vh) * 1.6)); }
+html[data-device-family='mobile-tablet'] .lobby-equipment-actions {
+  left: var(--base-edge); bottom: var(--base-bottom);
+  height: max(53px, calc(var(--ui-vh) * 18)); gap: max(5px, calc(var(--ui-vw) * 1));
+}
+html[data-device-family='mobile-tablet'] .lobby-launch {
+  right: var(--base-edge); bottom: var(--base-bottom);
+  width: min(calc(var(--ui-vw) * 34), calc(var(--ui-vh) * 44)); gap: calc(var(--ui-vh) * .6);
+}
+/* A keyboard may leave less height than a complete proportional popup. Only
+   that existing popup scrolls; the game/body never acquire page scrolling. */
+html[data-device-family='mobile-tablet'][data-guest-entry='true'] .landing-ui {
+  left: var(--safe-left); top: var(--safe-top); width: var(--safe-width); height: var(--safe-height);
+  display: block; overflow: auto; -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin; scrollbar-color: #276886 transparent;
+}
+html[data-device-family='mobile-tablet'][data-guest-entry='true'] .logo-wrap { display: none; }
+html[data-device-family='mobile-tablet'][data-guest-entry='true'] .landing-ui::-webkit-scrollbar { width: 6px; }
+html[data-device-family='mobile-tablet'][data-guest-entry='true'] .landing-ui::-webkit-scrollbar-track { background: transparent; }
+html[data-device-family='mobile-tablet'][data-guest-entry='true'] .landing-ui::-webkit-scrollbar-thumb { background: #276886; border-radius: 3px; }
+html[data-device-family='mobile-tablet'][data-guest-entry='true'] .welcome-panel {
+  position: relative; top: auto; left: auto; transform: none;
+  width: min(360px, 94%); max-width: none; margin: 4px auto 12px;
+}
+.lobby-static { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+/* Older supported Safari versions predate container query units. These
+   measured equivalents retain the same typography and SVG proportions. */
+@supports not (font-size: 1cqw) {
+  .hud-nickname { font-size: calc(var(--hud-unit, 6px) * 3.15); }
+  .hud-nickname[data-long='true'] { font-size: calc(var(--hud-unit, 6px) * 2.8); }
+  .hud-level { font-size: calc(var(--hud-unit, 6px) * 3.2); }
+  .hud-xp { font-size: calc(var(--hud-unit, 6px) * 1.95); }
+  .hud-gold { font-size: calc(var(--hud-unit, 6px) * 3.25); }
+  .hud-xp-bar { border-width: 1px; }
+  .lobby-mode-label { font: italic 700 calc(var(--mode-unit, 2px) * 7.4)/1 'Lofi Header', Impact, sans-serif; }
+  .lobby-mode-skull { height: calc(var(--mode-unit, 2px) * 9.99); }
+  #lobby-mode-selector::after {
+    width: calc(var(--mode-unit, 2px) * 4.5); height: calc(var(--mode-unit, 2px) * 4.5);
+    border-width: 0 calc(var(--mode-unit, 2px) * .85) calc(var(--mode-unit, 2px) * .85) 0;
+  }
+  .guest-description { font-size: clamp(10px, calc(var(--guest-unit, 3px) * 4), 18px); }
+  #guest-nickname::placeholder { font-size: clamp(10px, calc(var(--guest-unit, 3px) * 3.6), 16px); }
+  .guest-error, .guest-warning { font-size: clamp(8px, calc(var(--guest-unit, 3px) * 2.8), 12px); }
+  .guest-action span { font: italic 900 clamp(10px, calc(var(--guest-unit, 3px) * 4), 18px)/1 Arial, sans-serif; }
+}
+/* Do not replace icons with rectangular color blocks on engines that cannot
+   use the source HUD as a luminance mask. Its normal artwork stays visible. */
+@supports not (mask-mode: luminance) { .player-hud::after { display: none; } }

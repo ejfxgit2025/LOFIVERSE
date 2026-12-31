@@ -1,0 +1,25 @@
+/* Reuse the reference frame/header/X; cover only its baked welcome content. */
+.welcome-panel { container-type: inline-size; }
+.guest-form {
+  --guest-ice: #48dcff; --guest-white: #e1e9ed;
+  position: absolute; inset: 28% 9% 8%; margin: 0;
+  color: var(--guest-white); background: linear-gradient(125deg, #001827, #031e30 55%, #001827);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.guest-description { position: absolute; top: 0; left: 0; width: 100%; margin: 0; text-align: center; font-size: clamp(10px, 4cqw, 18px); font-style: italic; line-height: 1.3; }
+.guest-input-frame { position: absolute; top: 18%; left: 4%; width: 92%; height: 22%; padding: 1px; background: linear-gradient(#8deaff, #136c96, #42d6ff); clip-path: polygon(3% 0,97% 0,100% 25%,100% 75%,97% 100%,3% 100%,0 75%,0 25%); }
+.guest-input-frame:focus-within { background: #a5f4ff; }
+#guest-nickname { display: block; width: 100%; height: 100%; min-width: 0; padding: 0 8px; border: 0; border-radius: 0; outline: none; color: #fff; background: #031321; font: 16px/1.2 Arial,sans-serif; clip-path: polygon(3% 0,97% 0,100% 25%,100% 75%,97% 100%,3% 100%,0 75%,0 25%); }
+#guest-nickname::placeholder { color: #9ebccb; font-size: clamp(10px, 3.6cqw, 16px); }
+.guest-input-frame:has([aria-invalid="true"]) { background: #ffc078; }
+.guest-error { position: absolute; top: 41%; left: 0; width: 100%; margin: 0; color: #ffd092; text-align: center; font-size: clamp(8px, 2.8cqw, 12px); line-height: 1.15; }
+.guest-actions { position: absolute; top: 57%; left: 2%; width: 96%; height: 21%; display: grid; grid-template-columns: 1fr 1.4fr; gap: 4%; }
+.guest-action { position: relative; min-width: 0; padding: 0; border: 0; cursor: pointer; touch-action: manipulation; color: #fff; background: linear-gradient(#c7faff, #00cfff 40%, #07547c 52%, #00d5ff); clip-path: polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%); transition: filter 120ms, transform 80ms; }
+.guest-action::before { content: ''; position: absolute; inset: 2px; background: linear-gradient(#174b69, #07304d 45%, #001425 51%, #074365); clip-path: inherit; }
+.guest-continue::before { background: linear-gradient(#ffdc59, #ffb800 42%, #ee7500 53%, #ffb800); }
+.guest-action span { position: relative; font: italic 900 clamp(10px, 4cqw, 18px)/1 Arial,sans-serif; text-shadow: 1px 2px 0 #001321; }
+@media (hover: hover) { .guest-action:hover { filter: brightness(1.15); } }
+.guest-action:active { filter: brightness(.85); transform: scale(.98); }
+.guest-action:focus-visible { outline: none; filter: brightness(1.3); }
+.guest-warning { position: absolute; top: 83%; left: 0; width: 100%; margin: 0; color: #b3ccd8; text-align: center; font-size: clamp(8px, 2.8cqw, 12px); line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) { .guest-action { transition: none; } }

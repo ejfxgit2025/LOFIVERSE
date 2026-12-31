@@ -1,0 +1,254 @@
+{
+  "runner": {
+    "canonicalHeight": 1,
+    "sourceYaw": 0,
+    "clips": {
+      "Idle": {
+        "duration": 4.333333333333333,
+        "loop": true,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Walk": {
+        "duration": 4,
+        "loop": true,
+        "unitHeightSpeed": 0.15737708060742997,
+        "retargetedFrom": null
+      },
+      "Run": {
+        "duration": 0.8,
+        "loop": true,
+        "unitHeightSpeed": 1.1393441492162566,
+        "retargetedFrom": null
+      },
+      "Attack": {
+        "duration": 2.6,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Death": {
+        "duration": 2.8,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Scream": {
+        "duration": 2.6333333333333333,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Hit": {
+        "duration": 2,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": "armored"
+      }
+    }
+  },
+  "armored": {
+    "canonicalHeight": 1,
+    "sourceYaw": 0,
+    "clips": {
+      "Idle": {
+        "duration": 4.233333333333333,
+        "loop": true,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Walk": {
+        "duration": 4.033333333333333,
+        "loop": true,
+        "unitHeightSpeed": 0.15339620434498036,
+        "retargetedFrom": null
+      },
+      "Attack": {
+        "duration": 3.8333333333333335,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Hit": {
+        "duration": 2,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Death": {
+        "duration": 3.3333333333333335,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      }
+    }
+  },
+  "wolf": {
+    "canonicalHeight": 1,
+    "sourceYaw": 0,
+    "clips": {
+      "Idle": {
+        "duration": 1.2999999970197678,
+        "loop": true,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Walk": {
+        "duration": 1,
+        "loop": true,
+        "unitHeightSpeed": 0.6506384009005243,
+        "retargetedFrom": null
+      },
+      "Run": {
+        "duration": 0.43333333333333335,
+        "loop": true,
+        "unitHeightSpeed": 3.226862760110712,
+        "retargetedFrom": null
+      },
+      "Attack": {
+        "duration": 1.4,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Death": {
+        "duration": 1.1333333333333333,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      }
+    }
+  },
+  "toxic": {
+    "canonicalHeight": 1,
+    "sourceYaw": 0,
+    "clips": {
+      "Idle": {
+        "duration": 4,
+        "loop": true,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Walk": {
+        "duration": 4.033333333333333,
+        "loop": true,
+        "unitHeightSpeed": 0.16342655298560593,
+        "retargetedFrom": null
+      },
+      "Run": {
+        "duration": 0.8,
+        "loop": true,
+        "unitHeightSpeed": 1.1980149719472695,
+        "retargetedFrom": null
+      },
+      "Death": {
+        "duration": 2.966666666666667,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Attack": {
+        "duration": 3.8333333333333335,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": "armored"
+      },
+      "Hit": {
+        "duration": 2,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": "armored"
+      }
+    }
+  },
+  "bear": {
+    "canonicalHeight": 1,
+    "sourceYaw": 0,
+    "clips": {
+      "Idle": {
+        "duration": 4.233333333333333,
+        "loop": true,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Walk": {
+        "duration": 4.033333333333333,
+        "loop": true,
+        "unitHeightSpeed": 0.11760472433594932,
+        "retargetedFrom": "armored"
+      },
+      "Run": {
+        "duration": 0.8,
+        "loop": true,
+        "unitHeightSpeed": 0.9377622790920823,
+        "retargetedFrom": null
+      },
+      "Death": {
+        "duration": 3.3333333333333335,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Attack": {
+        "duration": 3.8333333333333335,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": "armored"
+      },
+      "Hit": {
+        "duration": 2,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": "armored"
+      }
+    }
+  },
+  "king": {
+    "canonicalHeight": 1,
+    "sourceYaw": 0,
+    "clips": {
+      "Idle": {
+        "duration": 4.233333333333333,
+        "loop": true,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Walk": {
+        "duration": 4,
+        "loop": true,
+        "unitHeightSpeed": 0.23716658987006947,
+        "retargetedFrom": null
+      },
+      "Run": {
+        "duration": 0.8,
+        "loop": true,
+        "unitHeightSpeed": 1.9019676879773018,
+        "retargetedFrom": null
+      },
+      "Attack": {
+        "duration": 2.6333333333333333,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Death": {
+        "duration": 2.966666666666667,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Scream": {
+        "duration": 2.8,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": null
+      },
+      "Hit": {
+        "duration": 2,
+        "loop": false,
+        "unitHeightSpeed": null,
+        "retargetedFrom": "armored"
+      }
+    }
+  }
+}

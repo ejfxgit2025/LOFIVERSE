@@ -1,0 +1,2016 @@
+{
+  "version": 1,
+  "units": "metres",
+  "source": "Developer-supplied environment GLBs; Blender/Tripo workflow; see CREDITS.md for rights and AI-license status",
+  "assets": {
+    "tree": {
+      "label": "Snowy pine",
+      "source": "tree.glb",
+      "original": {
+        "bytes": 150630832,
+        "verts": 2548712,
+        "tris": 4964422,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.5961,
+        1,
+        0.5658
+      ],
+      "scale": 6.5,
+      "dimensions": {
+        "x": 3.8748,
+        "y": 6.5,
+        "z": 3.6775
+      },
+      "levels": [
+        {
+          "id": "world:tree:mid",
+          "suffix": "mid",
+          "mesh": "tree-mesh",
+          "distance": 0,
+          "file": "world-tree-mid.glb",
+          "url": "./assets/survival/world-tree-mid.glb",
+          "bytes": 918684,
+          "verts": 3228,
+          "tris": 2678,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:tree:far",
+          "suffix": "far",
+          "mesh": "tree-mesh",
+          "distance": null,
+          "file": "world-tree-far.glb",
+          "url": "./assets/survival/world-tree-far.glb",
+          "bytes": 318728,
+          "verts": 2455,
+          "tris": 1708,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ],
+      "batch": "c7679474-6b7f-4baf-b09a-24531cf6cf70"
+    },
+    "crystal": {
+      "label": "Ice crystal cluster",
+      "source": "ICE CRISTAL.glb",
+      "original": {
+        "bytes": 150593116,
+        "verts": 2523299,
+        "tris": 4942454,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.7827,
+        1,
+        0.7223
+      ],
+      "scale": 3.6,
+      "dimensions": {
+        "x": 2.8179,
+        "y": 3.6,
+        "z": 2.6004
+      },
+      "levels": [
+        {
+          "id": "world:crystal:mid",
+          "suffix": "mid",
+          "mesh": "crystal-mesh",
+          "distance": 0,
+          "file": "world-crystal-mid.glb",
+          "url": "./assets/survival/world-crystal-mid.glb",
+          "bytes": 1038232,
+          "verts": 3066,
+          "tris": 2590,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:crystal:far",
+          "suffix": "far",
+          "mesh": "crystal-mesh",
+          "distance": null,
+          "file": "world-crystal-far.glb",
+          "url": "./assets/survival/world-crystal-far.glb",
+          "bytes": 350504,
+          "verts": 2574,
+          "tris": 1962,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ],
+      "batch": "c7679474-6b7f-4baf-b09a-24531cf6cf70"
+    },
+    "barricade": {
+      "label": "Snowy wooden barricade",
+      "source": "snowy wooden barricade 3d model.glb",
+      "original": {
+        "bytes": 151837384,
+        "verts": 2578771,
+        "tris": 4997062,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        1,
+        0.8976,
+        0.6493
+      ],
+      "scale": 2.1167,
+      "dimensions": {
+        "x": 2.1167,
+        "y": 1.9,
+        "z": 1.3744
+      },
+      "levels": [
+        {
+          "id": "world:barricade:mid",
+          "suffix": "mid",
+          "mesh": "barricade-mesh",
+          "distance": 0,
+          "file": "world-barricade-mid.glb",
+          "url": "./assets/survival/world-barricade-mid.glb",
+          "bytes": 860556,
+          "verts": 4635,
+          "tris": 3706,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:barricade:far",
+          "suffix": "far",
+          "mesh": "barricade-mesh",
+          "distance": null,
+          "file": "world-barricade-far.glb",
+          "url": "./assets/survival/world-barricade-far.glb",
+          "bytes": 324268,
+          "verts": 3934,
+          "tris": 2836,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ],
+      "batch": "c7679474-6b7f-4baf-b09a-24531cf6cf70"
+    },
+    "flag": {
+      "label": "Weathered flag banner",
+      "source": "flag.glb",
+      "batch": "bf2ab245-1f58-444f-987c-b33899116378",
+      "original": {
+        "bytes": 294215128,
+        "verts": 4498992,
+        "tris": 1499664,
+        "meshes": 1,
+        "images": [
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.6277,
+        1.0453,
+        0.0523
+      ],
+      "scale": 3.0612,
+      "dimensions": {
+        "x": 1.9214,
+        "y": 3.2,
+        "z": 0.1602
+      },
+      "levels": [
+        {
+          "id": "world:flag:mid",
+          "suffix": "mid",
+          "mesh": "flag-mesh",
+          "distance": 0,
+          "file": "world-flag-mid.glb",
+          "url": "./assets/survival/world-flag-mid.glb",
+          "bytes": 127064,
+          "verts": 3272,
+          "tris": 2658,
+          "meshes": 1,
+          "images": [
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:flag:far",
+          "suffix": "far",
+          "mesh": "flag-mesh",
+          "distance": null,
+          "file": "world-flag-far.glb",
+          "url": "./assets/survival/world-flag-far.glb",
+          "bytes": 84208,
+          "verts": 3289,
+          "tris": 2676,
+          "meshes": 1,
+          "images": [
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "truck": {
+      "label": "Snowy abandoned truck",
+      "source": "snowy truck 3d model.glb",
+      "original": {
+        "bytes": 151172264,
+        "verts": 2577914,
+        "tris": 4992846,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.5901,
+        0.5745,
+        1
+      ],
+      "scale": 4.4,
+      "dimensions": {
+        "x": 2.5964,
+        "y": 2.5276,
+        "z": 4.4
+      },
+      "levels": [
+        {
+          "id": "world:truck:mid",
+          "suffix": "mid",
+          "mesh": "truck-mesh",
+          "distance": 0,
+          "file": "world-truck-mid.glb",
+          "url": "./assets/survival/world-truck-mid.glb",
+          "bytes": 870556,
+          "verts": 5917,
+          "tris": 4944,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:truck:far",
+          "suffix": "far",
+          "mesh": "truck-mesh",
+          "distance": null,
+          "file": "world-truck-far.glb",
+          "url": "./assets/survival/world-truck-far.glb",
+          "bytes": 324800,
+          "verts": 4994,
+          "tris": 3752,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ],
+      "batch": "c7679474-6b7f-4baf-b09a-24531cf6cf70"
+    },
+    "cabin": {
+      "label": "Snowy log cabin",
+      "source": "snowy log cabin 3d model.glb",
+      "batch": "bf2ab245-1f58-444f-987c-b33899116378",
+      "original": {
+        "bytes": 148441508,
+        "verts": 2507769,
+        "tris": 4859094,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.934,
+        1,
+        0.9627
+      ],
+      "scale": 4.6,
+      "dimensions": {
+        "x": 4.2963,
+        "y": 4.6,
+        "z": 4.4283
+      },
+      "levels": [
+        {
+          "id": "world:cabin:mid",
+          "suffix": "mid",
+          "mesh": "cabin-mesh",
+          "distance": 0,
+          "file": "world-cabin-mid.glb",
+          "url": "./assets/survival/world-cabin-mid.glb",
+          "bytes": 539484,
+          "verts": 6174,
+          "tris": 5208,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:cabin:far",
+          "suffix": "far",
+          "mesh": "cabin-mesh",
+          "distance": null,
+          "file": "world-cabin-far.glb",
+          "url": "./assets/survival/world-cabin-far.glb",
+          "bytes": 240180,
+          "verts": 4982,
+          "tris": 3678,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "barrel": {
+      "label": "Flammable barrel",
+      "source": "flammable barrel 3d model.glb",
+      "batch": "f10b3763-6d65-4f31-8ea1-34033eb4481a",
+      "original": {
+        "bytes": 147655232,
+        "verts": 2496161,
+        "tris": 4882764,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.729,
+        1,
+        0.7455
+      ],
+      "scale": 0.95,
+      "dimensions": {
+        "x": 0.6926,
+        "y": 0.95,
+        "z": 0.7082
+      },
+      "levels": [
+        {
+          "id": "world:barrel:mid",
+          "suffix": "mid",
+          "mesh": "barrel-mesh",
+          "distance": 0,
+          "file": "world-barrel-mid.glb",
+          "url": "./assets/survival/world-barrel-mid.glb",
+          "bytes": 310200,
+          "verts": 2758,
+          "tris": 2440,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:barrel:far",
+          "suffix": "far",
+          "mesh": "barrel-mesh",
+          "distance": null,
+          "file": "world-barrel-far.glb",
+          "url": "./assets/survival/world-barrel-far.glb",
+          "bytes": 178408,
+          "verts": 2161,
+          "tris": 1670,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "cliff": {
+      "label": "Snowy rocky cliff",
+      "source": "Rocky Cliff.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 6677356,
+        "verts": 10942,
+        "tris": 14316,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.998,
+        0.8574,
+        0.998
+      ],
+      "scale": 30.3235,
+      "dimensions": {
+        "x": 30.2642,
+        "y": 26,
+        "z": 30.2642
+      },
+      "levels": [
+        {
+          "id": "world:cliff:mid",
+          "suffix": "mid",
+          "mesh": "cliff-mesh",
+          "distance": 0,
+          "file": "world-cliff-mid.glb",
+          "url": "./assets/survival/world-cliff-mid.glb",
+          "bytes": 688020,
+          "verts": 8789,
+          "tris": 10306,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:cliff:far",
+          "suffix": "far",
+          "mesh": "cliff-mesh",
+          "distance": null,
+          "file": "world-cliff-far.glb",
+          "url": "./assets/survival/world-cliff-far.glb",
+          "bytes": 245288,
+          "verts": 3645,
+          "tris": 2863,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "fallen": {
+      "label": "Fallen snowy tree",
+      "source": "Fallen Tree.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5658696,
+        "verts": 10178,
+        "tris": 14618,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.8457,
+        0.6387,
+        0.998
+      ],
+      "scale": 9.0176,
+      "dimensions": {
+        "x": 7.6262,
+        "y": 5.7593,
+        "z": 9
+      },
+      "levels": [
+        {
+          "id": "world:fallen:mid",
+          "suffix": "mid",
+          "mesh": "fallen-mesh",
+          "distance": 0,
+          "file": "world-fallen-mid.glb",
+          "url": "./assets/survival/world-fallen-mid.glb",
+          "bytes": 537656,
+          "verts": 5045,
+          "tris": 5847,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:fallen:far",
+          "suffix": "far",
+          "mesh": "fallen-mesh",
+          "distance": null,
+          "file": "world-fallen-far.glb",
+          "url": "./assets/survival/world-fallen-far.glb",
+          "bytes": 179808,
+          "verts": 1775,
+          "tris": 1453,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "house": {
+      "label": "Abandoned snowy house",
+      "source": "Abandoned House.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5531100,
+        "verts": 11022,
+        "tris": 13186,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.998,
+        0.9824,
+        0.998
+      ],
+      "scale": 8.1431,
+      "dimensions": {
+        "x": 8.1272,
+        "y": 8,
+        "z": 8.1272
+      },
+      "levels": [
+        {
+          "id": "world:house:mid",
+          "suffix": "mid",
+          "mesh": "house-mesh",
+          "distance": 0,
+          "file": "world-house-mid.glb",
+          "url": "./assets/survival/world-house-mid.glb",
+          "bytes": 543644,
+          "verts": 8895,
+          "tris": 9490,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:house:far",
+          "suffix": "far",
+          "mesh": "house-mesh",
+          "distance": null,
+          "file": "world-house-far.glb",
+          "url": "./assets/survival/world-house-far.glb",
+          "bytes": 205892,
+          "verts": 3596,
+          "tris": 2632,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "survivalBunker": {
+      "label": "Survivor shelter bunker",
+      "source": "Survival Bunker.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 4848348,
+        "verts": 9729,
+        "tris": 13123,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.998,
+        0.7207,
+        0.998
+      ],
+      "scale": 6.9377,
+      "dimensions": {
+        "x": 6.9241,
+        "y": 5,
+        "z": 6.9241
+      },
+      "levels": [
+        {
+          "id": "world:survivalBunker:mid",
+          "suffix": "mid",
+          "mesh": "survivalBunker-mesh",
+          "distance": 0,
+          "file": "world-survivalBunker-mid.glb",
+          "url": "./assets/survival/world-survivalBunker-mid.glb",
+          "bytes": 425388,
+          "verts": 7642,
+          "tris": 9445,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:survivalBunker:far",
+          "suffix": "far",
+          "mesh": "survivalBunker-mesh",
+          "distance": null,
+          "file": "world-survivalBunker-far.glb",
+          "url": "./assets/survival/world-survivalBunker-far.glb",
+          "bytes": 153188,
+          "verts": 2987,
+          "tris": 2618,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "militaryBunker": {
+      "label": "Fictional abandoned bunker",
+      "source": "Military Bunker.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 4977784,
+        "verts": 9927,
+        "tris": 12609,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.8574,
+        0.7676,
+        0.998
+      ],
+      "scale": 7.1654,
+      "dimensions": {
+        "x": 6.1438,
+        "y": 5.5,
+        "z": 7.1514
+      },
+      "levels": [
+        {
+          "id": "world:militaryBunker:mid",
+          "suffix": "mid",
+          "mesh": "militaryBunker-mesh",
+          "distance": 0,
+          "file": "world-militaryBunker-mid.glb",
+          "url": "./assets/survival/world-militaryBunker-mid.glb",
+          "bytes": 456724,
+          "verts": 7822,
+          "tris": 9078,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:militaryBunker:far",
+          "suffix": "far",
+          "mesh": "militaryBunker-mesh",
+          "distance": null,
+          "file": "world-militaryBunker-far.glb",
+          "url": "./assets/survival/world-militaryBunker-far.glb",
+          "bytes": 169844,
+          "verts": 3236,
+          "tris": 2499,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "watchtower": {
+      "label": "Snowy watchtower",
+      "source": "Watchtower.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 4762232,
+        "verts": 10965,
+        "tris": 13934,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.5684,
+        0.998,
+        0.5684
+      ],
+      "scale": 12.0235,
+      "dimensions": {
+        "x": 6.8337,
+        "y": 12,
+        "z": 6.8337
+      },
+      "levels": [
+        {
+          "id": "world:watchtower:mid",
+          "suffix": "mid",
+          "mesh": "watchtower-mesh",
+          "distance": 0,
+          "file": "world-watchtower-mid.glb",
+          "url": "./assets/survival/world-watchtower-mid.glb",
+          "bytes": 465796,
+          "verts": 8785,
+          "tris": 10027,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:watchtower:far",
+          "suffix": "far",
+          "mesh": "watchtower-mesh",
+          "distance": null,
+          "file": "world-watchtower-far.glb",
+          "url": "./assets/survival/world-watchtower-far.glb",
+          "bytes": 178700,
+          "verts": 3565,
+          "tris": 2786,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "wall": {
+      "label": "Concrete perimeter segment",
+      "source": "Concrete wall.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5169472,
+        "verts": 9038,
+        "tris": 13235,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.3574,
+        0.4668,
+        0.998
+      ],
+      "scale": 4.4987,
+      "dimensions": {
+        "x": 1.6079,
+        "y": 2.1,
+        "z": 4.49
+      },
+      "levels": [
+        {
+          "id": "world:wall:mid",
+          "suffix": "mid",
+          "mesh": "wall-mesh",
+          "distance": 0,
+          "file": "world-wall-mid.glb",
+          "url": "./assets/survival/world-wall-mid.glb",
+          "bytes": 412368,
+          "verts": 6951,
+          "tris": 9522,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:wall:far",
+          "suffix": "far",
+          "mesh": "wall-mesh",
+          "distance": null,
+          "file": "world-wall-far.glb",
+          "url": "./assets/survival/world-wall-far.glb",
+          "bytes": 132416,
+          "verts": 2696,
+          "tris": 2640,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "bridge": {
+      "label": "Snowy timber bridge",
+      "source": "Bridge.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5400444,
+        "verts": 10935,
+        "tris": 14148,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.5645,
+        0.3652,
+        0.998
+      ],
+      "scale": 28.0548,
+      "dimensions": {
+        "x": 15.8356,
+        "y": 10.2466,
+        "z": 28
+      },
+      "levels": [
+        {
+          "id": "world:bridge:mid",
+          "suffix": "mid",
+          "mesh": "bridge-mesh",
+          "distance": 0,
+          "file": "world-bridge-mid.glb",
+          "url": "./assets/survival/world-bridge-mid.glb",
+          "bytes": 571252,
+          "verts": 8589,
+          "tris": 10183,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:bridge:far",
+          "suffix": "far",
+          "mesh": "bridge-mesh",
+          "distance": null,
+          "file": "world-bridge-far.glb",
+          "url": "./assets/survival/world-bridge-far.glb",
+          "bytes": 206840,
+          "verts": 3377,
+          "tris": 2821,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "fence": {
+      "label": "Snowy wooden fence",
+      "source": "Wooden fence.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5020864,
+        "verts": 9387,
+        "tris": 13007,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.2676,
+        0.5762,
+        0.998
+      ],
+      "scale": 2.7769,
+      "dimensions": {
+        "x": 0.7431,
+        "y": 1.6,
+        "z": 2.7715
+      },
+      "levels": [
+        {
+          "id": "world:fence:mid",
+          "suffix": "mid",
+          "mesh": "fence-mesh",
+          "distance": 0,
+          "file": "world-fence-mid.glb",
+          "url": "./assets/survival/world-fence-mid.glb",
+          "bytes": 402124,
+          "verts": 7325,
+          "tris": 9355,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:fence:far",
+          "suffix": "far",
+          "mesh": "fence-mesh",
+          "distance": null,
+          "file": "world-fence-far.glb",
+          "url": "./assets/survival/world-fence-far.glb",
+          "bytes": 134032,
+          "verts": 2725,
+          "tris": 2601,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "ballboard": {
+      "label": "Basketball direction board",
+      "source": "ballboard.glb",
+      "scale": 1,
+      "dimensions": {
+        "x": 0.455,
+        "y": 0.865,
+        "z": 0.998
+      },
+      "levels": [
+        {
+          "id": "world:ballboard:mid",
+          "suffix": "mid",
+          "mesh": "tripo_mesh_6fd08c5d-602d-41aa-9393-0c13d4e6e9c3",
+          "distance": 0,
+          "file": "ballboard.glb",
+          "url": "./assets/survival/ballboard.glb",
+          "bytes": 12668776,
+          "verts": 13509,
+          "tris": 17749,
+          "meshes": 1
+        },
+        {
+          "id": "world:ballboard:far",
+          "suffix": "far",
+          "mesh": "tripo_mesh_6fd08c5d-602d-41aa-9393-0c13d4e6e9c3",
+          "distance": null,
+          "file": "ballboard.glb",
+          "url": "./assets/survival/ballboard.glb",
+          "bytes": 12668776,
+          "verts": 13509,
+          "tris": 17749,
+          "meshes": 1
+        }
+      ]
+    },
+    "sign": {
+      "label": "Weathered road sign",
+      "source": "Road sign.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5016840,
+        "verts": 8870,
+        "tris": 13883,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.4707,
+        0.998,
+        0.752
+      ],
+      "scale": 3.1061,
+      "dimensions": {
+        "x": 1.462,
+        "y": 3.1,
+        "z": 2.3356
+      },
+      "levels": [
+        {
+          "id": "world:sign:mid",
+          "suffix": "mid",
+          "mesh": "sign-mesh",
+          "distance": 0,
+          "file": "world-sign-mid.glb",
+          "url": "./assets/survival/world-sign-mid.glb",
+          "bytes": 390912,
+          "verts": 6839,
+          "tris": 9993,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:sign:far",
+          "suffix": "far",
+          "mesh": "sign-mesh",
+          "distance": null,
+          "file": "world-sign-far.glb",
+          "url": "./assets/survival/world-sign-far.glb",
+          "bytes": 130816,
+          "verts": 2576,
+          "tris": 2775,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "streetlight": {
+      "label": "Snow-covered streetlight",
+      "source": "Streetlight.glb",
+      "batch": "bf2ab245-1f58-444f-987c-b33899116378",
+      "original": {
+        "bytes": 63134156,
+        "verts": 851960,
+        "tris": 1499294,
+        "meshes": 1,
+        "images": [
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.5033,
+        1.091,
+        0.245
+      ],
+      "scale": 6.2329,
+      "dimensions": {
+        "x": 3.1373,
+        "y": 6.8,
+        "z": 1.527
+      },
+      "levels": [
+        {
+          "id": "world:streetlight:mid",
+          "suffix": "mid",
+          "mesh": "streetlight-mesh",
+          "distance": 0,
+          "file": "world-streetlight-mid.glb",
+          "url": "./assets/survival/world-streetlight-mid.glb",
+          "bytes": 350584,
+          "verts": 14680,
+          "tris": 14556,
+          "meshes": 1,
+          "images": [
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:streetlight:far",
+          "suffix": "far",
+          "mesh": "streetlight-mesh",
+          "distance": null,
+          "file": "world-streetlight-far.glb",
+          "url": "./assets/survival/world-streetlight-far.glb",
+          "bytes": 272800,
+          "verts": 14699,
+          "tris": 14580,
+          "meshes": 1,
+          "images": [
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "gas": {
+      "label": "Abandoned gas station",
+      "source": "Gas station.glb",
+      "batch": "6cf23bc9-6bbf-416e-8187-ed894cc8d1b4",
+      "original": {
+        "bytes": 364186928,
+        "verts": 4493694,
+        "tris": 1497898,
+        "meshes": 1,
+        "images": [
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.722,
+        0.6352,
+        0.8145
+      ],
+      "scale": 22.0985,
+      "dimensions": {
+        "x": 15.9542,
+        "y": 14.036,
+        "z": 18
+      },
+      "levels": [
+        {
+          "id": "world:gas:mid",
+          "suffix": "mid",
+          "mesh": "gas-mesh",
+          "distance": 0,
+          "file": "world-gas-mid.glb",
+          "url": "./assets/survival/world-gas-mid.glb",
+          "bytes": 21279508,
+          "verts": 195272,
+          "tris": 209704,
+          "meshes": 1,
+          "images": [
+            "image/ktx2",
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:gas:far",
+          "suffix": "far",
+          "mesh": "gas-mesh",
+          "distance": null,
+          "file": "world-gas-far.glb",
+          "url": "./assets/survival/world-gas-far.glb",
+          "bytes": 5878644,
+          "verts": 66926,
+          "tris": 59912,
+          "meshes": 1,
+          "images": [
+            "image/ktx2",
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "radio": {
+      "label": "Radio outpost tower",
+      "source": "radio tower.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5408732,
+        "verts": 10411,
+        "tris": 11888,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.6191,
+        0.998,
+        0.5332
+      ],
+      "scale": 28.0548,
+      "dimensions": {
+        "x": 17.3699,
+        "y": 28,
+        "z": 14.9589
+      },
+      "levels": [
+        {
+          "id": "world:radio:mid",
+          "suffix": "mid",
+          "mesh": "radio-mesh",
+          "distance": 0,
+          "file": "world-radio-mid.glb",
+          "url": "./assets/survival/world-radio-mid.glb",
+          "bytes": 565924,
+          "verts": 8303,
+          "tris": 8551,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:radio:far",
+          "suffix": "far",
+          "mesh": "radio-mesh",
+          "distance": null,
+          "file": "world-radio-far.glb",
+          "url": "./assets/survival/world-radio-far.glb",
+          "bytes": 213608,
+          "verts": 3424,
+          "tris": 2361,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "boulder": {
+      "label": "Snowy boulder cluster",
+      "source": "Boulder Cluster.glb",
+      "batch": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+      "original": {
+        "bytes": 5190588,
+        "verts": 9627,
+        "tris": 14025,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.998,
+        0.6816,
+        0.998
+      ],
+      "scale": 4.8094,
+      "dimensions": {
+        "x": 4.8,
+        "y": 3.2783,
+        "z": 4.8
+      },
+      "levels": [
+        {
+          "id": "world:boulder:mid",
+          "suffix": "mid",
+          "mesh": "boulder-mesh",
+          "distance": 0,
+          "file": "world-boulder-mid.glb",
+          "url": "./assets/survival/world-boulder-mid.glb",
+          "bytes": 465612,
+          "verts": 4776,
+          "tris": 5609,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:boulder:far",
+          "suffix": "far",
+          "mesh": "boulder-mesh",
+          "distance": null,
+          "file": "world-boulder-far.glb",
+          "url": "./assets/survival/world-boulder-far.glb",
+          "bytes": 168108,
+          "verts": 1691,
+          "tris": 1400,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "oak": {
+      "label": "Reddish-brown winter oak",
+      "source": "Reddish-Brown Winter Oak Tree.glb",
+      "batch": "e1e5c034-2176-49c3-bcc6-4354121bdb12",
+      "original": {
+        "bytes": 4852496,
+        "verts": 10196,
+        "tris": 13099,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.8105,
+        0.9316,
+        0.998
+      ],
+      "scale": 7.7283,
+      "dimensions": {
+        "x": 6.2642,
+        "y": 7.2,
+        "z": 7.7132
+      },
+      "levels": [
+        {
+          "id": "world:oak:mid",
+          "suffix": "mid",
+          "mesh": "oak-mesh",
+          "distance": 0,
+          "file": "world-oak-mid.glb",
+          "url": "./assets/survival/world-oak-mid.glb",
+          "bytes": 203404,
+          "verts": 4388,
+          "tris": 4316,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:oak:far",
+          "suffix": "far",
+          "mesh": "oak-mesh",
+          "distance": null,
+          "file": "world-oak-far.glb",
+          "url": "./assets/survival/world-oak-far.glb",
+          "bytes": 83628,
+          "verts": 2090,
+          "tris": 1570,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "deadTree": {
+      "label": "Bare dead tree",
+      "source": "Dead Tree.glb",
+      "batch": "e1e5c034-2176-49c3-bcc6-4354121bdb12",
+      "original": {
+        "bytes": 58817324,
+        "verts": 44856,
+        "tris": 14952,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.7559,
+        0.998,
+        0.8965
+      ],
+      "scale": 8.6168,
+      "dimensions": {
+        "x": 6.5131,
+        "y": 8.6,
+        "z": 7.7249
+      },
+      "levels": [
+        {
+          "id": "world:deadTree:mid",
+          "suffix": "mid",
+          "mesh": "deadTree-mesh",
+          "distance": 0,
+          "file": "world-deadTree-mid.glb",
+          "url": "./assets/survival/world-deadTree-mid.glb",
+          "bytes": 214516,
+          "verts": 3776,
+          "tris": 4186,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:deadTree:far",
+          "suffix": "far",
+          "mesh": "deadTree-mesh",
+          "distance": null,
+          "file": "world-deadTree-far.glb",
+          "url": "./assets/survival/world-deadTree-far.glb",
+          "bytes": 74396,
+          "verts": 1464,
+          "tris": 1270,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "houseRed": {
+      "label": "Abandoned red brick house",
+      "source": "red brick house.glb",
+      "batch": "f10b3763-6d65-4f31-8ea1-34033eb4481a",
+      "original": {
+        "bytes": 5354880,
+        "verts": 10959,
+        "tris": 13111,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.9707,
+        0.998,
+        0.7988
+      ],
+      "scale": 8.0157,
+      "dimensions": {
+        "x": 7.7808,
+        "y": 8,
+        "z": 6.4031
+      },
+      "levels": [
+        {
+          "id": "world:houseRed:mid",
+          "suffix": "mid",
+          "mesh": "houseRed-mesh",
+          "distance": 0,
+          "file": "world-houseRed-mid.glb",
+          "url": "./assets/survival/world-houseRed-mid.glb",
+          "bytes": 510696,
+          "verts": 8796,
+          "tris": 9435,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:houseRed:far",
+          "suffix": "far",
+          "mesh": "houseRed-mesh",
+          "distance": null,
+          "file": "world-houseRed-far.glb",
+          "url": "./assets/survival/world-houseRed-far.glb",
+          "bytes": 191644,
+          "verts": 3664,
+          "tris": 2621,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "houseBlue": {
+      "label": "Abandoned blue wooden house",
+      "source": "wooden suburban house.glb",
+      "batch": "f10b3763-6d65-4f31-8ea1-34033eb4481a",
+      "original": {
+        "bytes": 5125544,
+        "verts": 10997,
+        "tris": 12762,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.8457,
+        0.4863,
+        0.998
+      ],
+      "scale": 8.0157,
+      "dimensions": {
+        "x": 6.7789,
+        "y": 3.8982,
+        "z": 8
+      },
+      "levels": [
+        {
+          "id": "world:houseBlue:mid",
+          "suffix": "mid",
+          "mesh": "houseBlue-mesh",
+          "distance": 0,
+          "file": "world-houseBlue-mid.glb",
+          "url": "./assets/survival/world-houseBlue-mid.glb",
+          "bytes": 500168,
+          "verts": 8872,
+          "tris": 9188,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:houseBlue:far",
+          "suffix": "far",
+          "mesh": "houseBlue-mesh",
+          "distance": null,
+          "file": "world-houseBlue-far.glb",
+          "url": "./assets/survival/world-houseBlue-far.glb",
+          "bytes": 195764,
+          "verts": 4024,
+          "tris": 2551,
+          "meshes": 1,
+          "images": [
+            "image/webp",
+            "image/webp",
+            "image/png"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "rod": {
+      "label": "Fishing rod",
+      "source": "Fishing Rod.glb",
+      "batch": "2de23c7d-9e60-4106-93be-8ccc8f63435e",
+      "original": {
+        "bytes": 322120284,
+        "verts": 4490622,
+        "tris": 1496874,
+        "meshes": 1,
+        "images": [
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        0.8418,
+        0.8233,
+        0.2995
+      ],
+      "scale": 2.0041,
+      "dimensions": {
+        "x": 1.687,
+        "y": 1.65,
+        "z": 0.6001
+      },
+      "levels": [
+        {
+          "id": "world:rod:mid",
+          "suffix": "mid",
+          "mesh": "rod-mesh",
+          "distance": 0,
+          "file": "world-rod-mid.glb",
+          "url": "./assets/survival/world-rod-mid.glb",
+          "bytes": 421828,
+          "verts": 16699,
+          "tris": 14174,
+          "meshes": 1,
+          "images": [
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        },
+        {
+          "id": "world:rod:far",
+          "suffix": "far",
+          "mesh": "rod-mesh",
+          "distance": null,
+          "file": "world-rod-far.glb",
+          "url": "./assets/survival/world-rod-far.glb",
+          "bytes": 303668,
+          "verts": 16732,
+          "tris": 14216,
+          "meshes": 1,
+          "images": [
+            "image/webp"
+          ],
+          "required": [
+            "EXT_meshopt_compression",
+            "EXT_texture_webp",
+            "KHR_mesh_quantization"
+          ]
+        }
+      ]
+    },
+    "crashedAirplane": {
+      "label": "Crashed airplane",
+      "source": "crashed-airplane-compatible.glb",
+      "original": {
+        "bytes": 12292916,
+        "verts": 135209,
+        "tris": 120000,
+        "meshes": 1,
+        "images": [
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        21.475,
+        7.404,
+        24
+      ],
+      "scale": 1,
+      "dimensions": {
+        "x": 21.475,
+        "y": 7.404,
+        "z": 24
+      },
+      "levels": [
+        {
+          "id": "world:crashedAirplane:mid",
+          "suffix": "mid",
+          "mesh": "crashedAirplane-mesh",
+          "distance": 0,
+          "file": "world-crashedAirplane-mid.glb",
+          "url": "./assets/survival/world-crashedAirplane-mid.glb",
+          "bytes": 978952,
+          "tris": 46600,
+          "verts": 66106
+        },
+        {
+          "id": "world:crashedAirplane:far",
+          "suffix": "far",
+          "mesh": "crashedAirplane-mesh",
+          "distance": 340,
+          "file": "world-crashedAirplane-far.glb",
+          "url": "./assets/survival/world-crashedAirplane-far.glb",
+          "bytes": 35460,
+          "tris": 9554,
+          "verts": 9554
+        }
+      ]
+    },
+    "lofi": {
+      "label": "LOFI character (rigged, animated)",
+      "source": "efeb425f-2031-4870-9c30-5fa981df670a.glb",
+      "original": {
+        "bytes": 151022804,
+        "verts": 2603865,
+        "tris": 4999410,
+        "meshes": 1,
+        "images": [
+          "image/jpeg",
+          "image/jpeg",
+          "image/png"
+        ]
+      },
+      "sourceBounds": [
+        1.032,
+        1.75,
+        0.667
+      ],
+      "scale": 1,
+      "dimensions": {
+        "x": 1.178,
+        "y": 2,
+        "z": 0.762
+      },
+      "levels": [
+        {
+          "id": "lofi:mid",
+          "suffix": "mid",
+          "mesh": "lofi-mesh",
+          "file": "lofi-mid-animated.glb",
+          "url": "./assets/survival/lofi-mid-animated.glb",
+          "bytes": 1199968,
+          "tris": 33998,
+          "verts": 27067,
+          "distance": 0
+        }
+      ]
+    }
+  },
+  "batches": {
+    "04.2c-g-gas-fix": "6cf23bc9-6bbf-416e-8187-ed894cc8d1b4",
+    "04.2.2a": "c7679474-6b7f-4baf-b09a-24531cf6cf70",
+    "04.2.2b": "5def15de-6a70-4f3a-81f4-95f535ea187f",
+    "04.2c-g": "d599455a-cc49-4567-aa38-26d6a23e9c16",
+    "04.2c-g-three-fix": "bf2ab245-1f58-444f-987c-b33899116378",
+    "04.2h-i-trees": "e1e5c034-2176-49c3-bcc6-4354121bdb12",
+    "04.2j-barrel-houses": "f10b3763-6d65-4f31-8ea1-34033eb4481a",
+    "04.2j-fishing-rod": "2de23c7d-9e60-4106-93be-8ccc8f63435e"
+  }
+}

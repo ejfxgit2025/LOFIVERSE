@@ -1,0 +1,125 @@
+/* Independent, native-proportion artwork; no scene/header placement changes. */
+/* --base-edge / --base-bottom come from .lobby-ui: one shared safe margin. */
+.lobby-controls { position: absolute; inset: 0; pointer-events: none; }
+.base-button {
+  position: relative; display: block; margin: 0; padding: 0; border: 0;
+  background: transparent; color: #fff; cursor: pointer; pointer-events: auto;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: filter 140ms ease, transform 140ms ease;
+}
+.base-button > img { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }
+.base-button:focus-visible { outline: 2px solid #b7efff; outline-offset: 2px; border-radius: 4px; }
+@media (hover: hover) {
+  .base-button:hover { filter: brightness(1.15) drop-shadow(0 0 4px #ffb72f66); transform: translateY(-1px); }
+}
+.base-button:active, .base-button.is-pressed { filter: brightness(1.22); transform: scale(.975); }
+.lobby-side-actions {
+  position: absolute; left: max(var(--base-edge), env(safe-area-inset-left)); top: 26.5vh;
+  width: min(23.5vw, 40vh); display: flex; flex-direction: column; gap: 0;
+}
+.lobby-side-actions .base-button { width: 100%; }
+/* Survivor Status: the cleaned card artwork with live numbers rendered over it.
+   Card and numbers share one container so they always scale together. */
+.survivor-status {
+  position: relative; width: 100%; margin-top: 1.6vh; aspect-ratio: 1197 / 730;
+  container-type: size; pointer-events: none; user-select: none;
+}
+.survivor-status-art { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.survivor-stat {
+  position: absolute; right: 8%; transform: translateY(-50%); margin: 0;
+  color: #ffb839; text-align: right; white-space: nowrap;
+  font: italic 700 12cqh/1 'Lofi Header', 'Arial Narrow', Impact, sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: .01em;
+  text-shadow: 0 1px 0 #503204, 0 0 7px #ff9d1c59;
+}
+.survivor-stat-regions { top: 37.6%; }
+.survivor-stat-enemies { top: 59.4%; }
+.survivor-stat-bosses { top: 80.2%; }
+/* Garage + Weapons: 20% larger than the reference layout, left edge aligned with
+   the Journal/Survivor Status column, bottom edge on the shared safe margin
+   (same bottom line as PLAY). */
+.lobby-equipment-actions {
+  position: absolute; left: max(var(--base-edge), env(safe-area-inset-left));
+  bottom: max(var(--base-bottom), env(safe-area-inset-bottom));
+  height: min(17.4vh, 12.6vw); display: flex; align-items: flex-end; gap: max(8px, 1.25vw);
+}
+.lobby-equipment-actions .base-button { height: 100%; flex: none; }
+.lobby-equipment-actions .base-button > img { width: auto; height: 100%; }
+/* Right margin mirrors the left margin; bottom sits on the same safe line as
+   the Garage/Weapons row so all three bottom edges align. */
+.lobby-launch {
+  position: absolute; right: max(var(--base-edge), env(safe-area-inset-right));
+  bottom: max(var(--base-bottom), env(safe-area-inset-bottom));
+  width: min(34vw, 44vh); display: flex; flex-direction: column; justify-content: flex-end; gap: .6vh;
+}
+.lobby-mode-wrap { position: relative; width: 100%; pointer-events: none; }
+.lobby-mode-selector {
+  width: 100%; min-height: 36px; aspect-ratio: 577 / 104;
+  container-type: inline-size;
+}
+.lobby-mode-selector > img { position: absolute; top: 50%; transform: translateY(-50%); }
+.lobby-mode-skull {
+  display: none; position: absolute; left: 11.5%; top: 50%; width: 18.5%; height: 9.99cqw;
+  transform: translateY(-50%); background: linear-gradient(#06101a, #050b12); pointer-events: none;
+}
+#lobby-mode-selector[data-selected-mode='survival'] .lobby-mode-skull,
+.lobby-mode-option[data-mode='survival'] .lobby-mode-skull { display: block; }
+.lobby-mode-label {
+  position: absolute; left: 28%; width: 58%; top: 50%; transform: translateY(-50%);
+  color: #f8f9ff; white-space: nowrap; text-align: center;
+  font: italic 700 7.4cqw/1 'Lofi Header', Impact, 'Arial Narrow', sans-serif;
+  text-shadow: 0 1px 2px #000; pointer-events: none;
+}
+.lobby-play { width: 100%; min-height: 44px; aspect-ratio: 594 / 163; }
+.lobby-play > img { position: absolute; top: 50%; transform: translateY(-50%); }
+.lobby-mode-menu {
+  position: absolute; right: 0; bottom: calc(100% + 6px); z-index: 4;
+  width: 100%; padding: 0; display: flex; flex-direction: column; gap: 6px;
+  border: 0; background: transparent; pointer-events: none;
+}
+.lobby-mode-option {
+  position: relative; display: block; flex: none; margin: 0; padding: 0; border: 0;
+  background: transparent; cursor: pointer; pointer-events: auto;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  transition: filter 140ms ease;
+}
+.lobby-mode-option > img { display: block; width: 100%; height: auto; user-select: none; pointer-events: none; }
+.lobby-mode-option[hidden] { display: none; }
+.lobby-mode-option[aria-disabled='true'] { cursor: not-allowed; }
+.lobby-mode-option[aria-disabled='true'] .lobby-mode-label { top: 38%; font-size: calc(var(--mode-unit, 2px) * 6.8); }
+.mode-coming-soon {
+  position: absolute; left: 28%; width: 58%; top: 69%; transform: translateY(-50%);
+  color: #a4b5c5; text-align: center; pointer-events: none; letter-spacing: .06em;
+  font: 700 clamp(6px, calc(var(--mode-unit, 2px) * 2.6), 9px)/1 Arial, sans-serif;
+}
+/* Conceal only the baked chevron; retain the existing artwork and frame. */
+.lobby-mode-selector::before {
+  content: ''; position: absolute; right: 5.5%; top: 34%; width: 12%; height: 32%;
+  background: linear-gradient(#06101a, #050b12); z-index: 1; pointer-events: none;
+}
+#lobby-mode-selector::after {
+  content: ''; position: absolute; right: 10%; top: 50%; width: 4.5cqw; height: 4.5cqw;
+  box-sizing: border-box; border-right: .85cqw solid #f8f9ff; border-bottom: .85cqw solid #f8f9ff;
+  transform: translateY(-50%) rotate(45deg); transition: transform 150ms ease;
+  z-index: 2; pointer-events: none;
+}
+#lobby-mode-selector[aria-expanded='true']::after { transform: translateY(-50%) rotate(225deg); }
+.lobby-mode-option:hover, .lobby-mode-option:focus-visible {
+  filter: brightness(1.15) drop-shadow(0 0 4px #ffbc5577); outline: none;
+}
+.lobby-mode-option:active, .lobby-mode-option.is-pressed { filter: brightness(1.25) drop-shadow(0 0 5px #ffbe4288); }
+.lobby-controls-status {
+  position: absolute; left: 50%; bottom: var(--base-bottom); transform: translateX(-50%);
+  margin: 0; padding: 5px 8px; max-width: 25vw; color: #e9f7ff; background: #071728e6;
+  border-bottom: 1px solid #ffba35; text-align: center; pointer-events: none;
+  font: 600 clamp(10px, 1vw, 14px)/1.2 Arial, sans-serif;
+}
+@media (prefers-reduced-motion: reduce) {
+  .base-button, .lobby-mode-option { transition: none; }
+  .base-button:hover, .base-button:active, .base-button.is-pressed { transform: none; }
+}
+/* Survivor Base settings dialog reuses the Journal panel styles; only the
+   proportions differ for its single Save & Backup section. */
+.survivor-settings .journal-panel { width: min(620px, 100%); height: min(560px, 100%); }
+.survivor-settings .journal-content h3 { margin-top: 4px; font: italic 900 17px 'Lofi Header', Arial, sans-serif; color: #ffd98a; letter-spacing: .04em; }
+.survivor-settings .journal-save-actions button { flex: 1; min-width: 130px; font-size: 11px; }

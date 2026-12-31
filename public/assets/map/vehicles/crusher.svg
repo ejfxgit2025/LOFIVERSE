@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M4 19 a8.5 8.5 0 1 0 17 0 a8.5 8.5 0 1 0 -17 0 Z M4 47 a8.5 8.5 0 1 0 17 0 a8.5 8.5 0 1 0 -17 0 Z M43 19 a8.5 8.5 0 1 0 17 0 a8.5 8.5 0 1 0 -17 0 Z M43 47 a8.5 8.5 0 1 0 17 0 a8.5 8.5 0 1 0 -17 0 Z M9.5 19 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M9.5 47 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M48.5 19 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M48.5 47 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0 Z M25 7 H39 L43 15 V34 L41 39 V56 H23 V39 L21 34 V15 Z M27 13 H37 V20 H27 Z M27 44 H37 V50 H27 Z" fill="#f08a2b" fill-rule="evenodd" stroke="#070d12" stroke-width="3" stroke-linejoin="round"/>
+</svg>

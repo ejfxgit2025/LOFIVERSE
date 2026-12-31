@@ -1,0 +1,280 @@
+/* Survival health HUD. Shares the frost equipment surface language: quiet
+   charcoal panels, ice borders, Arial 700, safe-area aware placement under
+   the minimap so it never overlaps the equipment status (top right). */
+.health-hud {
+  position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  color: #f5fcff; font: 700 12px/1.35 Arial, sans-serif;
+}
+.health-hud[hidden], .health-hud [hidden] { display: none !important; }
+
+.health-hud-bar {
+  position: absolute; left: max(16px, env(safe-area-inset-left));
+  top: calc(max(12px, env(safe-area-inset-top)) + 196px);
+  display: flex; align-items: center; gap: 9px; padding: 8px 12px;
+  background: rgba(16,25,32,.64); border: 1px solid #a4e5f657; border-radius: 10px;
+  transition: box-shadow .3s ease, border-color .3s ease;
+}
+.health-hud-icon { display: grid; place-items: center; width: 17px; height: 17px; flex: none; }
+.health-hud-icon svg { width: 100%; height: 100%; display: block; fill: #7dffb0; transition: fill .3s ease; }
+.health-hud-track {
+  position: relative; width: clamp(120px, 18vw, 190px); height: 10px; border-radius: 5px;
+  background: rgba(8,17,24,.78); overflow: hidden; box-shadow: inset 0 1px 2px rgba(0,0,0,.55);
+}
+/* Trailing ghost shows the last damage chunk; the fill moves immediately. */
+.health-hud-ghost {
+  position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: #ff9aa5;
+  opacity: .55; transition: width .7s ease .25s;
+}
+.health-hud-fill {
+  position: absolute; inset: 0 auto 0 0; border-radius: 5px;
+  background: linear-gradient(90deg, #35c97e, #7dffb0);
+  box-shadow: 0 0 8px rgba(125,255,176,.4);
+  transition: width .35s cubic-bezier(.33,1,.68,1), background .3s ease, box-shadow .3s ease;
+}
+.health-hud-bar.is-mid .health-hud-fill { background: linear-gradient(90deg, #e8a34d, #ffd597); box-shadow: 0 0 8px rgba(255,213,151,.38); }
+.health-hud-bar.is-mid .health-hud-icon svg { fill: #ffd597; }
+.health-hud-bar.is-low .health-hud-fill { background: linear-gradient(90deg, #d43d4f, #ff6f68); box-shadow: 0 0 10px rgba(255,111,104,.5); }
+.health-hud-bar.is-low .health-hud-icon svg { fill: #ff6f68; }
+.health-hud-bar.is-low { border-color: #ff6f6899; animation: health-low-pulse 1.1s ease infinite; }
+.health-hud-bar.is-dead .health-hud-fill { background: #5a6b78; box-shadow: none; }
+.health-hud-bar.is-dead .health-hud-icon svg { fill: #8ba2b4; }
+.health-hud-bar.is-dead { animation: none; }
+@keyframes health-low-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(255,111,104,0); }
+  50% { box-shadow: 0 0 14px rgba(255,111,104,.55); }
+}
+.health-hud-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.health-hud-value small { color: #9fc6da; font-size: 10px; margin-left: 4px; }
+.health-hud-value.is-low .health-hud-current { color: #ff8d99; }
+
+/* Gradual B-01 regeneration chip. */
+.health-hud-regen {
+  position: absolute; left: max(16px, env(safe-area-inset-left));
+  top: calc(max(12px, env(safe-area-inset-top)) + 240px);
+  padding: 3px 9px; border-radius: 7px; letter-spacing: .09em; font-size: 9px;
+  color: #7dffb0; background: rgba(16,25,32,.64); border: 1px solid #7dffb04d;
+  animation: health-regen-glow 1.6s ease infinite;
+}
+@keyframes health-regen-glow {
+  0%, 100% { opacity: .62; }
+  50% { opacity: 1; }
+}
+
+/* Floating combat feedback: rising +25 HP on pickup, red on damage. */
+.health-hud-floats {
+  position: absolute; left: max(16px, env(safe-area-inset-left));
+  top: calc(max(12px, env(safe-area-inset-top)) + 172px);
+  width: 220px; height: 0; pointer-events: none;
+}
+.health-hud-float {
+  position: absolute; left: 42px; bottom: 0; white-space: nowrap;
+  font-size: 13px; letter-spacing: .04em; color: #7dffb0;
+  text-shadow: 0 1px 3px rgba(4,16,24,.9);
+  animation: health-float-rise 1.6s ease-out forwards;
+}
+.health-hud-float.is-damage { color: #ff8d99; }
+.health-hud-float.is-info { color: #cdeeff; }
+@keyframes health-float-rise {
+  0% { transform: translateY(6px); opacity: 0; }
+  12% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: translateY(-26px); opacity: 0; }
+}
+
+/* Wound overlay: dimmed focus while the respawn at B-01 counts out. */
+.health-hud-death {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  padding: 18px 30px; text-align: center; border-radius: 12px;
+  background: rgba(10,16,22,.78); border: 1px solid #ff6f6866;
+  animation: health-death-in .4s ease;
+}
+@keyframes health-death-in {
+  from { opacity: 0; transform: translate(-50%,-46%); }
+  to { opacity: 1; transform: translate(-50%,-50%); }
+}
+.health-hud-death-title {
+  margin: 0; color: #ff8d99; font-size: 17px; letter-spacing: .22em;
+}
+.health-hud-death-copy { margin: 6px 0 0; color: #cdeeff; font-size: 11px; font-weight: 400; }
+
+/* Damage vignette: a brief red breath at the screen edges on every hit. */
+.health-hud-vignette {
+  position: absolute; inset: 0; opacity: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,60,60,0) 58%, rgba(200,30,40,.42) 100%);
+}
+.health-hud-vignette.is-flash { animation: health-damage-flash .55s ease-out; }
+@keyframes health-damage-flash {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .health-hud-bar.is-low { animation: none; }
+  .health-hud-regen { animation: none; }
+  .health-hud-fill, .health-hud-ghost { transition: none; }
+  .health-hud-death { animation: none; }
+}
+
+/* Mobile/tablet device family: the health bar belongs at the top centre,
+   between the XP panel and the Back button, at every landscape size
+   (800x360, 924x412 and wider). Declared after the width/height presets
+   below so their left/top offsets cannot pull it back to the left side. */
+html[data-device-family='mobile-tablet'] .health-hud-bar {
+  left: 50%;
+  top: 12px;
+  transform: translateX(-50%);
+  padding: 5px 9px;
+  gap: 6px;
+}
+html[data-device-family='mobile-tablet'] .health-hud-track { width: clamp(88px, 22vw, 132px); }
+html[data-device-family='mobile-tablet'] .health-hud-floats {
+  left: 50%; top: 52px; transform: translateX(-50%); width: min(220px, 60vw);
+}
+html[data-device-family='mobile-tablet'] .health-hud-float { left: 50%; transform: translateX(-50%); }
+html[data-device-family='mobile-tablet'] .health-hud-regen {
+  left: 50%; top: 46px; transform: translateX(-50%);
+}
+
+/* Tablet/phone presets: keep the bar compact and clear of touch controls. */
+@media (max-width: 760px) {
+  .health-hud-bar { top: calc(max(12px, env(safe-area-inset-top)) + 188px); padding: 6px 10px; gap: 7px; }
+  .health-hud-track { width: clamp(96px, 26vw, 140px); }
+  .health-hud-regen { top: calc(max(12px, env(safe-area-inset-top)) + 226px); }
+  .health-hud-floats { top: calc(max(12px, env(safe-area-inset-top)) + 166px); }
+  .health-hud-death { width: min(78vw, 300px); }
+}
+/* Short landscape phones: with RUN moved beside the joystick, the health
+   cluster sits directly under the Mini Map and the regen chip moves beside
+   the bar so nothing reaches down into the joystick or the prompt band. */
+@media (pointer: coarse) and (max-height: 480px) {
+  .health-hud-bar { top: calc(max(12px, env(safe-area-inset-top)) + 180px); padding: 5px 9px; gap: 6px; }
+  .health-hud-track { width: clamp(88px, 24vw, 132px); }
+  .health-hud-floats { top: calc(max(12px, env(safe-area-inset-top)) + 160px); }
+  .health-hud-regen { left: calc(max(16px, env(safe-area-inset-left)) + clamp(88px, 24vw, 132px) + 74px); top: calc(max(12px, env(safe-area-inset-top)) + 182px); }
+}
+
+/* Mobile survival HUD: translucent, compact surfaces that keep the gameplay
+   view clear. No blur, no extra animation. Desktop rules stay above. */
+html[data-device-family='mobile-tablet'] .survival-topbar { align-items: flex-start; gap: 8px; }
+html[data-device-family='mobile-tablet'] .survival-title {
+  margin-left: 0; position: absolute; z-index: 4;
+  left: calc(max(16px, env(safe-area-inset-left)) + 116px);
+  top: max(12px, env(safe-area-inset-top));
+  display: grid; gap: 3px; max-width: 150px; min-width: 0;
+  padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none;
+  font: 700 12px/1.2 Arial, sans-serif; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 3px rgba(4,16,24,.85);
+}
+html[data-device-family='mobile-tablet'] .survival-balance { display: flex; align-items: center; gap: 5px; min-width: 0; }
+html[data-device-family='mobile-tablet'] .survival-balance svg { width: 15px; height: 15px; }
+html[data-device-family='mobile-tablet'] .survival-balance span { color: #fff3d6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-device-family='mobile-tablet'] .survival-balance small { font-size: 9px; letter-spacing: .06em; color: #ffd36c; }
+/* Readable against bright snow: faint dark outline plus a soft drop shadow. */
+html[data-device-family='mobile-tablet'] .survival-balance span,
+html[data-device-family='mobile-tablet'] .survival-balance small,
+html[data-device-family='mobile-tablet'] .survival-level-strip strong,
+html[data-device-family='mobile-tablet'] .survival-level-strip .survival-xp {
+  text-shadow: 0 0 1px rgba(4,16,24,.95), 0 1px 2px rgba(4,16,24,.9), 0 1px 3px rgba(4,16,24,.55);
+}
+html[data-device-family='mobile-tablet'] .survival-title .survival-level-strip {
+  display: flex; align-items: baseline; gap: 6px; min-width: 0; font-size: 10px;
+}
+html[data-device-family='mobile-tablet'] .survival-title .survival-level-strip strong { grid-column: auto; }
+html[data-device-family='mobile-tablet'] .survival-level-strip strong { color: #e0f5ff; letter-spacing: .06em; white-space: nowrap; }
+html[data-device-family='mobile-tablet'] .survival-level-strip .survival-xp { display: inline-flex; gap: 3px; font-size: 9px; color: #9ae8ff; white-space: nowrap; }
+html[data-device-family='mobile-tablet'] .survival-title progress {
+  display: block; width: 100%; height: 3px; margin: 0; appearance: none; border: 0;
+  border-radius: 2px; background: rgba(8,17,24,.7); overflow: hidden;
+}
+html[data-device-family='mobile-tablet'] .survival-title progress { grid-column: auto; }
+html[data-device-family='mobile-tablet'] .survival-title progress::-webkit-progress-bar { background: rgba(8,17,24,.7); }
+html[data-device-family='mobile-tablet'] .survival-title progress::-webkit-progress-value { background: linear-gradient(90deg, #35c97e, #9ae8ff); }
+html[data-device-family='mobile-tablet'] .survival-title progress::-moz-progress-bar { background: #9ae8ff; }
+/* The exit control now lives in the top-right weapon row. */
+html[data-device-family='mobile-tablet'] .survival-topbar .survival-back { display: none; }
+html[data-device-family='mobile-tablet'] .equipment-status {
+  position: absolute; left: auto; right: calc(max(16px, env(safe-area-inset-right)) + 50px);
+  top: max(12px, env(safe-area-inset-top)); transform: none;
+  display: flex; align-items: center; gap: 7px; padding: 4px 8px;
+  background: rgba(7,22,34,.55); border: 1px solid rgba(164,229,246,.32); border-radius: 4px;
+  pointer-events: auto;
+}
+html[data-device-family='mobile-tablet'] .equipment-status-image { width: 46px; height: 20px; }
+html[data-device-family='mobile-tablet'] .equipment-energy { display: inline-flex; align-items: baseline; gap: 3px; }
+html[data-device-family='mobile-tablet'] .equipment-ammo-current { font-size: 16px; line-height: 1; color: #fff3d6; }
+html[data-device-family='mobile-tablet'] .equipment-ammo-capacity { font-size: 9px; line-height: 1; color: #9fc6da; }
+html[data-device-family='mobile-tablet'] .equipment-ammo {
+  padding-left: 6px; border-left: 1px solid rgba(164,229,246,.24);
+  font-size: 9px; line-height: 1; letter-spacing: .04em; color: #ffd597;
+}
+html[data-device-family='mobile-tablet'] .equipment-recharging svg { width: 14px; height: 14px; }
+html[data-device-family='mobile-tablet'] .equipment-exit {
+  position: absolute; right: max(16px, env(safe-area-inset-right));
+  top: max(12px, env(safe-area-inset-top));
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+  border-radius: 4px; border: 1px solid rgba(255,120,132,.7);
+  background: rgba(74,20,28,.72); color: #ff8d99;
+  pointer-events: auto; touch-action: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; box-shadow: none;
+}
+html[data-device-family='mobile-tablet'] .equipment-exit svg { width: 22px; height: 22px; display: block; pointer-events: none; }
+html[data-device-family='mobile-tablet'] .equipment-exit:active { background: rgba(120,32,44,.85); border-color: #ffb3bb; transform: scale(.95); }
+html[data-device-family='mobile-tablet'] .equipment-exit:focus-visible { outline: 2px solid #ffd0d6; outline-offset: 2px; }
+html[data-device-family='mobile-tablet'] .equipment-exit[hidden] { display: none !important; }
+/* Health: slim bar, bottom-centre, above the screen edge and safe area. */
+html[data-device-family='mobile-tablet'] .health-hud-bar {
+  left: 50%; right: auto; top: auto;
+  bottom: calc(max(8px, env(safe-area-inset-bottom)) + 4px);
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 5px; padding: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+  transition: none;
+}
+html[data-device-family='mobile-tablet'] .health-hud-bar.is-low { border-color: transparent; animation: none; }
+html[data-device-family='mobile-tablet'] .health-hud-icon { width: 12px; height: 12px; }
+html[data-device-family='mobile-tablet'] .health-hud-track {
+  width: clamp(140px, 24vw, 160px); height: 6px; border-radius: 3px;
+  background: rgba(8,17,24,.72); box-shadow: inset 0 1px 2px rgba(0,0,0,.5);
+}
+html[data-device-family='mobile-tablet'] .health-hud-ghost { border-radius: 3px; }
+html[data-device-family='mobile-tablet'] .health-hud-fill { border-radius: 3px; box-shadow: none; }
+html[data-device-family='mobile-tablet'] .health-hud-value {
+  font-size: 10px; line-height: 1; color: #eaf7ff; font-weight: 800;
+  text-shadow: 0 0 1px rgba(4,16,24,.95), 0 1px 2px rgba(4,16,24,.9), 0 1px 3px rgba(4,16,24,.55);
+}
+html[data-device-family='mobile-tablet'] .health-hud-value small {
+  font-size: 8px; margin-left: 2px; color: #9fc6da; font-weight: 700;
+  text-shadow: 0 0 1px rgba(4,16,24,.95), 0 1px 2px rgba(4,16,24,.85);
+}
+html[data-device-family='mobile-tablet'] .health-hud-regen {
+  left: 50%; top: auto; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 20px);
+  transform: translateX(-50%); padding: 2px 7px; font-size: 8px;
+  background: rgba(8,20,28,.6); animation: none;
+}
+html[data-device-family='mobile-tablet'] .health-hud-floats {
+  left: 50%; top: auto; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 24px);
+  transform: translateX(-50%); width: min(220px, 60vw);
+}
+html[data-device-family='mobile-tablet'] .health-hud-float { left: 50%; transform: translateX(-50%); font-size: 11px; }
+/* Short landscape phones: tighter chrome, same positions. */
+@media (max-height: 430px) {
+  html[data-device-family='mobile-tablet'] .equipment-status { padding: 3px 6px; gap: 5px; }
+  html[data-device-family='mobile-tablet'] .equipment-status-image { width: 38px; height: 17px; }
+  html[data-device-family='mobile-tablet'] .equipment-ammo-current { font-size: 14px; }
+  html[data-device-family='mobile-tablet'] .survival-title { font-size: 11px; }
+  html[data-device-family='mobile-tablet'] .equipment-exit { width: 44px; height: 44px; }
+  html[data-device-family='mobile-tablet'] .equipment-exit svg { width: 20px; height: 20px; }
+}
+/* Desktop keeps the original placement, exit button and card surfaces. */
+html[data-device-family='desktop'] .equipment-exit { display: none; }
+html[data-device-family='desktop'] .equipment-ammo-capacity { display: none; }
+
+/* Re-asserted last so no coarse-pointer landscape rule can move the bar
+   off the bottom centre on touch devices. */
+html[data-device-family='mobile-tablet'] .health-hud-bar {
+  left: 50%; right: auto; top: auto; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 4px); transform: translateX(-50%);
+}
+html[data-device-family='mobile-tablet'] .health-hud-regen { left: 50%; top: auto; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 20px); transform: translateX(-50%); }
+html[data-device-family='mobile-tablet'] .health-hud-floats { left: 50%; top: auto; bottom: calc(max(8px, env(safe-area-inset-bottom)) + 24px); transform: translateX(-50%); }
+html[data-device-family='mobile-tablet'] .health-hud-float { left: 50%; transform: translateX(-50%); }

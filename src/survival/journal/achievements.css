@@ -1,0 +1,94 @@
+/* Achievement mode only; Field Notes, notifications and Settings remain unchanged. */
+.survivor-journal.is-achievements .journal-panel{background:linear-gradient(120deg,#162c3e,#071322 65%);box-shadow:inset 0 3px #bddce9,inset 0 0 0 1px #527488}
+.survivor-journal.is-achievements .journal-panel:before{border-color:#608ba04d;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.survivor-journal.is-achievements .journal-panel h2{font-style:italic;letter-spacing:.045em}
+.survivor-journal .dossier-tabs button>.frost-icon{width:22px;height:22px;vertical-align:middle;margin-right:8px}
+.survivor-journal.is-achievements .journal-panel .dossier-tabs{margin-bottom:10px}
+.survivor-journal.is-achievements .dossier-tabs button[aria-pressed=true]{color:var(--dossier-gold);background:#283139;box-shadow:inset 0 -3px var(--dossier-gold)}
+.survivor-journal.is-achievements .dossier-filters{gap:6px;padding-bottom:14px}
+.survivor-journal.is-achievements .dossier-filters button{min-height:44px;background:transparent;border-color:transparent;border-bottom-color:#35566c;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px);padding:10px 18px;letter-spacing:.065em}
+.survivor-journal.is-achievements .dossier-filters button[aria-pressed=true]{background:#173346;border-color:#6e9bb0;color:#d8f3ff}
+.survivor-journal.is-achievements .commendation-summary{margin-bottom:20px;padding:20px 24px;border:0;border-block:1px solid #5a655e;background:linear-gradient(100deg,#65563c2b,transparent 65%);gap:20px}
+.survivor-journal.is-achievements .summary-seal{width:64px;height:68px;box-sizing:border-box;display:grid;place-items:center;transform:none;background:linear-gradient(120deg,#66583f,#1c2d3c);border:1px solid #ad925f;clip-path:polygon(50% 0,100% 20%,90% 75%,50% 100%,10% 75%,0 20%)}
+.survivor-journal.is-achievements .summary-seal svg{transform:none;width:34px;height:34px}
+.survivor-journal.is-achievements .commendation-summary h3{font-size:40px;font-style:italic;color:var(--dossier-ice);line-height:1;margin:6px 0}
+.survivor-journal.is-achievements .commendation-summary h3 span{font:700 15px/1.2 'Lofi Header',Impact,sans-serif;color:var(--dossier-muted);letter-spacing:.05em}
+.survivor-journal.is-achievements .commendation-summary p{font-size:12px}
+.survivor-journal.is-achievements .summary-progress{width:180px;min-width:90px}
+.survivor-journal.is-achievements .summary-progress strong{font-size:42px}
+.survivor-journal.is-achievements .achievement-list{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:12px}
+.survivor-journal.is-achievements .achievement-list .commendation{position:relative;min-height:166px;box-sizing:border-box;padding:20px 18px;gap:18px;border:1px solid #355268;border-left:3px solid var(--medal);border-top:1px solid #355268;background:linear-gradient(110deg,#1b2e40,#0c1b2b);clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));align-items:center}
+.survivor-journal.is-achievements .achievement-list .is-locked{--medal:#9aafbf;background:#102030}
+.survivor-journal.is-achievements .achievement-list .is-progress{--medal:#80d9f5;background:linear-gradient(110deg,#183647,#0d1d2c)}
+.survivor-journal.is-achievements .achievement-list .is-earned{--medal:#edc57c;border-color:#77684c;background:linear-gradient(110deg,#3c372c,#122334 65%)}
+.survivor-journal.is-achievements .achievement-list .commendation-medal{flex:0 0 76px;width:76px;height:96px;clip-path:polygon(50% 0,100% 18%,92% 74%,50% 100%,8% 74%,0 18%);border:0;background:linear-gradient(125deg,#6e8695,#122a3d 45%,#384e60);box-shadow:inset 0 0 0 3px #9ab6c44d;gap:7px;padding-bottom:8px;box-sizing:border-box}
+.survivor-journal.is-achievements .is-earned .commendation-medal{background:linear-gradient(125deg,#d9bd79,#4c3e29 45%,#987340)}
+.survivor-journal.is-achievements .is-progress .commendation-medal{background:linear-gradient(125deg,#6cbbd0,#17364c 45%,#3d738e)}
+.survivor-journal.is-achievements .commendation-medal>.dossier-icon{width:36px;height:36px;filter:drop-shadow(1px 2px 1px #0008)}
+.survivor-journal.is-achievements .commendation-medal>span{font-size:9px;letter-spacing:.15em}
+.survivor-journal.is-achievements .medal-state{position:absolute;bottom:9px;right:10px;color:var(--medal);width:16px;height:16px;display:grid;place-items:center;background:#071420}.survivor-journal.is-achievements .medal-state svg{width:12px;height:12px}
+.survivor-journal.is-achievements .achievement-list h3{font:700 25px/1.1 'Lofi Header',Impact,sans-serif;letter-spacing:.02em;margin:8px 0 14px;color:#d9e7f0}
+.survivor-journal.is-achievements .achievement-list .is-earned h3{color:#f4d59b}
+.survivor-journal.is-achievements .commendation-meta small{font-size:9px;color:#b3c5d2}
+.survivor-journal.is-achievements .commendation-meta>span{font-size:9px;letter-spacing:.025em}
+.survivor-journal.is-achievements .commendation-counter,.survivor-journal.is-achievements .commendation-counter span{font-size:11px;color:#b7cad7;font-variant-numeric:tabular-nums}
+.survivor-journal.is-achievements progress{height:6px;box-shadow:0 0 0 1px #49617366}
+.survivor-journal.is-achievements .commendation-rewards{border-top:1px solid #47607166;padding-top:10px;margin-top:12px;gap:16px}
+.survivor-journal.is-achievements .commendation-rewards span{font-size:12px}
+.survivor-journal.is-achievements .commendation-rewards small{font-size:9px}
+@media(max-width:650px){.survivor-journal.is-achievements .journal-panel{padding-inline:12px}.survivor-journal.is-achievements .commendation-summary{padding:15px 4px;gap:12px}.survivor-journal.is-achievements .summary-seal{display:none}.survivor-journal.is-achievements .commendation-summary h3{font-size:34px}.survivor-journal.is-achievements .commendation-summary h3 span{font-size:12px}.survivor-journal.is-achievements .commendation-summary p{font-size:11px}.survivor-journal.is-achievements .summary-progress{width:85px;min-width:65px}.survivor-journal.is-achievements .summary-progress strong{font-size:32px}.survivor-journal.is-achievements .achievement-list .commendation{padding:16px 12px;gap:12px}.survivor-journal.is-achievements .achievement-list .commendation-medal{flex-basis:64px;width:64px;height:86px}.survivor-journal.is-achievements .achievement-list h3{font-size:23px}.survivor-journal.is-achievements .dossier-filters button{padding-inline:13px}}
+@media(max-height:500px) and (min-width:651px){.survivor-journal.is-achievements .journal-panel>header{padding-bottom:6px}.survivor-journal.is-achievements .journal-panel h2{font-size:27px}.survivor-journal.is-achievements .journal-panel .dossier-tabs{min-height:44px;margin-bottom:4px}.survivor-journal.is-achievements .dossier-tabs button{min-height:44px}.survivor-journal.is-achievements .dossier-filters{padding-bottom:8px;flex-wrap:nowrap;overflow-x:auto}.survivor-journal.is-achievements .dossier-filters button{min-height:44px;padding:7px 14px}.survivor-journal.is-achievements .commendation-summary{padding:12px 14px;margin-bottom:12px}.survivor-journal.is-achievements .summary-seal{width:48px;height:54px}.survivor-journal.is-achievements .commendation-summary h3{font-size:30px}.survivor-journal.is-achievements .achievement-list .commendation{min-height:152px;padding:14px}}
+
+/* Lobby achievements owns a full-viewport UI layer, independent of the
+   gameplay-only portrait gate. The gameplay screen remains blocked underneath. */
+.survivor-journal.is-viewport-achievements{position:fixed;inset:0;z-index:10000;display:block;box-sizing:border-box;padding:0;overflow:hidden;background:var(--dossier-deep)}
+.survivor-journal.is-achievements .journal-overlay{padding:0;overflow:hidden}
+.survivor-journal.is-viewport-achievements .journal-overlay{position:absolute;inset:0;width:100%;height:100%;visibility:visible}
+.survivor-journal.is-achievements .journal-panel{--achievement-gutter:clamp(10px,2.2vw,32px);box-sizing:border-box;display:flex;flex-direction:column;width:100%;height:100%;min-width:0;min-height:0;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;clip-path:none;overflow:hidden}
+.survivor-journal.is-achievements .journal-panel:before{inset:0;clip-path:none}
+.survivor-journal.is-achievements .journal-panel>header{box-sizing:border-box;flex:none;min-width:0;gap:12px;margin:0;padding:12px var(--achievement-gutter);padding-top:max(10px,env(safe-area-inset-top));padding-left:max(var(--achievement-gutter),env(safe-area-inset-left));padding-right:max(var(--achievement-gutter),env(safe-area-inset-right));background:linear-gradient(110deg,#1e3547,#0b1929 75%)}
+.survivor-journal.is-achievements .journal-panel>header>div{min-width:0}
+.survivor-journal.is-achievements .journal-panel header small{font-size:10px;overflow-wrap:anywhere}
+.survivor-journal.is-achievements .journal-panel h2{font-size:clamp(25px,3.3vw,42px);line-height:1.05;margin:4px 0 0;overflow-wrap:anywhere}
+.survivor-journal.is-achievements .journal-panel [data-close]{min-width:46px;width:46px;height:46px;min-height:46px;flex:none}
+.survivor-journal.is-achievements .journal-panel .dossier-tabs{box-sizing:border-box;flex:none;min-width:0;min-height:46px;margin:0;padding:0 var(--achievement-gutter);padding-left:max(var(--achievement-gutter),env(safe-area-inset-left));padding-right:max(var(--achievement-gutter),env(safe-area-inset-right))}
+.survivor-journal.is-achievements .dossier-tabs button{min-width:0;min-height:46px;flex:0 1 260px;padding:8px 12px;font-size:18px;overflow-wrap:anywhere}
+.survivor-journal.is-achievements .dossier-classification{min-width:0;overflow-wrap:anywhere}
+.survivor-journal.is-achievements .dossier-filters{box-sizing:border-box;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex:none;min-width:0;gap:4px;overflow:hidden;padding:6px var(--achievement-gutter);padding-left:max(var(--achievement-gutter),env(safe-area-inset-left));padding-right:max(var(--achievement-gutter),env(safe-area-inset-right));border-bottom:1px solid #35566c}
+.survivor-journal.is-achievements .dossier-filters button{min-width:0;min-height:44px;padding:7px 6px;font-size:11px;overflow-wrap:anywhere}
+.survivor-journal.is-achievements .journal-content{box-sizing:border-box;flex:1;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px var(--achievement-gutter) max(16px,env(safe-area-inset-bottom));padding-left:max(var(--achievement-gutter),env(safe-area-inset-left));padding-right:max(var(--achievement-gutter),env(safe-area-inset-right));touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.survivor-journal.is-achievements .commendation-summary{box-sizing:border-box;min-width:0;max-width:100%;padding:14px 10px;margin-bottom:14px;gap:clamp(10px,2vw,20px)}
+.survivor-journal.is-achievements .commendation-summary>div:nth-child(2){min-width:0;flex:1}
+.survivor-journal.is-achievements .commendation-summary h3,.survivor-journal.is-achievements .commendation-summary p{overflow-wrap:anywhere}
+.survivor-journal.is-achievements .summary-seal{flex:none}
+.survivor-journal.is-achievements .summary-progress{flex:0 1 180px;min-width:65px;max-width:25%;width:auto}
+.survivor-journal.is-achievements .achievement-list{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:12px}
+.survivor-journal.is-achievements .achievement-list .commendation{min-width:0;max-width:100%}
+.survivor-journal.is-achievements .commendation-rewards{min-width:0;flex-wrap:wrap;gap:5px 14px}
+.survivor-journal.is-achievements .journal-status{box-sizing:border-box;flex:none;max-height:3.2em;overflow:auto;margin:0;padding:0 var(--achievement-gutter);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+@media(max-width:600px){
+ .survivor-journal.is-achievements .journal-panel header small{font-size:8px;letter-spacing:.12em}
+ .survivor-journal.is-achievements .dossier-tabs button{flex:1;font-size:16px;padding-inline:6px}
+ .survivor-journal.is-achievements .dossier-tabs button>.frost-icon{width:18px;height:18px;margin-right:4px}
+ .survivor-journal.is-achievements .dossier-filters{grid-template-columns:repeat(3,minmax(0,1fr));padding-block:4px}
+ .survivor-journal.is-achievements .commendation-summary{padding:12px 4px}
+ .survivor-journal.is-achievements .commendation-summary h3{font-size:32px}
+ .survivor-journal.is-achievements .commendation-summary h3 span{font-size:12px}
+ .survivor-journal.is-achievements .summary-progress{flex-basis:85px;min-width:58px}
+ .survivor-journal.is-achievements .achievement-list .commendation{padding:14px 12px;min-height:150px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .survivor-journal.is-achievements .journal-panel>header{padding-block:4px;padding-top:max(4px,env(safe-area-inset-top))}
+ .survivor-journal.is-achievements .journal-panel header small{font-size:8px}
+ .survivor-journal.is-achievements .journal-panel h2{font-size:24px;margin-top:2px}
+ .survivor-journal.is-achievements .journal-panel [data-close]{width:44px;min-width:44px;height:44px;min-height:44px}
+ .survivor-journal.is-achievements .journal-panel .dossier-tabs{min-height:44px}
+ .survivor-journal.is-achievements .dossier-tabs button{min-height:44px;font-size:16px;padding-block:5px}
+ .survivor-journal.is-achievements .dossier-filters{grid-template-columns:repeat(6,minmax(0,1fr));padding-block:2px;gap:2px}
+ .survivor-journal.is-achievements .dossier-filters button{font-size:10px;letter-spacing:0;min-height:44px;padding:5px 3px}
+ .survivor-journal.is-achievements .journal-content{padding-top:8px}
+ .survivor-journal.is-achievements .commendation-summary{padding-block:8px;margin-bottom:10px}
+ .survivor-journal.is-achievements .commendation-summary h3{font-size:28px}
+ .survivor-journal.is-achievements .commendation-summary p{font-size:10px}
+ .survivor-journal.is-achievements .summary-progress strong{font-size:30px}
+}

@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#041b37" />
+    <title>LOFIVERSE</title>
+    <link rel="icon" type="image/x-icon" href="./favicon.ico?v=mountain" sizes="16x16 32x32 48x48 256x256" />
+    <link rel="icon" type="image/png" href="./favicon-16x16.png?v=mountain" sizes="16x16" />
+    <link rel="icon" type="image/png" href="./favicon-32x32.png?v=mountain" sizes="32x32" />
+    <link rel="icon" type="image/png" href="./favicon-48x48.png?v=mountain" sizes="48x48" />
+    <link rel="icon" type="image/png" href="./favicon.png?v=mountain" sizes="256x256" />
+    <link rel="icon" type="image/png" href="./favicon-192x192.png?v=mountain" sizes="192x192" />
+    <link rel="icon" type="image/png" href="./favicon-512x512.png?v=mountain" sizes="512x512" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png?v=mountain" sizes="180x180" />
+    <link rel="preload" as="image" href="./assets/frozen-town.png" fetchpriority="high" />
+    <link rel="preload" as="image" href="./assets/lofiverse-logo.webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="./assets/cast-depth.webp" fetchpriority="high" />
+    <style>#landing:not(.is-ready){opacity:0;visibility:hidden}</style>
+  </head>
+  <body>
+    <main id="app">
+      <div id="screen-content">
+      <section id="landing" class="screen landing" aria-label="LOFIVERSE landing screen">
+        <div class="environment-plane" aria-hidden="true">
+          <img class="environment-art" src="./assets/frozen-town.png" alt="" fetchpriority="high" draggable="false" />
+          <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+        </div>
+        <div class="distant-mist" aria-hidden="true"></div>
+        <div class="landing-video-frame">
+          <i class="cast-contact-shadow contact-zombie-rear" aria-hidden="true"></i>
+          <i class="cast-contact-shadow contact-zombie-front" aria-hidden="true"></i>
+          <i class="cast-contact-shadow contact-wolf" aria-hidden="true"></i>
+          <i class="cast-contact-shadow contact-track" aria-hidden="true"></i>
+          <i class="cast-contact-shadow contact-snowmobile" aria-hidden="true"></i>
+          <i class="cast-contact-shadow contact-far-ski" aria-hidden="true"></i>
+          <i class="cast-contact-shadow contact-skis" aria-hidden="true"></i>
+          <video id="cast-video" class="cast-video" width="960" height="960" autoplay loop muted playsinline preload="none" aria-label="Animated LOFI, snowmobile and enemy cast" hidden></video>
+        </div>
+        <div class="cast-stage">
+          <div class="cast-motion">
+            <img class="landing-art" src="./assets/cast-depth.webp" alt="LOFI, a calm blue-faced white-furred character, rides a red snowmobile with five original enemies looming behind him." fetchpriority="high" draggable="false" />
+            <div class="cast-lighting" aria-hidden="true">
+              <i class="eye-glow ember" style="--x:23.7%;--y:13.4%;--delay:-1s"></i>
+              <i class="eye-glow ember" style="--x:26.2%;--y:14.4%;--delay:-1s"></i>
+              <i class="eye-glow violet" style="--x:41.3%;--y:8.5%;--delay:-2s"></i>
+              <i class="eye-glow violet" style="--x:42.5%;--y:8.7%;--delay:-2s"></i>
+              <i class="eye-glow toxic" style="--x:57.6%;--y:21.2%;--delay:-3s"></i>
+              <i class="eye-glow toxic" style="--x:59.2%;--y:21.7%;--delay:-3s"></i>
+              <i class="eye-glow ember" style="--x:28.9%;--y:39.2%;--delay:-.5s"></i>
+              <i class="eye-glow ember" style="--x:15.6%;--y:55.5%;--delay:-1.8s"></i>
+              <i class="eye-glow ember" style="--x:19.3%;--y:56.1%;--delay:-1.8s"></i>
+              <i class="headlight headlight-left"></i><i class="headlight headlight-right"></i>
+              <div class="headlight-beam"></div>
+              <div class="exhaust"><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="ground-fog" aria-hidden="true"></div>
+        <div class="cinema-grade" aria-hidden="true"></div>
+        <canvas id="snow" aria-hidden="true"></canvas>
+        <div id="welcome-dim" class="welcome-dim" aria-hidden="true" hidden></div>
+        <div class="landing-ui">
+          <div class="logo-wrap"><img class="game-logo" src="./assets/lofiverse-logo.webp" alt="LOFIVERSE" fetchpriority="high" draggable="false" /><span class="logo-star" aria-hidden="true"></span></div>
+          <div class="play-wrap"><button id="play" class="play-button" type="button" aria-haspopup="dialog" aria-controls="welcome-panel" aria-expanded="false" disabled><span class="button-panel" aria-hidden="true"></span><span class="button-shine" aria-hidden="true"></span><span class="button-label">PLAY GAME</span></button></div>
+          <section id="welcome-panel" class="welcome-panel" role="dialog" aria-modal="false" aria-labelledby="welcome-title" aria-describedby="welcome-description" hidden>
+            <button id="welcome-close" class="welcome-close" type="button" aria-label="Close welcome popup"></button>
+            <h1 id="welcome-title" class="welcome-sr-only">WELCOME, SURVIVOR</h1>
+            <p id="welcome-description" class="welcome-sr-only">Your adventure begins here.</p>
+            <div class="welcome-options">
+              <button class="welcome-option welcome-primary" type="button"><span class="welcome-sr-only">PLAY AS GUEST</span></button>
+              <button class="welcome-option welcome-create" type="button"><span class="welcome-sr-only">CREATE FROST ID</span></button>
+              <button class="welcome-option welcome-login" type="button"><span class="welcome-sr-only">LOGIN WITH FROST ID</span></button>
+            </div>
+            <p id="welcome-footer" class="welcome-sr-only">No email required.</p>
+            <form id="guest-form" class="guest-form" novalidate hidden>
+              <p class="guest-description" aria-hidden="true">Choose your nickname.</p>
+              <label class="welcome-sr-only" for="guest-nickname">Nickname (3–16 characters)</label>
+              <div class="guest-input-frame"><input id="guest-nickname" name="nickname" type="text" autocomplete="nickname" maxlength="16" placeholder="Nickname (3–16)" spellcheck="false" aria-describedby="guest-error guest-warning" /></div>
+              <p id="guest-error" class="guest-error" role="alert" aria-live="polite"></p>
+              <div class="guest-actions">
+                <button id="guest-back" class="guest-action guest-back" type="button"><span>BACK</span></button>
+                <button id="guest-continue" class="guest-action guest-continue" type="submit"><span>CONTINUE</span></button>
+              </div>
+              <p id="guest-warning" class="guest-warning">Guest progress stays on this device.<br />Clearing browser data deletes it.</p>
+            </form>
+          </section>
+        </div>
+      </section>
+      <section id="trailer" class="screen trailer" aria-label="LOFIVERSE trailer" hidden>
+        <video id="trailer-video" playsinline preload="none" aria-label="LOFIVERSE trailer"></video>
+        <button id="skip" class="skip-button" type="button">SKIP</button>
+      </section>
+      <section id="main-menu" class="screen main-menu-slot" aria-label="Future Main Menu container" tabindex="-1" hidden></section>
+      <section id="survivor-base" class="screen lobby" aria-label="Main lobby" tabindex="-1" hidden>
+        <div id="lobby-scene" class="lobby-scene" aria-hidden="true">
+          <img id="lobby-environment" class="lobby-environment" src="./assets/lobby-environment.png" width="1672" height="941" alt="" draggable="false" decoding="async" fetchpriority="low" />
+          <!-- World layers share one 16:9 scene, independent of viewport cropping. -->
+          <div id="lobby-vehicles" class="lobby-layer"></div>
+          <div id="lobby-characters" class="lobby-layer"></div>
+          <div id="lobby-foreground" class="lobby-foreground">
+            <!-- A real transparent still remains visible until alpha playback is verified. -->
+            <img id="lobby-video-fallback" class="lobby-static" src="./assets/lobby-foreground.png" width="1024" height="576" alt="Lofi, his red vehicle and the Sui flag" draggable="false" />
+            <video id="lobby-video" class="lobby-video" width="1024" height="576" autoplay loop muted playsinline preload="none" disablepictureinpicture hidden></video>
+          </div>
+          <div id="lobby-effects" class="lobby-layer"></div>
+        </div>
+        <!-- Header stays viewport-aligned, independent of the unchanged world. -->
+        <div id="lobby-ui" class="lobby-ui">
+          <header id="lobby-header" class="lobby-header" aria-label="Survivor Base header">
+            <img class="lobby-header-logo" src="./assets/header/lobby-logo.png" width="638" height="128" alt="LOFIVERSE" draggable="false" />
+            <div class="player-hud" role="group" aria-label="Player profile">
+              <img class="hud-art" src="./assets/header/player-hud.png" width="1311" height="125" alt="" aria-hidden="true" draggable="false" />
+              <p id="hud-nickname" class="hud-nickname"></p>
+              <p id="hud-level" class="hud-level">LEVEL 01</p>
+              <div id="hud-xp-bar" class="hud-xp-bar" role="progressbar" aria-label="Experience" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="0"><i class="hud-xp-fill"></i></div>
+              <p id="hud-xp" class="hud-xp">0 / 1000 XP</p>
+              <img class="hud-lg-coin" src="./assets/header/lgcoin.png" width="1263" height="1246" alt="" aria-hidden="true" draggable="false" />
+              <p id="hud-gold" class="hud-gold">0 LG</p>
+              <button id="hud-trophies" class="hud-action hud-trophies" type="button" aria-label="Trophies" title="Trophies"></button>
+              <button id="hud-settings" class="hud-action hud-settings" type="button" aria-label="Settings" title="Settings"></button>
+            </div>
+            <p id="lobby-header-status" class="lobby-header-status" role="status" aria-live="polite" hidden></p>
+          </header>
+          <div id="lobby-controls" class="lobby-controls">
+            <div class="lobby-side-actions" role="group" aria-label="Base services">
+              <button class="base-button" type="button" data-base-action="journal" aria-label="JOURNAL"><img src="./assets/lobby-controls/journal-v2.png" width="1218" height="383" alt="" draggable="false" /></button>
+              <!-- Inventory/Shop stay bound to their systems and saved data; only the lobby
+                   shortcuts are concealed until their services return to the Base. -->
+              <button class="base-button" type="button" data-base-action="inventory" aria-label="INVENTORY" hidden><img src="./assets/lobby-controls/inventory.png" width="368" height="105" alt="" draggable="false" /></button>
+              <button class="base-button" type="button" data-base-action="shop" aria-label="SHOP" hidden><img src="./assets/lobby-controls/shop.png" width="368" height="107" alt="" draggable="false" /></button>
+              <!-- Live Survivor Status: dynamic numbers render over the cleaned card artwork. -->
+              <div id="survivor-status" class="survivor-status" role="group" aria-label="Survivor status">
+                <img class="survivor-status-art" src="./assets/lobby-controls/survivor-status.png" width="1197" height="730" alt="" aria-hidden="true" draggable="false" />
+                <p class="survivor-stat survivor-stat-regions"><span id="survivor-stat-regions">0</span>/6</p>
+                <p class="survivor-stat survivor-stat-enemies"><span id="survivor-stat-enemies">0</span></p>
+                <p class="survivor-stat survivor-stat-bosses"><span id="survivor-stat-bosses">0</span></p>
+              </div>
+            </div>
+            <div class="lobby-equipment-actions" role="group" aria-label="Equipment">
+              <button class="base-button" type="button" data-base-action="outfits" aria-label="OUTFITS" hidden><img src="./assets/lobby-controls/outfits.png" width="228" height="206" alt="" draggable="false" /></button>
+              <button class="base-button" type="button" data-base-action="garage" aria-label="GARAGE"><img src="./assets/lobby-controls/garage.png" width="209" height="206" alt="" draggable="false" /></button>
+              <button class="base-button" type="button" data-base-action="weapons" aria-label="WEAPONS"><img src="./assets/lobby-controls/weapons.png" width="223" height="206" alt="" draggable="false" /></button>
+            </div>
+            <div class="lobby-launch">
+              <div class="lobby-mode-wrap">
+                <button id="lobby-mode-selector" data-selected-mode="survival" class="base-button lobby-mode-selector" type="button" aria-label="Select game mode" aria-haspopup="listbox" aria-expanded="false" aria-controls="lobby-mode-menu">
+                  <img src="./assets/lobby-controls/mode-selector.png" width="577" height="104" alt="" draggable="false" />
+                  <svg class="lobby-mode-skull" viewBox="0 0 100 54" aria-hidden="true" focusable="false"><path fill="#f8f9ff" fill-rule="evenodd" d="M50 3C35 3 26 11 26 24c0 9 4 14 11 17v10h7v-8h3v8h6v-8h3v8h7V41c7-3 11-8 11-17C74 11 65 3 50 3ZM34 21l12 3-2 9H34Zm32 0v12H56l-2-9ZM50 32l-4 7h8Z" /></svg>
+                  <span id="lobby-mode-label" class="lobby-mode-label">SURVIVAL MODE</span>
+                </button>
+                <div id="lobby-mode-menu" class="lobby-mode-menu" role="listbox" aria-label="Game mode" hidden>
+                  <button class="lobby-mode-option lobby-mode-selector" type="button" role="option" data-mode="adventure" aria-selected="false" aria-disabled="true" aria-label="ADVENTURE MODE — COMING SOON">
+                    <img src="./assets/lobby-controls/mode-selector.png" width="577" height="104" alt="" draggable="false" />
+                    <span class="lobby-mode-label">ADVENTURE MODE</span>
+                    <span class="mode-coming-soon">COMING SOON</span>
+                  </button>
+                  <button class="lobby-mode-option lobby-mode-selector" type="button" role="option" data-mode="survival" aria-selected="true" hidden>
+                    <img src="./assets/lobby-controls/mode-selector.png" width="577" height="104" alt="" draggable="false" />
+                    <svg class="lobby-mode-skull" viewBox="0 0 100 54" aria-hidden="true" focusable="false"><path fill="#f8f9ff" fill-rule="evenodd" d="M50 3C35 3 26 11 26 24c0 9 4 14 11 17v10h7v-8h3v8h6v-8h3v8h7V41c7-3 11-8 11-17C74 11 65 3 50 3ZM34 21l12 3-2 9H34Zm32 0v12H56l-2-9ZM50 32l-4 7h8Z" /></svg>
+                    <span class="lobby-mode-label">SURVIVAL MODE</span>
+                  </button>
+                </div>
+              </div>
+              <button id="lobby-play" class="base-button lobby-play" type="button" aria-label="PLAY SURVIVAL MODE"><img src="./assets/lobby-controls/play.png" width="594" height="163" alt="" draggable="false" /></button>
+            </div>
+            <p id="lobby-controls-status" class="lobby-controls-status" role="status" aria-live="polite" hidden></p>
+          </div>
+        </div>
+      </section>
+      <section id="survival" class="screen survival" aria-label="Survival gameplay" tabindex="-1" hidden>
+        <div id="survival-viewport" class="survival-viewport" aria-label="Survival 3D viewport"></div>
+        <!-- Loading veil: covers the world until the first frame is ready, so the
+             player never sees an empty or half-textured scene. -->
+        <div id="survival-loading" class="survival-loading" role="status" aria-live="polite">
+          <div class="loading-core">
+            <div class="loading-ring" aria-hidden="true"><span></span><span></span><span></span></div>
+            <p class="loading-title">LOFIVERSE</p>
+            <p id="survival-loading-text" class="loading-text">Preparing the frozen world…</p>
+            <progress class="loading-progress" aria-label="Spawn-area loading progress" max="1" value="0"></progress>
+            <p id="survival-loading-count" class="loading-text">0 resources ready</p>
+            <button id="survival-loading-retry" class="survival-back" type="button" hidden>RETRY SPAWN LOADING</button>
+          </div>
+        </div>
+        <div class="world-snowfall" aria-hidden="true"></div>
+        <div class="survival-ui">
+          <div class="survival-minimap" id="survival-minimap-wrap">
+            <button id="survival-minimap" class="minimap-button" type="button" aria-label="Open full world map" aria-haspopup="dialog" aria-expanded="false">
+              <canvas class="minimap-canvas" width="160" height="160" aria-hidden="true"></canvas>
+              <span class="minimap-hint">MAP</span>
+            </button>
+            <p id="minimap-waypoint" class="minimap-waypoint">NO WAYPOINT</p>
+          </div>
+          <header class="survival-topbar">
+            <div class="survival-title survival-progression" role="group" aria-label="Player balances">
+              <div class="survival-balance survival-balance-gold" title="Lofi Gold">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="none" stroke="#80551d" stroke-width="1.3"/><path d="M10 7v9h6v-2h-4V7z" fill="#513910"/></svg>
+                <span id="survival-gold" aria-live="polite">0</span><small>LG</small>
+              </div>
+              <div class="survival-level-strip"><strong id="survival-level">LEVEL 01</strong><span class="survival-xp" title="Experience"><span id="survival-xp" aria-live="polite">0</span><span id="survival-xp-next">/ 1000 XP</span></span></div>
+              <progress id="survival-xp-progress" aria-label="Level experience progress" max="1000" value="0"></progress>
+            </div>
+            <button id="survival-back" class="survival-back" type="button">BACK TO SURVIVOR BASE</button>
+          </header>
+          <div id="survival-level-up" class="survival-level-up" role="status" aria-live="polite" hidden><small>SURVIVOR RANK ADVANCED</small><strong data-level-up></strong><span>Return to B-01 for new upgrade tiers.</span></div>
+          <div id="vehicle-prompt" class="vehicle-prompt" role="status" aria-live="polite" hidden>
+            <kbd id="vehicle-prompt-key" class="vehicle-prompt-key">E</kbd>
+            <span id="vehicle-prompt-label" class="vehicle-prompt-label">DRIVE</span>
+          </div>
+
+          <!-- FrostLaunch travel system: proximity prompt, flight HUD and the
+               drag-and-release destination selector. -->
+          <div id="frost-prompt" class="frost-prompt" role="status" aria-live="polite" hidden>
+            <kbd class="frost-prompt-key">E</kbd>
+            <div class="frost-prompt-copy">
+              <strong id="frost-prompt-title" class="frost-prompt-title">FROSTLAUNCH</strong>
+              <span id="frost-prompt-label" class="frost-prompt-label">READY</span>
+            </div>
+            <button id="frost-use" class="frost-use" type="button" aria-label="Use FrostLaunch station" disabled>USE</button>
+          </div>
+          <div id="frost-hud" class="frost-hud" aria-live="off" hidden>
+            <span id="frost-hud-title" class="frost-hud-title">FROSTLAUNCH</span>
+            <span id="frost-hud-detail" class="frost-hud-detail"></span>
+          </div>
+          <div id="frost-select" class="frost-select" role="dialog" aria-label="FrostLaunch destination selection" hidden>
+            <div class="frost-select-head">
+              <p class="frost-select-kicker">FROSTLAUNCH · SELECT DESTINATION</p>
+              <p id="frost-select-status" class="frost-select-status is-invalid">DRAG TO AIM</p>
+              <div class="frost-select-readout">
+                <div class="frost-stat"><span>DISTANCE</span><strong id="frost-select-distance">0 M</strong></div>
+                <div class="frost-stat"><span>FLIGHT TIME</span><strong id="frost-select-time">—</strong></div>
+                <div class="frost-stat"><span>DIRECTION</span><strong id="frost-select-direction">—</strong></div>
+                <div class="frost-stat frost-stat-arrow"><span>HEADING</span>
+                  <div class="frost-compass" aria-hidden="true"><div id="frost-select-arrow" class="frost-compass-arrow"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="frost-select-foot">
+              <p class="frost-select-hint">Drag anywhere to aim · release to launch · green/cyan valid · red invalid</p>
+              <button id="frost-cancel" class="frost-cancel" type="button">CANCEL · ESC</button>
+            </div>
+          </div>
+          <!-- FrostHoops basketball: proximity prompt, session HUD, power bar,
+               mode menu, aiming cancel/exit buttons and results dialog. -->
+          <div id="hoops-prompt" class="hoops-prompt" role="status" aria-live="polite" hidden>
+            <kbd class="hoops-prompt-key">E</kbd>
+            <div class="hoops-prompt-copy">
+              <strong id="hoops-prompt-title" class="hoops-prompt-title">FROSTHOOPS</strong>
+              <span id="hoops-prompt-label" class="hoops-prompt-label">PLAY</span>
+            </div>
+            <button id="hoops-play" class="hoops-play" type="button" aria-label="Play FrostHoops" disabled>PLAY</button>
+          </div>
+          <div id="hoops-hud" class="hoops-hud" aria-live="off" hidden>
+            <span id="hoops-hud-mode" class="hoops-hud-mode">PRACTICE</span>
+            <span id="hoops-hud-score" class="hoops-hud-score">0 PTS</span>
+            <span id="hoops-hud-time" class="hoops-hud-time">1:00</span>
+            <span id="hoops-hud-combo" class="hoops-hud-combo"></span>
+            <span id="hoops-hud-feedback" class="hoops-hud-feedback" aria-live="polite"></span>
+          </div>
+          <div id="hoops-distance-controls" class="hoops-distance-controls" hidden>
+            <button id="hoops-closer" type="button" aria-label="Move half a metre closer">−</button>
+            <span id="hoops-distance">4.0 m</span>
+            <button id="hoops-farther" type="button" aria-label="Move half a metre farther">+</button>
+            <small>DRAG UP &amp; RELEASE · ESC CANCEL/EXIT</small>
+          </div>
+          <div id="hoops-power" class="hoops-power" aria-hidden="true" hidden>
+            <div id="hoops-power-fill" class="hoops-power-fill"></div>
+          </div>
+          <div id="hoops-menu" class="hoops-menu" role="dialog" aria-label="FrostHoops mode selection" hidden>
+            <p class="hoops-menu-kicker">FROSTHOOPS · BASKETBALL</p>
+            <h2 id="hoops-menu-title" class="hoops-menu-title">COURT</h2>
+            <p id="hoops-menu-best" class="hoops-menu-best"></p>
+            <div class="hoops-menu-actions">
+              <button id="hoops-mode-practice" class="hoops-mode-btn" type="button">PRACTICE<small>Free shots · no clock</small></button>
+              <button id="hoops-mode-challenge" class="hoops-mode-btn is-primary" type="button">CHALLENGE<small>60 seconds · 2pt / 3pt · combos</small></button>
+            </div>
+            <button id="hoops-mode-exit" class="hoops-cancel" type="button">EXIT · ESC</button>
+          </div>
+          <div id="hoops-results" class="hoops-menu hoops-results" role="dialog" aria-label="FrostHoops results" hidden>
+            <p class="hoops-menu-kicker">CHALLENGE COMPLETE</p>
+            <h2 id="hoops-results-score" class="hoops-menu-title">0 PTS</h2>
+            <p id="hoops-results-best" class="hoops-results-best"></p>
+            <p id="hoops-results-detail" class="hoops-menu-best"></p>
+            <div class="hoops-menu-actions">
+              <button id="hoops-replay" class="hoops-mode-btn is-primary" type="button">REPLAY<small>Another 60-second run</small></button>
+              <button id="hoops-finish-exit" class="hoops-mode-btn" type="button">EXIT<small>Back to Survival</small></button>
+            </div>
+          </div>
+          <button id="hoops-cancel" class="hoops-cancel hoops-session-btn" type="button" hidden>CANCEL · ESC</button>
+          <button id="hoops-exit" class="hoops-cancel hoops-session-btn" type="button" hidden>EXIT</button>
+          <div class="survival-foundation-note" id="world-panel">
+            <button id="world-panel-toggle" class="world-panel-toggle" type="button" aria-expanded="true" aria-controls="world-panel-body">
+              <span>WORLD CAMERA</span><span class="world-panel-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="world-panel-body" class="world-panel-body">
+              <p id="survival-status" role="status" aria-live="polite">Preparing B-01 terrain…</p>
+              <p id="world-readout" class="world-readout"></p>
+              <p class="survival-secondary">Drag: orbit · right-drag / two fingers: pan · scroll / pinch: zoom · WASD: travel · Shift: fast</p>
+            </div>
+          </div>
+          <nav class="world-jumps" aria-label="Inspection viewpoints">
+            <button type="button" class="world-jump" data-world-jump="b01">B-01</button>
+            <button type="button" class="world-jump" data-world-jump="town">Town</button>
+            <button type="button" class="world-jump" data-world-jump="forest">Forest</button>
+            <button type="button" class="world-jump" data-world-jump="lake">Lake</button>
+            <button type="button" class="world-jump" data-world-jump="pond">Pond</button>
+            <button type="button" class="world-jump" data-world-jump="checkpoint">Checkpoint</button>
+            <button type="button" class="world-jump" data-world-jump="village">Village</button>
+            <button type="button" class="world-jump" data-world-jump="crashFrozen">Crash 1</button>
+            <button type="button" class="world-jump" data-world-jump="crashLost">Crash 2</button>
+            <button type="button" class="world-jump" data-world-jump="military">Military</button>
+            <button type="button" class="world-jump" data-world-jump="peaks">Peaks</button>
+            <button type="button" class="world-jump" data-world-jump="roadside">Roadside</button>
+            <button type="button" class="world-jump" data-world-jump="radio">Radio</button>
+            <button type="button" class="world-jump" data-world-jump="bridge">Bridge</button>
+          </nav>
+          <div id="world-map" class="world-map" role="dialog" aria-modal="true" aria-labelledby="world-map-title" hidden>
+            <div class="wm-shell">
+              <header class="wm-bar">
+                <div class="wm-brand">
+                  <h2 id="world-map-title">WORLD MAP</h2>
+                </div>
+                <div class="wm-bar-right">
+                  <button id="world-map-tools-toggle" class="wm-tools-toggle" type="button" aria-label="Search and filters" aria-expanded="false">TOOLS</button>
+                  <button id="world-map-close" class="wm-close" type="button" aria-label="Close world map">CLOSE ✕</button>
+                </div>
+              </header>
+              <div class="wm-stage">
+                <canvas id="world-map-canvas" class="wm-canvas" aria-label="Interactive world map. Drag to pan, scroll or pinch to zoom, tap a landmark to select it or tap open ground to place a waypoint." tabindex="0"></canvas>
+                <div class="wm-zoom" role="group" aria-label="Map view controls">
+                  <button id="world-map-zoom-in" type="button" aria-label="Zoom in">+</button>
+                  <button id="world-map-zoom-out" type="button" aria-label="Zoom out">−</button>
+                  <button id="world-map-recenter" type="button" aria-label="Centre on player">◎</button>
+                  <button id="world-map-reset" type="button" aria-label="Reset to world overview">⤢</button>
+                </div>
+                <div id="world-map-tools" class="wm-tools" hidden>
+                  <label class="wm-search-label" for="world-map-search">FIND</label>
+                  <input id="world-map-search" class="wm-search" type="search" placeholder="Search places and vehicles" aria-label="Search places and vehicles" autocomplete="off" />
+                  <ul id="world-map-results" class="wm-results" aria-label="Search results" hidden></ul>
+                  <p class="wm-tools-title">SHOW</p>
+                  <div id="world-map-filters" class="wm-filters" role="group" aria-label="Map filters"></div>
+                  <p class="wm-tools-title">VEHICLE</p>
+                  <div id="world-map-vehicle-filter" class="wm-filters wm-vfilter" role="group" aria-label="Vehicle filter"></div>
+                </div>
+                <div id="world-map-card" class="wm-card" hidden>
+                  <div class="wm-card-head">
+                    <span id="world-map-sel-icon" class="wm-card-icon" aria-hidden="true" hidden></span>
+                    <div class="wm-card-titles">
+                      <p id="world-map-sel-name" class="wm-card-name"></p>
+                      <p id="world-map-sel-meta" class="wm-card-meta"></p>
+                    </div>
+                  </div>
+                  <div class="wm-card-actions">
+                    <button id="world-map-set-waypoint" class="wm-card-primary" type="button">SET WAYPOINT</button>
+                    <button id="world-map-card-close" class="wm-card-close" type="button" aria-label="Dismiss">✕</button>
+                  </div>
+                </div>
+                <div id="world-map-waypoint-bar" class="wm-wp-bar">
+                  <p id="world-map-distance" class="wm-wp-distance">No waypoint</p>
+                  <button id="world-map-clear" class="wm-wp-clear" type="button">CLEAR</button>
+                </div>
+                <div class="wm-infection-legend" aria-label="Infection legend">
+                  <span><i class="infection-safe"></i>Safe 0%</span><span><i class="infection-low"></i>Low 1–30%</span>
+                  <span><i class="infection-medium"></i>Medium 31–70%</span><span><i class="infection-high"></i>High 71–100%</span>
+                  <small>Dashed green: temporarily secured · B/K: boss encounter</small>
+                </div>
+                <div class="wm-legend" aria-label="Map legend">
+                  <span class="wm-lg"><i class="dot player"></i>You</span>
+                  <span class="wm-lg"><i class="dot wp"></i>Waypoint</span>
+                  <span class="wm-lg"><i class="bar road"></i>Road</span>
+                  <span class="wm-lg"><i class="bar trail"></i>Trail</span>
+                  <span class="wm-lg"><i class="bar water"></i>Water</span>
+                  <span class="wm-lg"><i class="bar forest"></i>Forest</span>
+                  <span class="wm-lg"><i class="bar roof"></i>Building</span>
+                  <span class="wm-lg"><i class="dot vehicle"></i>Vehicles · live</span>
+                  <span class="wm-lg"><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1 18 5.5V14.5L10 19 2 14.5V5.5Z" fill="#38e6ff"/><path d="m6 12 4-5 4 5" fill="none" stroke="#052229" stroke-width="2"/></svg>FrostLaunch</span>
+                  <span class="wm-lg"><svg width="12" height="12" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="#ffc24d"/><path d="M2 10h16M10 2v16M4 4q12 6 0 12M16 4Q4 10 16 16" fill="none" stroke="#402b0d" stroke-width="1.2"/></svg>FrostHoops · 3 courts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Phase 04.5: Titan arcade crosshair. Shown only while driving the Titan;
+               src/styles/survival.css removes it with the state-arcade class. -->
+          <div id="titan-crosshair" class="titan-crosshair" aria-hidden="true">
+            <svg class="titan-crosshair-svg" viewBox="0 0 64 64" aria-hidden="true">
+              <g class="titan-crosshair-rotor">
+                <path d="M32 6 A26 26 0 0 1 49.4 12.6" />
+                <path d="M58 32 A26 26 0 0 1 51.4 49.4" />
+                <path d="M32 58 A26 26 0 0 1 14.6 51.4" />
+                <path d="M6 32 A26 26 0 0 1 12.6 14.6" />
+              </g>
+              <g class="titan-crosshair-ticks">
+                <path d="M32 14 v8" />
+                <path d="M32 42 v8" />
+                <path d="M14 32 h8" />
+                <path d="M42 32 h8" />
+              </g>
+              <circle class="titan-crosshair-dot" cx="32" cy="32" r="2.1" />
+            </svg>
+          </div>
+          <div id="touch-controls" class="touch-controls" aria-hidden="true">
+            <div class="touch-stick" aria-hidden="true"><span class="touch-stick-knob"></span></div>
+            <div class="touch-look" aria-hidden="true"></div>
+            <div class="touch-action-item touch-sprint-item">
+              <button type="button" class="touch-btn touch-sprint" data-touch-action="sprint" aria-label="Toggle auto-run">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15.2" cy="4.4" r="2" fill="currentColor" stroke="none"/><path d="M13.8 7.4 10.8 11.4l3.8 2.2-1.4 4.8M10.8 11.4 7.4 9.4M10.8 11.4l-3.4 3.4M13.6 8.6l3.4 2.4-2.6 2M13.6 8.6 10.4 6.6"/><path d="M3.2 8.2h3.6M2.4 11.6h4.4M3.2 15h3.6" stroke-width="1.6"/></svg>
+              </button>
+              <span class="touch-btn-label">RUN</span>
+            </div>
+            <div class="touch-actions">
+              <div class="touch-action-item touch-crouch-item">
+                <button type="button" class="touch-btn touch-crouch" data-touch-action="crouch" aria-label="Crouch">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.2" cy="5.4" r="2" fill="currentColor" stroke="none"/><path d="M12.4 8.4 10 13l4.2 1.2.6 3.6M10 13l-4 1.6 1 3.2M12.2 9.4l3.8 1.6M12.2 9.4 8.6 8.4"/></svg>
+                </button>
+                <span class="touch-btn-label">CROUCH</span>
+              </div>
+              <div class="touch-action-item touch-jump-item">
+                <button type="button" class="touch-btn touch-jump" data-touch-action="jump" aria-label="Jump">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.4" r="2" fill="currentColor" stroke="none"/><path d="M12 8.4v4.6M12 9.4 8.8 7M12 9.4l3.2-2.4M12 13 9.2 15.8l1.4 2.8M12 13l2.8 2.8-1.4 2.8"/><path d="M19 17.8v-4.6M17.2 15l1.8-1.8 1.8 1.8" stroke-width="1.7"/></svg>
+                </button>
+                <span class="touch-btn-label">JUMP</span>
+              </div>
+            </div>
+            <!-- Driving layer: shown only while a vehicle is occupied. -->
+            <div class="touch-drive" aria-hidden="true">
+              <div class="drive-steer">
+                <button type="button" class="drive-btn drive-left" data-drive="left" aria-label="Steer left">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.5 6 5.5 12l6 6M18.5 6l-6 6 6 6"/></svg>
+                </button>
+                <button type="button" class="drive-btn drive-right" data-drive="right" aria-label="Steer right">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6l6 6-6 6M12.5 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+              <div class="drive-pedals">
+                <button type="button" class="drive-btn drive-brake" data-drive="brake" aria-label="Brake and reverse">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5 12 12l5.5-5.5M6.5 13 12 18.5 17.5 13"/></svg>
+                </button>
+                <button type="button" class="drive-btn drive-gas" data-drive="gas" aria-label="Accelerate">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 11 12 5.5 17.5 11M6.5 18 12 12.5 17.5 18"/></svg>
+                </button>
+              </div>
+              <div class="drive-aux">
+                <button type="button" class="drive-btn drive-handbrake" data-drive="handbrake" aria-label="Handbrake">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M10 16.5V7.5h3.1a2.7 2.7 0 0 1 0 5.4H10"/></svg>
+                </button>
+                <button type="button" class="drive-btn drive-exit" data-drive="exit" aria-label="Exit vehicle">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4 H7 a2 2 0 0 0 -2 2 v12 a2 2 0 0 0 2 2 h7"/><path d="M17 8 l4 4 -4 4 M21 12 h-9"/></svg>
+                </button>
+              </div>
+              <!-- Phase 04.5: compact circular FIRE button, Titan only. -->
+              <button type="button" class="drive-btn touch-fire" data-drive="fire" aria-label="Fire arcade projectile">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none"/><path d="M12 3.4 v3.2 M12 17.4 v3.2 M3.4 12 h3.2 M17.4 12 h3.2"/><circle cx="12" cy="12" r="6.2"/></svg>
+                <span>FIRE</span>
+              </button>
+            </div>
+            <!-- Mobile enter button, shown when a vehicle is in range. -->
+            <button type="button" id="touch-enter" class="touch-enter" data-touch-action="vehicle" aria-label="Enter vehicle">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M4 12h11M11 8l4 4-4 4"/></svg>
+            </button>
+          </div>
+          <!-- Compact driving HUD: speed and direction. -->
+          <div id="drive-hud" class="drive-hud" aria-live="off" hidden>
+            <span id="drive-speed" class="drive-speed">0</span>
+            <span class="drive-unit">KM/H</span>
+            <span id="drive-gear" class="drive-gear">D</span>
+            <button type="button" id="drive-camera" class="drive-camera" data-view="normal" aria-label="Camera view: Normal (V)" title="Camera view: Normal (V)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5 h3 l1.4 -2 h7.2 l1.4 2 h3 a1.5 1.5 0 0 1 1.5 1.5 v7 a1.5 1.5 0 0 1 -1.5 1.5 h-16 a1.5 1.5 0 0 1 -1.5 -1.5 v-7 a1.5 1.5 0 0 1 1.5 -1.5 z"/><circle cx="12" cy="13.2" r="3.1"/></svg>
+              <span id="drive-camera-label" class="drive-camera-label">Normal</span>
+              <span class="drive-camera-key" aria-hidden="true">V</span>
+            </button>
+          </div>
+          <div class="world-tools" role="group" aria-label="World inspection tools">
+            <button id="world-home" class="survival-back" type="button">RESET B-01</button>
+            <button id="world-view" class="survival-back" type="button">VIEW · AERIAL</button>
+            <button id="world-quality" class="survival-back" type="button" aria-label="Graphics quality">AUTO QUALITY</button>
+          </div>
+        </div>
+      </section>
+      <div id="fade" class="cinematic-fade" aria-hidden="true"></div>
+      </div>
+      <section id="orientation-overlay" class="orientation-overlay" role="dialog" aria-modal="true" aria-labelledby="orientation-title" aria-describedby="orientation-description" tabindex="-1" hidden>
+        <div class="orientation-message">
+          <img class="rotation-brand" src="./assets/header/lobby-logo.png" width="638" height="128" alt="LOFIVERSE" />
+          <div class="rotation-guide" aria-hidden="true">
+            <div class="rotation-portal"></div>
+            <img class="rotation-lofi" src="./assets/rotation-lofi.webp" width="307" height="244" alt="" />
+          </div>
+          <div class="rotation-illustration" aria-hidden="true">
+            <div class="rotation-orbit"></div>
+            <div class="rotation-phone"><span></span></div>
+            <svg class="rotation-arrow" viewBox="0 0 120 120" fill="none"><path d="M22 43A43 43 0 0 1 96 29M96 29V12M96 29H79" /></svg>
+          </div>
+          <h1 id="orientation-title">ROTATE YOUR DEVICE</h1>
+          <p id="orientation-description">Your survival adventure awaits in landscape mode.</p>
+          <p class="orientation-recommendation">For the best gameplay experience, we recommend playing on a desktop or laptop using Google Chrome.</p>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

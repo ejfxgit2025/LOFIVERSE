@@ -1,0 +1,157 @@
+/* Hall of Frost. All styling is isolated from account, settings and lobby UI. */
+.frost-rankings{--rank-deep:#050f1c;--rank-panel:#102033;--rank-line:#35566c;--rank-ice:#e6f4ff;--rank-muted:#a4bacb;--rank-cyan:#80d9f5;--rank-gold:#edc57c;display:grid;place-items:center;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#020913ee}
+.frost-rankings [hidden]{display:none!important}
+.frost-rankings .frost-card{box-sizing:border-box;width:82vw;max-width:100%;height:85vh;height:85dvh;max-height:min(85vh,100%);min-width:0;min-height:0;overflow:hidden;border:1px solid #61879e;border-top:3px solid #b4d7e6;box-shadow:inset 0 0 0 5px #050f1c,0 20px 70px #0008;background:var(--rank-deep);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.frost-rankings .frost-card>header{flex:none;position:relative;display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:23px 30px 20px;background:linear-gradient(110deg,#1e3547,#0b1929 75%);border-bottom:1px solid var(--rank-line)}
+.frost-rankings .rank-brand{grid-column:1;color:var(--rank-cyan);font:700 10px/1.4 Arial,sans-serif;letter-spacing:.22em}
+.frost-rankings .frost-card h2{grid-column:1;color:var(--rank-ice);font:italic 700 clamp(24px,3.1vw,42px)/1 'Lofi Header',Impact,sans-serif;letter-spacing:.04em}
+.frost-rankings header [data-close]{grid-column:2;grid-row:1/3;width:46px;height:46px;padding:0;align-self:center;font-size:20px}
+.frost-rankings .frost-body{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;padding:0;flex:1}
+.frost-rankings .frost-card>[data-status]{display:none}
+.frost-rankings .frost-card button{border-radius:0;min-height:46px;background:#112538;border:1px solid var(--rank-line);color:var(--rank-muted);transition:color .15s,background .15s;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}
+.frost-rankings .frost-card button:hover{background:#213b4e;border-color:var(--rank-cyan);color:var(--rank-ice)}
+.frost-rankings .frost-card button:active{background:#304e61}
+.frost-rankings .frost-card button:focus-visible{outline:2px solid var(--rank-gold);outline-offset:-4px}
+.frost-icon{width:25px;height:25px;flex:none;vertical-align:middle}
+.frost-rankings .rank-navigation{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(150px,1.25fr);gap:5px;padding:12px 26px;border-bottom:1px solid var(--rank-line);background:#0a1827;flex:none}
+.frost-rankings .rank-navigation button{position:relative;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 8px;border-color:transparent;background:transparent;text-transform:uppercase;font:700 17px/1.1 'Lofi Header',Impact,sans-serif;letter-spacing:.025em}
+.frost-rankings .rank-navigation button[aria-pressed=true]{color:var(--rank-gold);border-color:#8c7652;background:#26313a;box-shadow:inset 0 -3px var(--rank-gold)}
+.frost-rankings .rank-navigation [data-existing]{border-left-color:var(--rank-line);color:var(--rank-cyan)}
+.frost-rankings .rank-content{flex:1;min-width:0;overflow:auto;min-height:0;padding:18px 30px 24px;scrollbar-width:thin;scrollbar-color:var(--rank-line) var(--rank-deep);overscroll-behavior:contain}
+.frost-rankings .rank-caption{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #264154;padding-bottom:10px;color:var(--rank-gold);font:700 13px/1.4 Arial,sans-serif;letter-spacing:.12em}
+.frost-rankings .frost-card .rank-disclosure{margin:9px 0 12px;color:var(--rank-muted);font:11px/1.5 Arial,sans-serif}
+.frost-rankings .rank-caption small{font:10px/1.4 Arial,sans-serif;letter-spacing:.1em;color:var(--rank-muted)}
+.frost-rankings .victory-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;max-width:850px;margin:20px auto 28px}
+.frost-rankings .victory-place{--metal:#edc57c;min-width:0;text-align:center;position:relative}
+.frost-rankings .place-1{grid-column:2;grid-row:1}.frost-rankings .place-2{grid-column:1;grid-row:1;--metal:#bdd0df}.frost-rankings .place-3{grid-column:3;grid-row:1;--metal:#ce9671}
+.frost-rankings .victory-trophy{display:block;width:min(160px,85%);height:auto;margin:0 auto -2px;filter:drop-shadow(0 7px 5px #0005)}
+.frost-rankings .place-1 .victory-trophy{width:min(208px,95%)}
+.frost-rankings .victory-name{min-height:77px;padding:2px 4px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px 8px}
+.frost-rankings .victory-name>strong{font:700 clamp(18px,2.1vw,27px)/1.1 'Lofi Header',Impact,sans-serif;color:var(--rank-ice);overflow-wrap:anywhere;min-width:0;max-width:100%}
+.frost-rankings .victory-name>small{flex-basis:100%;font:10px/1.5 Arial,sans-serif;color:var(--rank-muted)}
+.frost-rankings .rank-emblem{display:inline-grid;place-items:center;flex:none;width:32px;height:36px;border:1px solid var(--emblem);color:var(--emblem);background:#172d3e;clip-path:polygon(50% 0,100% 20%,90% 76%,50% 100%,10% 76%,0 20%);font-size:21px}
+.frost-rankings .victory-plinth{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100px;padding:14px 8px;border:1px solid #526373;border-top:3px solid var(--metal);background:linear-gradient(110deg,#24394b,#0e1d2c 60%,#172a3b);clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% 100%,0 100%,0 12px);box-shadow:inset 0 0 0 5px #050e1733}
+.frost-rankings .place-1 .victory-plinth{min-height:150px}.frost-rankings .place-2 .victory-plinth{min-height:120px}
+.frost-rankings .victory-position{position:absolute;left:12px;top:9px;font:700 24px/1 'Lofi Header',Impact,sans-serif;color:var(--metal);opacity:.65}
+.frost-rankings .victory-score strong{display:block;color:var(--metal);font:700 clamp(25px,3vw,39px)/1 'Lofi Header',Impact,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.frost-rankings .victory-score small,.frost-rankings .victory-plinth>small{color:var(--rank-muted);font:9px/1.6 Arial,sans-serif;letter-spacing:.07em;margin-top:5px}
+.frost-rankings .rank-roster>h3,.frost-rankings .personal-ranking>h3{display:flex;align-items:center;gap:8px;color:var(--rank-cyan);font:700 14px/1.4 'Lofi Header',Impact,sans-serif;letter-spacing:.09em;margin:0 0 9px}
+.frost-rankings .rank-roster>h3 small{margin-left:auto;font:11px Arial,sans-serif;color:var(--rank-muted)}
+.frost-rankings .personal-ranking{padding:12px;margin-bottom:24px;border:1px solid #4e839a;background:#102636}.frost-rankings .personal-ranking h3 svg{width:18px;height:18px}
+.frost-rankings .rank-table-wrap{max-width:100%;border-top:1px solid var(--rank-line)}
+.frost-rankings table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;color:var(--rank-ice);font:13px/1.4 Arial,sans-serif}
+.frost-rankings thead th{color:var(--rank-muted);font:700 9px/1.4 Arial,sans-serif;letter-spacing:.07em;background:#0c1c2d}
+.frost-rankings th,.frost-rankings td{padding:12px 10px;border-bottom:1px solid #263d50;overflow-wrap:anywhere}
+.frost-rankings thead th:nth-child(1){width:7%}.frost-rankings thead th:nth-child(2){width:38%}.frost-rankings thead th:nth-child(3){width:21%}.frost-rankings thead th:nth-child(4){width:14%}.frost-rankings thead th:nth-child(5){width:20%;text-align:right}
+.frost-rankings tbody tr:nth-child(even){background:#11223580}.frost-rankings tbody tr:hover{background:#1b3245}
+.frost-rankings .rank-position{color:var(--rank-muted);font:700 24px/1 'Lofi Header',Impact,sans-serif;font-variant-numeric:tabular-nums}
+.frost-rankings .rank-identity{display:flex;align-items:center;gap:12px;min-width:0}.frost-rankings .rank-identity>span:last-child{min-width:0}.frost-rankings .rank-identity b{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.frost-rankings td small,.frost-rankings .rank-identity small{font:10px/1.5 Arial,sans-serif;color:var(--rank-muted);margin-top:3px}
+.frost-rankings i{display:inline-block;margin-left:6px;padding:2px 4px;border:1px solid #50899e;color:var(--rank-cyan);font:700 8px/1 Arial,sans-serif;vertical-align:middle}
+.frost-rankings .rank-score{text-align:right;font-variant-numeric:tabular-nums}.frost-rankings .rank-score strong{font:700 23px/1.1 'Lofi Header',Impact,sans-serif;color:var(--rank-gold)}.frost-rankings .rank-score small{font-size:8px}
+.frost-rankings .is-me{background:#17394b!important;outline:0;box-shadow:inset 3px 0 var(--rank-cyan)}.frost-rankings .victory-place.is-me{background:transparent!important;box-shadow:none}
+.frost-rankings .rank-pagination{display:flex;justify-content:center;align-items:center;gap:24px;margin-top:18px;font:12px Arial,sans-serif;color:var(--rank-muted)}.frost-rankings .rank-pagination button{min-width:110px}
+.frost-rankings .rank-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:clamp(210px,40vh,420px);padding:30px 10px;text-align:center}.frost-rankings .rank-empty>svg{width:70px;height:70px;color:#708e9e;stroke-width:1;margin-bottom:20px}.frost-rankings .rank-empty>small{color:var(--rank-cyan);font:700 9px Arial,sans-serif;letter-spacing:.22em}.frost-rankings .rank-empty h3{font:700 clamp(25px,3vw,36px)/1.1 'Lofi Header',Impact,sans-serif;color:var(--rank-ice);margin:12px 0}.frost-rankings .rank-empty p{max-width:340px;font:13px/1.6 Arial,sans-serif;color:var(--rank-muted);margin:0 0 20px}.frost-rankings .rank-loading{padding:70px 10px;text-align:center;color:var(--rank-muted);font-size:14px}
+.rank-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media(max-width:850px){.frost-rankings .frost-card{width:100%}.frost-rankings .rank-navigation{padding:8px 14px;gap:2px}.frost-rankings .rank-navigation button{flex-direction:column;gap:5px;font-size:14px;padding:8px 4px}.frost-rankings .rank-content{padding:14px 18px 20px}.frost-rankings .frost-card>header{padding:16px 20px}.frost-rankings .rank-navigation{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:550px){.frost-rankings .frost-card{clip-path:none}.frost-rankings .frost-card>header{padding:16px 12px 12px;padding-top:max(16px,env(safe-area-inset-top))}.frost-rankings .rank-brand{font-size:8px}.frost-rankings .rank-navigation{padding:7px 8px;grid-template-columns:repeat(3,minmax(0,1fr))}.frost-rankings .rank-navigation button{flex-direction:row;font-size:14px;min-height:46px}.frost-rankings .rank-navigation .frost-icon{width:19px;height:19px}.frost-rankings .rank-content{padding:12px 10px max(18px,env(safe-area-inset-bottom))}.frost-rankings .rank-caption{font-size:11px;letter-spacing:.04em}.frost-rankings .rank-caption small{font-size:8px;letter-spacing:0}.frost-rankings .victory-podium{gap:5px;margin:15px auto 20px}.frost-rankings .victory-name{gap:4px;min-height:86px;padding-inline:0}.frost-rankings .victory-name .rank-emblem{width:23px;height:26px;font-size:15px}.frost-rankings .victory-name strong{font-size:18px;flex-basis:100%}.frost-rankings .victory-name>small{font-size:9px}.frost-rankings .victory-position{font-size:18px;left:8px;top:6px}.frost-rankings .victory-plinth{min-height:85px;padding:25px 4px 10px}.frost-rankings .place-1 .victory-plinth{min-height:125px}.frost-rankings .place-2 .victory-plinth{min-height:105px}.frost-rankings .victory-score small{font-size:8px}.frost-rankings .personal-ranking{padding:8px}.frost-rankings .rank-xp{display:none}.frost-rankings thead th:nth-child(1){width:10%}.frost-rankings thead th:nth-child(2){width:44%}.frost-rankings thead th:nth-child(3){width:21%}.frost-rankings thead th:nth-child(5){width:25%}.frost-rankings th,.frost-rankings td{padding:11px 5px}.frost-rankings .rank-identity{gap:5px}.frost-rankings .rank-identity .rank-emblem{width:22px;height:27px;font-size:16px}.frost-rankings .rank-identity b{font-size:12px}.frost-rankings .rank-identity small{font-size:9px;word-break:break-all}.frost-rankings .rank-level{font-size:11px}.frost-rankings .rank-level small{font-size:9px}.frost-rankings .rank-score strong{font-size:20px}.frost-rankings thead th{font-size:8px}}
+@media(max-height:500px) and (min-width:551px){.frost-rankings{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}.frost-rankings .frost-card>header{padding:8px 18px}.frost-rankings .frost-card h2{font-size:27px}.frost-rankings .rank-navigation{padding:4px 14px}.frost-rankings .rank-navigation button{flex-direction:row;min-height:44px;font-size:14px}.frost-rankings .rank-navigation .frost-icon{width:21px;height:21px}.frost-rankings .rank-content{padding:10px 18px 16px}.frost-rankings .victory-trophy{width:100px}.frost-rankings .place-1 .victory-trophy{width:130px}.frost-rankings .victory-podium{max-width:660px}.frost-rankings .victory-plinth{min-height:65px}.frost-rankings .place-1 .victory-plinth{min-height:105px}.frost-rankings .place-2 .victory-plinth{min-height:85px}}
+/* Full-viewport game screen. Only the content well scrolls; the frame,
+   navigation and close control stay inside the game viewport in either orientation. */
+.frost-rankings{--rank-gutter:clamp(10px,2.2vw,32px);--rank-trophy:clamp(48px,16vh,156px);--rank-base:clamp(64px,10vh,102px);position:fixed;inset:0;display:block;padding:0;overflow:hidden;background:var(--rank-deep)}
+.frost-rankings .frost-card{position:absolute;inset:0;display:flex;flex-direction:column;width:100%;max-width:none;height:100%;max-height:none;margin:0;box-sizing:border-box;border-radius:0;clip-path:none;box-shadow:inset 0 0 0 4px #050f1c;container-type:size}
+.frost-rankings .frost-card>header{grid-template-columns:minmax(0,1fr) auto;padding:clamp(10px,2vh,22px) var(--rank-gutter);padding-top:max(10px,env(safe-area-inset-top));padding-left:max(var(--rank-gutter),env(safe-area-inset-left));padding-right:max(var(--rank-gutter),env(safe-area-inset-right));gap:3px 12px;min-width:0}
+.frost-rankings .frost-card h2{min-width:0;font-size:clamp(23px,3.3vw,42px);overflow-wrap:anywhere}
+.frost-rankings header [data-close]{width:46px;height:46px;min-height:46px;flex:none}
+.frost-rankings .rank-navigation{min-width:0;grid-template-columns:repeat(6,minmax(0,1fr));padding:6px var(--rank-gutter);padding-left:max(var(--rank-gutter),env(safe-area-inset-left));padding-right:max(var(--rank-gutter),env(safe-area-inset-right));gap:4px}
+.frost-rankings .rank-navigation button{min-width:0;min-height:46px;padding:8px 5px;font-size:clamp(13px,1.65vw,18px);overflow-wrap:anywhere}
+.frost-rankings .rank-navigation button span{min-width:0}
+.frost-rankings .rank-content{box-sizing:border-box;overflow-x:hidden;overflow-y:auto;padding:12px var(--rank-gutter) max(16px,env(safe-area-inset-bottom));padding-left:max(var(--rank-gutter),env(safe-area-inset-left));padding-right:max(var(--rank-gutter),env(safe-area-inset-right));touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.frost-rankings .rank-content:focus-visible{outline:2px solid var(--rank-cyan);outline-offset:-3px}
+.frost-rankings .rank-caption{flex-wrap:wrap;row-gap:3px;padding-bottom:7px;min-width:0}
+.frost-rankings .frost-card .rank-disclosure{margin:6px 0 8px;line-height:1.4}
+.frost-rankings .victory-podium{width:100%;max-width:1020px;gap:clamp(5px,1.3vw,18px);margin:8px auto 18px}
+.frost-rankings .victory-trophy{width:min(90%,var(--rank-trophy));max-width:100%;height:auto;margin:0 auto;filter:drop-shadow(0 4px 3px #0005)}
+.frost-rankings .place-1 .victory-trophy{width:min(96%,calc(var(--rank-trophy)*1.18))}
+.frost-rankings .victory-name{box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-content:center;align-items:center;gap:4px 6px;min-height:64px;padding:5px 5px 9px}
+.frost-rankings .victory-name>.rank-emblem{width:25px;height:29px;font-size:18px}
+.frost-rankings .victory-name>strong{font-size:clamp(16px,2vw,27px);line-height:1.1;overflow-wrap:anywhere;word-break:normal}
+.frost-rankings .victory-name>small{grid-column:1/-1;min-width:0;margin:0;font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+.frost-rankings .victory-name>i{margin:0;padding:2px 3px;font-size:8px}
+.frost-rankings .victory-plinth{box-sizing:border-box;min-width:0;min-height:var(--rank-base);padding:23px 6px 9px;gap:2px}
+.frost-rankings .place-1 .victory-plinth{min-height:calc(var(--rank-base)*1.25)}
+.frost-rankings .place-2 .victory-plinth{min-height:calc(var(--rank-base)*1.12)}
+.frost-rankings .victory-position{left:8px;top:5px;font-size:20px}
+.frost-rankings .victory-score{max-width:100%;min-width:0}
+.frost-rankings .victory-score strong{font-size:clamp(19px,3vw,36px);line-height:1;overflow-wrap:anywhere}
+.frost-rankings .victory-score small,.frost-rankings .victory-plinth>small{font-size:9px;line-height:1.25;margin-top:3px;overflow-wrap:anywhere}
+.frost-rankings .rank-table-wrap,.frost-rankings .rank-roster,.frost-rankings .personal-ranking{box-sizing:border-box;min-width:0;max-width:100%}
+.frost-rankings .personal-ranking{margin-bottom:16px}
+.frost-rankings table{min-width:0;max-width:100%;table-layout:fixed}
+.frost-rankings th,.frost-rankings td{box-sizing:border-box;overflow-wrap:anywhere}
+.frost-rankings .rank-identity small{word-break:break-all}
+.frost-rankings .rank-pagination{flex-wrap:wrap;gap:8px 20px;padding-bottom:4px}
+.frost-rankings .rank-empty{box-sizing:border-box;min-height:clamp(150px,35vh,380px);padding:20px 10px}
+@supports(height:1dvh){.frost-rankings{--rank-trophy:clamp(48px,16dvh,156px);--rank-base:clamp(64px,10dvh,102px)}}
+@media(max-width:900px){
+ .frost-rankings .rank-navigation button{flex-direction:column;gap:4px}
+ .frost-rankings .rank-navigation .frost-icon{width:21px;height:21px}
+}
+@media(max-width:550px){
+ .frost-rankings{--rank-gutter:10px}
+ .frost-rankings .rank-brand{font-size:8px;letter-spacing:.12em}
+ .frost-rankings .frost-card h2{font-size:25px}
+ .frost-rankings .rank-navigation{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding-block:4px}
+ .frost-rankings .rank-navigation button{flex-direction:row;gap:5px;font-size:14px;min-height:44px;padding:5px 3px}
+ .frost-rankings .rank-navigation .frost-icon{width:18px;height:18px}
+ .frost-rankings .rank-caption{font-size:11px}
+ .frost-rankings .rank-caption small{font-size:8px}
+ .frost-rankings .frost-card .rank-disclosure{font-size:10px}
+ .frost-rankings .victory-name{grid-template-columns:minmax(0,1fr) auto;gap:3px;min-height:70px;padding:5px 2px 7px}
+ .frost-rankings .victory-name>.rank-emblem{grid-column:1;grid-row:1;justify-self:center;width:20px;height:23px;font-size:14px}
+ .frost-rankings .victory-name>i{grid-column:2;grid-row:1}
+ .frost-rankings .victory-name>strong{grid-column:1/-1;font-size:clamp(16px,4.5vw,21px);line-height:1.05}
+ .frost-rankings .victory-name>small{font-size:9px;line-height:1.25}
+ .frost-rankings .victory-position{font-size:16px;left:6px;top:5px}
+ .frost-rankings .victory-score strong{font-size:clamp(17px,5vw,25px)}
+ .frost-rankings .victory-score small,.frost-rankings .victory-plinth>small{font-size:8px;letter-spacing:0}
+ .frost-rankings .rank-identity b{font-size:12px}
+ .frost-rankings .rank-score strong{font-size:clamp(16px,4.7vw,22px)}
+ .frost-rankings .rank-level small{font-size:9px}
+ .frost-rankings .rank-pagination button{min-width:96px;min-height:44px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .frost-rankings{--rank-trophy:clamp(38px,16vh,76px);--rank-base:50px}
+ .frost-rankings .frost-card>header{padding-block:4px;padding-top:max(4px,env(safe-area-inset-top));gap:1px 10px}
+ .frost-rankings .rank-brand{font-size:8px}
+ .frost-rankings .frost-card h2{font-size:24px}
+ .frost-rankings header [data-close]{width:44px;height:44px;min-height:44px}
+ .frost-rankings .rank-navigation{grid-template-columns:repeat(6,minmax(0,1fr));padding-block:2px;gap:2px}
+ .frost-rankings .rank-navigation button{min-height:44px;flex-direction:row;font-size:13px;gap:5px;padding:4px 3px}
+ .frost-rankings .rank-navigation .frost-icon{width:18px;height:18px}
+ .frost-rankings .rank-content{padding-top:6px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ .frost-rankings .rank-caption{font-size:10px;padding-bottom:4px}
+ .frost-rankings .rank-caption small{font-size:8px}
+ .frost-rankings .frost-card .rank-disclosure{font-size:10px;margin:4px 0}
+ .frost-rankings .victory-podium{max-width:850px;margin:4px auto 10px;gap:8px}
+ .frost-rankings .victory-name{display:grid;grid-template-columns:auto minmax(0,1fr) auto;min-height:44px;padding:3px 2px 5px;gap:2px 5px}
+ .frost-rankings .victory-name>.rank-emblem{grid-column:1;grid-row:1;width:20px;height:23px;font-size:14px}
+ .frost-rankings .victory-name>strong{grid-column:2;grid-row:1;font-size:18px}
+ .frost-rankings .victory-name>i{grid-column:3;grid-row:1}
+ .frost-rankings .victory-name>small{grid-column:1/-1;grid-row:2;font-size:9px}
+ .frost-rankings .victory-plinth{display:grid;grid-template-columns:22px minmax(0,1fr);align-content:center;align-items:center;padding:6px;gap:1px 4px}
+ .frost-rankings .victory-position{position:static;grid-column:1;grid-row:1/3;font-size:18px}
+ .frost-rankings .victory-score,.frost-rankings .victory-plinth>small{grid-column:2}
+ .frost-rankings .victory-score strong{font-size:clamp(17px,3vw,27px)}
+ .frost-rankings .victory-score small,.frost-rankings .victory-plinth>small{font-size:8px;margin:2px 0 0}
+}
+@media(orientation:landscape) and (max-width:600px) and (max-height:500px){
+ .frost-rankings .rank-navigation button{flex-direction:column;font-size:12px;gap:2px}
+ .frost-rankings .rank-navigation .frost-icon{width:16px;height:16px}
+ .frost-rankings .victory-name>strong{font-size:16px}
+ .frost-rankings .victory-name>.rank-emblem{display:none}
+ .frost-rankings .victory-name{grid-template-columns:minmax(0,1fr) auto}
+ .frost-rankings .victory-name>strong{grid-column:1}
+ .frost-rankings .victory-name>i{grid-column:2}
+}
+@media(prefers-reduced-motion:reduce){.frost-rankings .frost-card button{transition:none}}

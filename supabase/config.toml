@@ -1,0 +1,3 @@
+[functions.frost-auth]
+# Login has no user JWT; the function verifies user JWTs itself for stage/commit.
+verify_jwt = false

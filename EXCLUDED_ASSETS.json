@@ -1,0 +1,807 @@
+{
+  "version": 1,
+  "purpose": "Exact assets omitted from the public source release because redistribution permission is unresolved. Hashes describe original local files; they are not download links or license grants.",
+  "independentlyPlayable": false,
+  "fullGameURL": "https://lofiverse.fun",
+  "setup": "Obtain lawful copies with applicable generation-time licenses or written permission, then place them at the exact paths below. Matching existing interfaces, rigging, animation clip names, LODs and texture references is required. Do not scrape the live game to recover assets. See README.md and CREDITS.md.",
+  "assets": [
+    {
+      "path": "public/assets/armory/crusher.png",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 25865,
+      "sha256": "ef8d677b5e89263a0e7355ff90c5016608b68c93d6109883476d0090248d636f"
+    },
+    {
+      "path": "public/assets/armory/defender.png",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 23303,
+      "sha256": "fb2180444d1aab8d3045b6574e00a7b19f89eec8c2211dd95a317a068328d2dc"
+    },
+    {
+      "path": "public/assets/armory/frost-cryo.webp",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 10332,
+      "sha256": "069c9a8ad84f5ac38d87000e0615bd8bdfe840c1e5f900f74b6bac093cbe4537"
+    },
+    {
+      "path": "public/assets/armory/frost-havoc.webp",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 9220,
+      "sha256": "ccf2eeeb7d3ebdde5b5525bb062eda7cfaeb08ef9fae9f27fe711dd38d00127c"
+    },
+    {
+      "path": "public/assets/armory/frost-rage.webp",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 8826,
+      "sha256": "5bac6258a896cd7852b22de581ee04e13becb3e5e7b68baff7c746376cfe4e72"
+    },
+    {
+      "path": "public/assets/armory/frost-reaper.webp",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 11224,
+      "sha256": "f54e74bb8cce493a262d4320411ad86914ad3e12a0db2de537aef135f5ba749b"
+    },
+    {
+      "path": "public/assets/armory/frost-viper.webp",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 12154,
+      "sha256": "a9223624060fa5e22d1f0b2e65f4bb1c77fb2f4bc62c6cc2ac3e37799a85f2a8"
+    },
+    {
+      "path": "public/assets/armory/frost.png",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 19009,
+      "sha256": "9ddf950e2dd271452ea79e78aa17e3b978b04e7ca9ac420edda9da1f140c6d37"
+    },
+    {
+      "path": "public/assets/armory/raider.png",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 23035,
+      "sha256": "e94f0cb24140b7ebd1dd94c1845a6041bc2c4e75dbdf13a09561fc163f03e2fb"
+    },
+    {
+      "path": "public/assets/armory/titan.png",
+      "category": "tripo-model-thumbnail-derivative",
+      "bytes": 26892,
+      "sha256": "cae0519557b6af185a78d41ec5a1806d531a10237e0bc264bde5e2d0ce4d910b"
+    },
+    {
+      "path": "public/assets/audio/lofiverse-survivors-anthem.mp3",
+      "category": "suno-elevenlabs-anthem",
+      "bytes": 1496201,
+      "sha256": "9e468105f0bd8b6d33bf811d51a3655748bc549397e07b026f7f54ebd7bd4528"
+    },
+    {
+      "path": "public/assets/audio/survival/feedback-reload.mp3",
+      "category": "elevenlabs-reload-recording",
+      "bytes": 30311,
+      "sha256": "8fdf158540e6c088b9d9cc2fc225ab583ccd9aab9cae97e87d3ea8360a01ece2"
+    },
+    {
+      "path": "public/assets/survival/ammo_box.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1004104,
+      "sha256": "b0af56ae0d3ad3bd84c280ae0ac38481202ac6abafc45b159b768c3acbed23e3"
+    },
+    {
+      "path": "public/assets/survival/ballboard.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 12668776,
+      "sha256": "65168d73e2334d6ce6f9bb5869ee53ed6d87969afc13027b73f371ce54d67ed0"
+    },
+    {
+      "path": "public/assets/survival/coin_box.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1046324,
+      "sha256": "7da654ad83ec970cc2850e98b8c2d808c34495091bc1dbd093187c30928d503e"
+    },
+    {
+      "path": "public/assets/survival/crusher-vehicle-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 400652,
+      "sha256": "d3c5143466b1619938199906f85125c806f7c6d270e6a7c974f1dc4cf6c0bad7"
+    },
+    {
+      "path": "public/assets/survival/crusher-vehicle-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 990508,
+      "sha256": "b0da9b9ff07bd1568eb61bbb9c97e87a20f8afcbb0b5d9d40f4a38bbd572d16d"
+    },
+    {
+      "path": "public/assets/survival/defender-vehicle.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 6822320,
+      "sha256": "c54d018f6c3ac81d18648d82e94602440c33db0ec27274df71c840f84b44e4e5"
+    },
+    {
+      "path": "public/assets/survival/enemies/armored.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 4409112,
+      "sha256": "8468f135006243a70be6caeaf2f4d91bdf99231149c2c3d4189a0ba71bbbd804"
+    },
+    {
+      "path": "public/assets/survival/enemies/bear.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 4412128,
+      "sha256": "8894c685df87bd35833ea81f1d051eeb3604139305ce3ade5c59481bfc1f97cf"
+    },
+    {
+      "path": "public/assets/survival/enemies/king.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 4515176,
+      "sha256": "badaae6032276b3dcbe98e393c201c24fa74e6ef722bf34d619c87c3d190d8a7"
+    },
+    {
+      "path": "public/assets/survival/enemies/runner.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 3770420,
+      "sha256": "0017e50e8fb303756fff087d665631a58b99eaf46c21c8ab8d6a40d25b194022"
+    },
+    {
+      "path": "public/assets/survival/enemies/toxic.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 4112552,
+      "sha256": "9080b619582d4eec4799586259565598af5f1c913ff2f5e3e4e189b792d92c1e"
+    },
+    {
+      "path": "public/assets/survival/enemies/wolf.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 3633376,
+      "sha256": "aa8b2910d12d6b0cf82f4ac9be66061079429afb952de826696314197fdfd33a"
+    },
+    {
+      "path": "public/assets/survival/equipment-bullet.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 4275744,
+      "sha256": "743bb76b625d5156bd4ec5fe8ea0ee79308a72d208a38a0d9e65c0bcfc08002a"
+    },
+    {
+      "path": "public/assets/survival/frost-cryo.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 12638588,
+      "sha256": "866f1b054cc1401b1e6c071f1cab7ab722d742d20ebce0a4a873ce6b9a913d1c"
+    },
+    {
+      "path": "public/assets/survival/frost-havoc.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 13778540,
+      "sha256": "fbaced9138e3b93f54786bb587ea08f1ebdd9006bb9a845a83ba87ba392c891c"
+    },
+    {
+      "path": "public/assets/survival/frost-rage.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 12766280,
+      "sha256": "16d3b3608a08b225112f9f9dd6f6dc866926eda58be695d49f70768af0d0e6cb"
+    },
+    {
+      "path": "public/assets/survival/frost-reaper.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 12275648,
+      "sha256": "10c62c43af40a1e38d96d5af11bf38ba1082948e7d05eb79c14df9c11ac3382a"
+    },
+    {
+      "path": "public/assets/survival/frost-vehicle-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 327448,
+      "sha256": "f0a416eca0845f421da213f86ccd9c0c6ecb55f0cb373c3afe481eb6946a42ff"
+    },
+    {
+      "path": "public/assets/survival/frost-vehicle-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 870804,
+      "sha256": "04f7963ff58cd5f0e056d100520f111cecffdcac3d0a6e5934a4d3531a275c9e"
+    },
+    {
+      "path": "public/assets/survival/frost-viper.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 11054792,
+      "sha256": "de7833afd399dee87661b64ccda26838e0081bd756612b9409c911056ca37c51"
+    },
+    {
+      "path": "public/assets/survival/frostlaunch-hoverboard.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 12508476,
+      "sha256": "964ef3a91566acef28806a37d2e9a8444462d87f71b7c96dd3d671b8efc84810"
+    },
+    {
+      "path": "public/assets/survival/frostlaunch-launcher.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 12803812,
+      "sha256": "758ba99294c69048b73fe3b9e84d9621a7f61d2182b97e9da109dafffa2491f7"
+    },
+    {
+      "path": "public/assets/survival/health_box.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1014300,
+      "sha256": "bcdb361aaef50d46afe569d3e8d42b4d66adb57db5ad65f308b98a78eb07193c"
+    },
+    {
+      "path": "public/assets/survival/hoops-ball.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 946712,
+      "sha256": "0bfc8a50c71a089f1c71963e5d7393a24e43cf83131dd0eb8852a08437c0b464"
+    },
+    {
+      "path": "public/assets/survival/hoops-hoop.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1210760,
+      "sha256": "fb02e2490316453bb413676e1be1511e4117d15cb6ba93963bea743e7d0e7912"
+    },
+    {
+      "path": "public/assets/survival/lofi-mid-animated.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1275964,
+      "sha256": "1eaaf3df931edb6196bea6b0fc627017e5ef18b008bca5c31cc34925c6c81932"
+    },
+    {
+      "path": "public/assets/survival/raider-vehicle-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 447340,
+      "sha256": "9a136dd98159b0d1095fd65262d37a0eb3920c36b7d0ef3768831cd84d08519e"
+    },
+    {
+      "path": "public/assets/survival/raider-vehicle-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1124640,
+      "sha256": "839b98278186016bc57eb4513b722ce6d13176e9efb7753d15dd437999c75aa3"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/ammo_box-0.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 613499,
+      "sha256": "fb90817af37cc5dff7a252dbf6f91bcf8b66bcbd554ec6aa14ab085f4b1008fe"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/ammo_box-1.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 552008,
+      "sha256": "6188b6298a4714160df0bbc3153cee5bd35c86e3bc60543583b757c90c5081ad"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/ammo_box-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 149446,
+      "sha256": "34477330c1b80a1bf090f1f9fab308644054f1b84786544fc9157e192ed4949d"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/ballboard-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1599800,
+      "sha256": "37f26cfac717068aeb0a8052dde5b537b0d976c100c9b0afffb23bc08a42de14"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/ballboard-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 599854,
+      "sha256": "f2be2d712cca59f0de63adad4c16ee81c16658edb1d7238663230c084cafbf18"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/ballboard-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 3551037,
+      "sha256": "3613a7938bd51d47458cea8ac269f142097c8f499f17a5b77589b0bcd4258f8b"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/coin_box-0.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 739492,
+      "sha256": "403f7328d9d3c0ffe9ffc2ccb7bc74ba54d589b36c970ee43cb78a2964618650"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/coin_box-1.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 571549,
+      "sha256": "83fcca777359e6293233abf15bdbb68b3815e9e7bd521b026d5976fadef06a03"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/coin_box-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 170922,
+      "sha256": "833a70d4d3bc916332cd31f46ed399c9a0f2b90b626aae7b2d91b9111ac34f1e"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/defender-vehicle-0.webp",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1142716,
+      "sha256": "37d711b628e990497df2b082b21ae2d0b0514572435ee4a33cd1ee8708ad6950"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-cryo-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1130166,
+      "sha256": "83020bdb6c401bc94ef726d60a76e2cc50e064136af4cac16b14fff1a02c2c53"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-cryo-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 770435,
+      "sha256": "8887c814ce7fffc92ae152903692b75f63586bd38fabb2959d2bf17131394ea6"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-cryo-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 2708938,
+      "sha256": "e1f38df9377fe00439fd469b94ced9aad91e88905c28bc38fa690140c893acc0"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-havoc-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1451996,
+      "sha256": "3ef007b86f696e9861aefb9865bf93a0a7a1a4d2e7c79129b873e7a12cea9348"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-havoc-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 796943,
+      "sha256": "6636b2f4a50754d1a710d1c0dc7e578c804cf00bbabff74f2dbf222a377d1d53"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-havoc-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 3819521,
+      "sha256": "e72ff5090bda594f620c07efb4dd1a32808f3d2a1de7dc3902c45dd1c8b536cd"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-rage-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1080098,
+      "sha256": "8577fc5e94b4d41125005bb68af7f8f6578548e8caae4918d25f1421a8078b73"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-rage-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 761258,
+      "sha256": "9eb67923ba8a518aafbb262d8ecdc0f1da61f4fa8c8a1215a27f1ef3a52ddf73"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-rage-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 3095806,
+      "sha256": "b9c79fc68a52bd805565114b74e791f6163a9ab58dc3466095023e19885e8aca"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-reaper-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 986339,
+      "sha256": "15e68928d18415f72e9c7b428ccee429527870c2ef6b1f9abde742d96e3281c9"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-reaper-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 784144,
+      "sha256": "38de1d7f78b29af2af4c40d5caf3300f63054e49cd32a644f37d8ced10493341"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-reaper-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 2627695,
+      "sha256": "715a08b57beb8f053f84c34d72cc7c7424df4e263df2feb0cb0add621cd32805"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-viper-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1017937,
+      "sha256": "b23908af08b056f3f125da0727a00aca2d0b84bc9ec843d448a82effbfdcee10"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-viper-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 442917,
+      "sha256": "34dacab0e73dc2efba42ec40385301c8ea3206bd8ae600f74854bb2e5775f1a5"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frost-viper-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 2576232,
+      "sha256": "0ee11d1796f7c3eebb3a07b2b614275028dd5255e54e45ff8fe3d460821c64dd"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frostlaunch-hoverboard-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1088629,
+      "sha256": "08a5cfdce4951f8cb4ba366be75e739fa5f92f4a40e88054fb32fec685b1831e"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frostlaunch-hoverboard-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 780097,
+      "sha256": "f6f282df19319a6a233cfe6a01051654e2f8137aa49557b7914e3cd1a0f5de06"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frostlaunch-hoverboard-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 3680714,
+      "sha256": "6b1d7f087be0c27eda0bb4819a02beb864deb8d750f24e704c3dc931d87c80b9"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frostlaunch-launcher-0.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1236190,
+      "sha256": "7359ab9d83231e69e5601853c345dc0748effe49bde264932b1bddabfe0361f2"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frostlaunch-launcher-1.jpg",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 1033988,
+      "sha256": "685c4df215a4f00e1e751e6937a72eccf04c085c8ddbbf90609fe1681aa6200c"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/frostlaunch-launcher-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 3557714,
+      "sha256": "dd383adb0b6131e25d37e01ce6d024cd1b899e0566f489b88ce6f9d4893f3f02"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/health_box-0.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 711847,
+      "sha256": "60a8025967fae31eb38199828613864d56e3df57db568324875d8f8b37cad675"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/health_box-1.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 565252,
+      "sha256": "53f6203d172b8f957201f008a324e91cce3f0090eb143981cb33355f429b65c9"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/health_box-2.png",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 150311,
+      "sha256": "a399b30b40f143029eba972b1ca584e2003ea69fdf6db2f284daae1d62c9a110"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/world-gas-far-0.webp",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 828574,
+      "sha256": "29f4abe90bdef8a6e44aa0175289616a0b3a247cba323e69a707116c653d2bcd"
+    },
+    {
+      "path": "public/assets/survival/texture-fallback/world-gas-mid-0.webp",
+      "category": "tripo-model-texture-derivative",
+      "bytes": 2396762,
+      "sha256": "da564dac774582193b46f6dbb203a4066a75903124f325633292fa37e7ad15ba"
+    },
+    {
+      "path": "public/assets/survival/titan-projectile.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 320280,
+      "sha256": "6a334eec5fbe40a8df29694802cc2ccfbcabbf57634964dffbf9eaae8fe9fe37"
+    },
+    {
+      "path": "public/assets/survival/titan-vehicle-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 485512,
+      "sha256": "26da162829a030b0cc5327ae0261987cb38c8f3a5a4e0175b9130cec390b9a4c"
+    },
+    {
+      "path": "public/assets/survival/titan-vehicle-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1382676,
+      "sha256": "9da99f425df6f6209d15c70e37720b36f84478f810238a9431b7432a4041b2b3"
+    },
+    {
+      "path": "public/assets/survival/world-barrel-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 178408,
+      "sha256": "d573ae74dd9659b706809502dfbaf03cd83c974ff24d457cb43e98ee85697f17"
+    },
+    {
+      "path": "public/assets/survival/world-barrel-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 310200,
+      "sha256": "f88662ffd009fda0047c0626d41a794c3c7e9b71a28ad5e1d71c766dd73b14e6"
+    },
+    {
+      "path": "public/assets/survival/world-barricade-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 324268,
+      "sha256": "147fd45f3c163e4c9dabc204c0bc4d5a3360d9c0c744b786d33aacf8f39791bf"
+    },
+    {
+      "path": "public/assets/survival/world-barricade-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 860556,
+      "sha256": "23040834fc1305e7e0ac5638c9a2bbd9e7958933fd6797cbe7c8d9544e62faa6"
+    },
+    {
+      "path": "public/assets/survival/world-boulder-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 168108,
+      "sha256": "cfa91e1862f14ba7f0348497655967a24c9eaa6921bcf6c2a1b68e5b918c0578"
+    },
+    {
+      "path": "public/assets/survival/world-boulder-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 465612,
+      "sha256": "2ddbdcaf9ae0fc5a9c19c67adbb371c47cf41113818148032466e5d80c8ff7a5"
+    },
+    {
+      "path": "public/assets/survival/world-bridge-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 206840,
+      "sha256": "b3a06a93d0fa1792098bd6fff9ce0b7c2a25afdd7d33271e53003166a7a44ccf"
+    },
+    {
+      "path": "public/assets/survival/world-bridge-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 571252,
+      "sha256": "cc58db4ef94c7896e078676ba4c9277f15010fd4c86f3cade05fec69ca7c179a"
+    },
+    {
+      "path": "public/assets/survival/world-cabin-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 240180,
+      "sha256": "79e5617c8148e92b106958c3cdded87886967dab40f8ee35fdf3d48907b2bd6e"
+    },
+    {
+      "path": "public/assets/survival/world-cabin-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 539484,
+      "sha256": "2752a5df2200435705477ba621fc7c827d6e7070a04683eb60883428b8647f64"
+    },
+    {
+      "path": "public/assets/survival/world-cliff-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 245288,
+      "sha256": "c6f869e8817a0f07e56b0cc1e3d88a9a10edea26785b24cda8441716ec609eac"
+    },
+    {
+      "path": "public/assets/survival/world-cliff-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 688020,
+      "sha256": "a192aab82916d55f37b79cdf67a021653785a3cbc5167c7090c20ba4ea44e060"
+    },
+    {
+      "path": "public/assets/survival/world-crashedAirplane-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 35460,
+      "sha256": "20717b8f103dcfcc5c1a0a13314ed92aab5aafa0c0b84759943083005a84ee0b"
+    },
+    {
+      "path": "public/assets/survival/world-crashedAirplane-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 978952,
+      "sha256": "818f63196c02b6646366b302e23e6d96b7ef0d0ccbf162b53a8cf507f122725b"
+    },
+    {
+      "path": "public/assets/survival/world-crystal-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 350504,
+      "sha256": "84f702b981864c06e60f592de548770c503e07c015aa267e70a23e34e06fc5c8"
+    },
+    {
+      "path": "public/assets/survival/world-crystal-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 1038232,
+      "sha256": "2b3b53537bfd491a60c5d205360ae80e458d25ae1997da945cd6ca1d7c262d4e"
+    },
+    {
+      "path": "public/assets/survival/world-deadTree-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 74396,
+      "sha256": "c6768cd21d4c4ec2e87f9b4123a767b2b6e7119502450ee67da80da7e4a0bbd8"
+    },
+    {
+      "path": "public/assets/survival/world-deadTree-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 214516,
+      "sha256": "94b196d59c80eec9f92c9d4006b8f2094b49c5250813b9e08bfe894ea7a0e9ca"
+    },
+    {
+      "path": "public/assets/survival/world-fallen-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 179808,
+      "sha256": "deed0c80f4851a6ead23f1fcac929cba5d873d5e43c17139a90a00d9a4f24971"
+    },
+    {
+      "path": "public/assets/survival/world-fallen-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 537656,
+      "sha256": "d76a5fa2d4ebdb4f64620ab7e30db16a35b72516ce4d2b5747e4b029cb6d0bb8"
+    },
+    {
+      "path": "public/assets/survival/world-fence-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 134032,
+      "sha256": "091e9f98c3af108c81e035a91bb4a809a764730477919617d67cfeaeb36d244f"
+    },
+    {
+      "path": "public/assets/survival/world-fence-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 402124,
+      "sha256": "4b55f0de6a29f8598434f0a6d785cbf001e1398d810ce00cd78799bc6dabd455"
+    },
+    {
+      "path": "public/assets/survival/world-flag-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 84208,
+      "sha256": "dbf874f486a9b7c3309bac4c420b2d306a062b9a6daf6edd36ecbf38ce8eb57f"
+    },
+    {
+      "path": "public/assets/survival/world-flag-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 127064,
+      "sha256": "5e23b6b7964ae52730b9ac9789336f51c78d20a50eb83bfc9a0fe3ab2cd2442c"
+    },
+    {
+      "path": "public/assets/survival/world-gas-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 5878644,
+      "sha256": "b499cdb45f8c57a4148eec533489f4d8d276c253417f1f3db6f2407954a8740d"
+    },
+    {
+      "path": "public/assets/survival/world-gas-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 21279508,
+      "sha256": "5bfd375e674795f2f9d03c8f28a5aa2dceee100ca5f7d10188d1ce84ff3d1de5"
+    },
+    {
+      "path": "public/assets/survival/world-house-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 205892,
+      "sha256": "80ee6b3eed2a89c4747f5b40002fa6cf13de280abf56ee215096cf1ef82b570f"
+    },
+    {
+      "path": "public/assets/survival/world-house-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 543644,
+      "sha256": "2a46759bb6ce9e25b3ae31db786ee79e50d787d043e8ef843b227026783fdb8c"
+    },
+    {
+      "path": "public/assets/survival/world-houseBlue-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 195764,
+      "sha256": "d9b175652dedc1f91984ed9bedcba0e73e658db1596f9e7bbdfb8937e67732bc"
+    },
+    {
+      "path": "public/assets/survival/world-houseBlue-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 500168,
+      "sha256": "0b50905885cb358ab6ff560370d82b0ff94f7e6ab4e6a54efae4227b61eae0c6"
+    },
+    {
+      "path": "public/assets/survival/world-houseRed-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 191644,
+      "sha256": "23293e3b76fe4cce9c4f88236734f51bfd2cd8a2b8174c2f4983ad80c6f57a7b"
+    },
+    {
+      "path": "public/assets/survival/world-houseRed-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 510696,
+      "sha256": "cb4c72d8545c8d900a17787ef9dc06192edc99d5d9663593c7b578b60ed5598f"
+    },
+    {
+      "path": "public/assets/survival/world-militaryBunker-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 169844,
+      "sha256": "75e713e9c994d9578e718316a294b6be729d94ea190cb3f83cec5f43fc9b91f0"
+    },
+    {
+      "path": "public/assets/survival/world-militaryBunker-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 456724,
+      "sha256": "90d8298a74b656aebe650943cf626bca9cf5c9a864c53f90ac24bd2475e6fae7"
+    },
+    {
+      "path": "public/assets/survival/world-oak-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 83628,
+      "sha256": "b26f716bb08fe4c1b31ad056577b9a62f1d9cdfa9bf1809b6625dd9c6788b861"
+    },
+    {
+      "path": "public/assets/survival/world-oak-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 203404,
+      "sha256": "d4924c986137aa631355f531f36e7c96cb7ed8e65929ec5624dbc6f21f01d3b6"
+    },
+    {
+      "path": "public/assets/survival/world-radio-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 213608,
+      "sha256": "71c478d38f2583611a58686887925110acbeced27f9907e2c51b932e9d783504"
+    },
+    {
+      "path": "public/assets/survival/world-radio-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 565924,
+      "sha256": "4ffc6c5f09ec94c42d23f51690a7881b1646b16715ba08c29303127efa07a096"
+    },
+    {
+      "path": "public/assets/survival/world-rod-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 303668,
+      "sha256": "368103f12fc9abac8d0c5c5d2c0a321620f37c5a5803ebb435cfa113e753ac36"
+    },
+    {
+      "path": "public/assets/survival/world-rod-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 421828,
+      "sha256": "6ba79f0d9c313a7e07b8db67a326cd7bbdc71ee6d053a74cbaec5298b1c26a1e"
+    },
+    {
+      "path": "public/assets/survival/world-sign-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 130816,
+      "sha256": "0f99e99e2edd066f1c79ca50eddb5a8b7e734f5caf358e9ba95f9f0684c63be5"
+    },
+    {
+      "path": "public/assets/survival/world-sign-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 390912,
+      "sha256": "057e893a8c53a2b1634dfe52405608ce21be83112162c5fdc91358828c0d3d22"
+    },
+    {
+      "path": "public/assets/survival/world-streetlight-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 272800,
+      "sha256": "2e39ac023d43b5349207355bb897c4a9c9f1a64ed03599d56d88d15f831215f7"
+    },
+    {
+      "path": "public/assets/survival/world-streetlight-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 350584,
+      "sha256": "30e1b1f385fe0a865e949d906b927d9dd88834fbff78905b4185be075213d37c"
+    },
+    {
+      "path": "public/assets/survival/world-survivalBunker-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 153188,
+      "sha256": "8a77d2ec0ec8515aae7a223ac091ec64ecabc1977bcb0d803a092efc0a88ae08"
+    },
+    {
+      "path": "public/assets/survival/world-survivalBunker-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 425388,
+      "sha256": "f91671561fae710b7473200fca1b5fb9b974534700de304254c3b71de7b6685e"
+    },
+    {
+      "path": "public/assets/survival/world-tree-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 318728,
+      "sha256": "376ea2bb42c7ac6c76dad31d5615111cfbc49175620c508d9f92c9bbb1f31371"
+    },
+    {
+      "path": "public/assets/survival/world-tree-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 918684,
+      "sha256": "068ae7709d4befd774f79a97606201da4b8096a62e364e54965a2fa338b436e2"
+    },
+    {
+      "path": "public/assets/survival/world-truck-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 324800,
+      "sha256": "f9034fa59e90ca42bbf1d52cb15849890765517706725ff0df97ac12521e6b67"
+    },
+    {
+      "path": "public/assets/survival/world-truck-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 870556,
+      "sha256": "0f64fbfd87bd0e070a033922532b1580c12c433e3252ba865eacfb6884ef7ffd"
+    },
+    {
+      "path": "public/assets/survival/world-wall-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 132416,
+      "sha256": "32ee17fdcf2a16e2772f8a6db4a5b3bb2b96f1a9db7ac837db22031715938907"
+    },
+    {
+      "path": "public/assets/survival/world-wall-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 412368,
+      "sha256": "ce79b97b067177c9adaf6366936eb27a644ffc079ff452dc89b5ab95e1c01e05"
+    },
+    {
+      "path": "public/assets/survival/world-watchtower-far.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 178700,
+      "sha256": "dc7658bfccdd5f0b4a322b6383af808889c524ec438209cbded1ce223c69db70"
+    },
+    {
+      "path": "public/assets/survival/world-watchtower-mid.glb",
+      "category": "tripo-model-or-animation",
+      "bytes": 465796,
+      "sha256": "438821fcf1f9fac609441c13ba7d6b2f9397e8f6e40b14814d23c63fb85e0f96"
+    }
+  ]
+}

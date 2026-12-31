@@ -1,0 +1,137 @@
+/* Original Frost energy HUD. Quiet charcoal surfaces, no slot/name strip. */
+.frost-equipment {
+  --equipment-ice: #a4e5f6; --equipment-ink: rgba(16,25,32,.64); --equipment-text: #f5fcff;
+  --equipment-target: var(--right-action-target); --equipment-fire: var(--right-action-fire);
+  position: absolute; inset: 0; z-index: 10; pointer-events: none;
+  color: var(--equipment-text); font: 700 12px/1.35 Arial, sans-serif;
+}
+.frost-equipment[hidden], .frost-equipment [hidden] { display: none !important; }
+.frost-equipment button {
+  box-sizing: border-box; pointer-events: auto; touch-action: none; cursor: pointer;
+  border: 1px solid #a4e5f6a6; background: var(--equipment-ink); color: var(--equipment-text);
+  font: inherit; -webkit-tap-highlight-color: transparent; user-select: none;
+}
+.frost-equipment button:disabled { cursor: default; opacity: .4; }
+.frost-equipment button:active:not(:disabled), .equipment-action.is-held {
+  background: rgba(48,115,135,.68); border-color: #d2f7ff; transform: scale(.95);
+}
+.frost-equipment button:focus-visible { outline: 2px solid var(--equipment-ice); outline-offset: 3px; }
+.equipment-status {
+  position: absolute; right: max(18px, env(safe-area-inset-right));
+  top: var(--context-hud-top, calc(max(12px, env(safe-area-inset-top)) + 48px));
+  max-width: min(300px, calc(100% - var(--context-hud-left-clearance, 190px))); box-sizing: border-box;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 9px; padding: 7px 11px;
+  background: var(--equipment-ink); border: 1px solid #a4e5f657; border-radius: 10px;
+  pointer-events: auto; touch-action: none;
+}
+.equipment-item-image { display: grid; place-items: center; min-width: 0; }
+.equipment-item-image svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.equipment-status-image { width: clamp(58px, 9vw, 76px); height: clamp(24px, 4vw, 32px); }
+.equipment-energy { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.equipment-ammo { font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: .04em; padding-left: 9px; border-left: 1px solid #a4e5f63d; color: #ffd597; }
+.equipment-ammo:empty { display: none; }
+.equipment-feedback { flex-basis: 100%; color: #ffb45b; font: 800 12px/1.4 Arial, sans-serif; letter-spacing: .04em; overflow-wrap: anywhere; }
+.equipment-recharge.is-needed { border-color: #ffb45b; color: #ffb45b; }
+.equipment-feedback:empty { display: none; }
+.equipment-status.is-ammo-only .equipment-status-image,
+.equipment-status.is-ammo-only .equipment-energy,
+.equipment-status.is-ammo-only .equipment-recharging { display: none; }
+.equipment-status.is-ammo-only .equipment-ammo { padding-left: 0; border-left: 0; }
+.equipment-recharging svg { width: 18px; height: 18px; display: block; }
+.equipment-actions {
+  position: absolute; right: max(20px, env(safe-area-inset-right));
+  bottom: var(--right-action-bottom);
+  display: grid; grid-template-columns: var(--equipment-target) var(--equipment-target) var(--equipment-fire);
+  grid-template-areas: 'swap recharge aim' '. . fire'; gap: var(--right-action-gap);
+  justify-items: center; align-items: center;
+}
+.equipment-action {
+  display: grid; place-items: center; padding: 0; width: var(--equipment-target); height: var(--equipment-target);
+  border-radius: 50%; transition: transform .07s ease, background .07s ease;
+}
+.equipment-action svg { width: 54%; height: 54%; pointer-events: none; }
+.equipment-fire { grid-area: fire; width: var(--equipment-fire); height: var(--equipment-fire); border-width: 1.5px !important; }
+.equipment-aim { grid-area: aim; }
+.equipment-swap { grid-area: swap; }
+.equipment-recharge { grid-area: recharge; }
+/* Visible centre reticle: dark edge keeps the white sight readable over snow. */
+.equipment-reticle {
+  position: absolute; left: 50%; top: 50%; width: clamp(32px,4.6vw,40px); height: clamp(32px,4.6vw,40px);
+  transform: translate(-50%,-50%); opacity: .94; pointer-events: none;
+  transition: transform .1s ease, opacity .1s ease;
+}
+.equipment-reticle svg {
+  width: 100%; height: 100%; display: block; fill: none; stroke: #ffffff; stroke-width: 2;
+  stroke-linecap: round; filter: drop-shadow(0 0 1px #08151d) drop-shadow(0 1px 2px rgba(4,16,24,.85));
+}
+.equipment-reticle-dot { fill: #ffffff; stroke: none; }
+/* Single compact LOFIVERSE scope sight; normal crosshair is hidden in aim. */
+.equipment-scope {
+  position: absolute; left: 50%; top: 50%;
+  width: clamp(72px,13vmin,104px); height: clamp(72px,13vmin,104px);
+  transform: translate(-50%,-50%); opacity: .92; pointer-events: none;
+  transition: opacity .12s ease;
+}
+.equipment-scope svg {
+  width: 100%; height: 100%; display: block; fill: none; stroke: #ffffff;
+  stroke-linecap: round; filter: drop-shadow(0 0 1px #08151d) drop-shadow(0 1px 2px rgba(4,16,24,.8));
+}
+.equipment-scope-ring { stroke-width: 1; vector-effect: non-scaling-stroke; }
+.equipment-scope-ring.is-pivot { fill: #ffffff; stroke: none; opacity: .95; }
+.equipment-scope-tick { stroke-width: 1; vector-effect: non-scaling-stroke; }
+.equipment-scope-tick.is-minor { stroke-width: 1.4; opacity: .6; }
+.equipment-replace {
+  position: absolute; left: 50%; bottom: calc(max(22px, env(safe-area-inset-bottom)) + 90px);
+  transform: translateX(-50%); max-width: min(340px, calc(100% - 190px));
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  background: rgba(12,22,29,.8); border: 1px solid rgba(164,229,246,.58); border-radius: 12px;
+  pointer-events: auto; touch-action: none; z-index: 2;
+}
+.equipment-replace-new { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.equipment-replace-kicker { font-size: 8px; line-height: 1; letter-spacing: .12em; color: var(--equipment-ice); }
+.equipment-replace-image { width: clamp(58px,9vw,76px); height: clamp(26px,4vw,32px); }
+.equipment-replace-arrow {
+  flex: none; width: 16px; height: 16px; fill: none; stroke: var(--equipment-ice);
+  stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+.equipment-replace-options { display: flex; gap: 6px; }
+.equipment-replace-slot {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 62px; min-height: 52px; padding: 4px 5px; border-radius: 8px;
+  background: rgba(16,25,32,.72); border-color: rgba(164,229,246,.42);
+}
+.equipment-replace-slot .equipment-item-image { width: 58px; height: 26px; pointer-events: none; }
+.equipment-replace-energy { font-size: 10px; line-height: 1; font-variant-numeric: tabular-nums; color: #cfeffc; pointer-events: none; }
+.equipment-replace-slot.is-target { border-color: #d2f7ff; background: rgba(48,115,135,.5); }
+.equipment-prompt {
+  position: absolute; left: 50%; bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%); width: max-content; max-width: min(300px,38%);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px;
+  padding: 7px 10px; background: var(--equipment-ink); border: 1px solid #578ca3; border-radius: 8px;
+  pointer-events: auto; touch-action: none;
+}
+.equipment-copy { width: 100%; text-align: center; overflow-wrap: anywhere; font-size: 10px; }
+.equipment-copy:empty { display: none; }
+.equipment-prompt.is-locked { max-width: min(440px, 88vw); border-color: #c9a36d; background: rgba(26,22,16,.9); }
+.equipment-prompt.is-locked .equipment-copy { color: #f3d9a8; }
+.equipment-prompt button { min-width: 44px; min-height: 44px; padding: 6px 10px; border-radius: 8px; }
+.equipment-pickup { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.equipment-pickup-icon { display: grid; place-items: center; width: 24px; height: 24px; pointer-events: none; }
+.equipment-pickup-text { display: none; white-space: nowrap; letter-spacing: .03em; pointer-events: none; }
+.equipment-pickup.is-desktop .equipment-pickup-text { display: inline; }
+.equipment-pickup.is-desktop .equipment-pickup-icon { display: none; }
+.equipment-pickup.is-mobile .equipment-pickup-text { display: none; }
+.equipment-pickup svg { width: 24px; height: 24px; display: block; pointer-events: none; }
+.survival:not(.is-touch) .equipment-actions { display: none; }
+.survival:not(.is-playing) .frost-equipment,
+.survival.is-driving .frost-equipment,
+.survival.is-debug-camera .frost-equipment,
+.survival.is-frost-busy .frost-equipment,
+.survival.is-hoops-busy .frost-equipment { display: none; }
+@media (max-height: 430px) {
+  .equipment-status { padding: 4px 10px; }
+  .equipment-prompt { padding: 4px 8px; }
+  .equipment-replace { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 80px); padding: 6px 8px; }
+  .equipment-replace-image { height: 26px; }
+}
+@media (prefers-reduced-motion:reduce) { .equipment-action, .equipment-reticle, .equipment-scope { transition:none; } }

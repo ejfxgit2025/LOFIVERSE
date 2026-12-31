@@ -1,0 +1,79 @@
+{
+  "license": "CC0-1.0",
+  "licenseURL": "https://polyhaven.com/license",
+  "source": [
+    {
+      "id": "snow_02",
+      "slot": "diff",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
+      "bytes": 325497,
+      "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+    },
+    {
+      "id": "asphalt_snow",
+      "slot": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_snow/asphalt_snow_nor_gl_1k.jpg",
+      "bytes": 1324225,
+      "sha256": "0ad8a2f05611f68e78e9a3bc5f117b6998ee796867fef1b077f23bfb2069ebfa"
+    },
+    {
+      "id": "snow_floor",
+      "slot": "diff",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_floor/snow_floor_diff_1k.jpg",
+      "bytes": 987280,
+      "sha256": "8d016825951e84d03417e8e8cf563144539ecc4588a30a0c35b0134d508b58b8"
+    },
+    {
+      "id": "snow_02",
+      "slot": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_nor_gl_1k.jpg",
+      "bytes": 1081858,
+      "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+    },
+    {
+      "id": "snow_floor",
+      "slot": "nor_gl",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_floor/snow_floor_nor_gl_1k.jpg",
+      "bytes": 1061278,
+      "sha256": "356b7194e9a20975a8ca3398daa5f2ba53aebb02644314c7a0a9c0cc22b5fb58"
+    },
+    {
+      "id": "asphalt_snow",
+      "slot": "diff",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_snow/asphalt_snow_diff_1k.jpg",
+      "bytes": 1310523,
+      "sha256": "07ca86302150f68f3cf72735fb3d0eb5657d180cc53cfaf48aae9c36305def84"
+    }
+  ],
+  "assets": [
+    {
+      "name": "snow-color",
+      "size": 1024,
+      "colorSpace": "sRGB",
+      "webpBytes": 25448,
+      "ktx2Bytes": 855552
+    },
+    {
+      "name": "snow-normal",
+      "size": 512,
+      "colorSpace": "linear",
+      "webpBytes": 121408,
+      "ktx2Bytes": 328729
+    },
+    {
+      "name": "road-color",
+      "size": 1024,
+      "colorSpace": "sRGB",
+      "webpBytes": 210098,
+      "ktx2Bytes": 1162963
+    },
+    {
+      "name": "road-normal",
+      "size": 512,
+      "colorSpace": "linear",
+      "webpBytes": 127130,
+      "ktx2Bytes": 326292
+    }
+  ],
+  "notes": "Snow: snow_02 + snow_floor. Road: brightened asphalt_snow + snow_floor. No displacement maps. Shared 1K colors / 512 normal maps, mipmapped UASTC and WebP fallbacks."
+}
